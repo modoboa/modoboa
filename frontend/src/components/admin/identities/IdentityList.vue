@@ -267,14 +267,15 @@
 </template>
 
 <script setup lang="js">
-import { ref, onMounted, computed } from 'vue'
+import { ref, onMounted, computed, watch } from 'vue'
 import { useGettext } from 'vue3-gettext'
 import MenuItems from '@/components/tools/MenuItems.vue'
 import ListToolbar from '@/components/tools/ListToolbar.vue'
 import ConfirmDialog from '@/components/tools/ConfirmDialog.vue'
 import ChooseColumnsForm from '@/components/tools/ChooseColumnsForm.vue'
 import { useRouter } from 'vue-router'
-import { useBusStore, useDomainsStore } from '@/stores'
+import { useAuthStore, useBusStore, useDomainsStore } from '@/stores'
+import { useStoredRef } from '@/composables/storage'
 import accountsApi from '@/api/accounts'
 import aliasesApi from '@/api/aliases'
 import debounce from 'debounce'
@@ -283,6 +284,7 @@ const { $gettext } = useGettext()
 const router = useRouter()
 const { displayNotification } = useBusStore()
 const domainsStore = useDomainsStore()
+const authStore = useAuthStore()
 
 const availableAliasesColumns = {
   address: { title: $gettext('Address'), key: 'address' },
@@ -372,6 +374,14 @@ const defaultAccountsColumns = [
 
 // Mailbox quotas are set in MB meaning 1048576 bytes
 const mailboxSizeFormat = { base: 2, standard: 'jedec' }
+const availableColumns = {
+  account: availableAccountsColumns,
+  alias: availableAliasesColumns,
+}
+const defaultColumns = {
+  account: defaultAccountsColumns,
+  alias: defaultAliasColumns,
+}
 
 const itemsPerPageOptions = [
   { value: 10, title: '10' },
@@ -380,24 +390,38 @@ const itemsPerPageOptions = [
   { value: 100, title: '100' },
 ]
 
-const identityType = ref('account')
+const storageKey = `admin.identities.${authStore.authUser.username}`
+// Display preferences, kept across sessions
+const prefs = useStoredRef(`${storageKey}.prefs`, {
+  columns: {},
+  sortBy: {},
+  itemsPerPage: 10,
+})
+// Filters, kept while the tab is open only so they are not forgotten
+const filters = useStoredRef(
+  `${storageKey}.filters`,
+  { type: 'account', domain: null, badge: null, search: '' },
+  sessionStorage
+)
+
+const identityType = ref(filters.value.type)
 const totalIdentities = ref(0)
 const identities = ref([])
 const loading = ref(false)
-const search = ref('')
+const search = ref(filters.value.search)
 const selected = ref([])
 const keepAccountFolder = ref(false)
 const confirmAlias = ref()
 const confirmAccount = ref()
 const currentPage = ref(1)
-const itemsPerPageR = ref(10)
-const sortByR = ref([])
-const columns = ref(defaultAccountsColumns)
+const itemsPerPageR = ref(prefs.value.itemsPerPage)
+const sortByR = ref(prefs.value.sortBy[identityType.value] || [])
+const columns = ref(columnsFor(identityType.value))
 const showColumnsForm = ref(false)
 // Badge (provided by a plugin) the accounts are filtered by
-const badgeFilter = ref(null)
+const badgeFilter = ref(filters.value.badge)
 // Kept when switching between accounts and aliases
-const domainFilter = ref(null)
+const domainFilter = ref(filters.value.domain)
 const deletingIds = ref([])
 
 const headers = computed(() => {
@@ -412,13 +436,9 @@ const headers = computed(() => {
   ])
 })
 
-const currentAvailableColumns = computed(() => {
-  if (identityType.value === 'account') {
-    return Object.values(availableAccountsColumns)
-  } else {
-    return Object.values(availableAliasesColumns)
-  }
-})
+const currentAvailableColumns = computed(() =>
+  Object.values(availableColumns[identityType.value])
+)
 
 const mandatoryColumns = computed(() => {
   if (identityType.value === 'account') {
@@ -427,16 +447,52 @@ const mandatoryColumns = computed(() => {
   return ['address']
 })
 
+watch([identityType, domainFilter, badgeFilter, search], () => {
+  const domain = domainFilter.value
+  filters.value = {
+    type: identityType.value,
+    domain: domain && { pk: domain.pk, name: domain.name },
+    badge: badgeFilter.value,
+    search: search.value,
+  }
+})
+
+// The stored domain may have been deleted or be no longer administered
+watch(
+  () => domainsStore.domainsLoaded,
+  (loaded) => {
+    if (!loaded || !domainFilter.value) {
+      return
+    }
+    const domain = domainsStore.domains.find(
+      (item) => item.pk === domainFilter.value.pk
+    )
+    domainFilter.value = domain || null
+    if (!domain) {
+      filterByDomain()
+    }
+  },
+  { immediate: true }
+)
+
+/**
+ * Columns saved for the given identity type, rebuilt from their keys so
+ * titles follow the current language and removed columns are ignored.
+ */
+function columnsFor(type) {
+  const keys = prefs.value.columns[type] || []
+  const result = Object.values(availableColumns[type]).filter((col) =>
+    keys.includes(col.key)
+  )
+  return result.length ? result : defaultColumns[type]
+}
+
 async function updateType(value) {
   loading.value = true
   identities.value = []
-  sortByR.value = []
+  sortByR.value = prefs.value.sortBy[value] || []
   badgeFilter.value = null
-  if (value === 'account') {
-    columns.value = defaultAccountsColumns
-  } else {
-    columns.value = defaultAliasColumns
-  }
+  columns.value = columnsFor(value)
   await fetchIdentities()
 }
 
@@ -444,6 +500,8 @@ async function updatedOptions({ page, itemsPerPage, sortBy }) {
   currentPage.value = page
   itemsPerPageR.value = itemsPerPage
   sortByR.value = sortBy
+  prefs.value.itemsPerPage = itemsPerPage
+  prefs.value.sortBy[identityType.value] = sortBy
   fetchIdentities()
 }
 
@@ -488,6 +546,7 @@ function updateDisplayedColumns(selection) {
   columns.value = currentAvailableColumns.value.filter((col) =>
     selection.includes(col.key)
   )
+  prefs.value.columns[identityType.value] = selection
   showColumnsForm.value = false
 }
 
