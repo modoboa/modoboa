@@ -36,6 +36,21 @@ class DomainViewSetTestCase(ModoAPITestCase):
             user=core_models.User.objects.get(username="admin@test.com")
         )
 
+    def test_retrieve_allocated_quota(self):
+        domain = models.Domain.objects.get(name="test.com")
+        resp = self.client.get(reverse("v2:domain-detail", args=[domain.pk]))
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.json()["allocated_quota"], domain.allocated_quota)
+
+    def test_list_allocated_quota_unlimited_domain(self):
+        domain = models.Domain.objects.get(name="test.com")
+        domain.quota = 0
+        domain.save(update_fields=["quota"])
+        resp = self.client.get(reverse("v2:domain-detail", args=[domain.pk]))
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.json()["allocated_quota"], 0)
+        self.assertEqual(resp.json()["allocated_quota_in_percent"], 0)
+
     def test_create(self):
         url = reverse("v2:domain-list")
         data = {
@@ -460,12 +475,24 @@ class AccountViewSetTestCase(ModoAPITestCase):
         """quota_usage is computed from the Quota table (mailbox quota is MB)."""
         self._set_quota_usage("user@test.com", 5)  # mailbox quota is 10MB -> 50%
         url = reverse("v2:account-list")
-        resp = self.client.get(url)
+        # Quota values come from the queryset annotation, not one query per row
+        with mock.patch.object(
+            models.Quota.objects, "get", side_effect=AssertionError("N+1 query")
+        ):
+            resp = self.client.get(url)
         self.assertEqual(resp.status_code, 200)
         entry = next(
             a for a in resp.json()["results"] if a["username"] == "user@test.com"
         )
         self.assertEqual(entry["mailbox"]["quota_usage"], 50)
+        self.assertEqual(entry["mailbox"]["quota_used"], 5 * 1048576)
+
+    def test_retrieve_quota_used(self):
+        self._set_quota_usage("user@test.com", 5)
+        account = core_models.User.objects.get(username="user@test.com")
+        resp = self.client.get(reverse("v2:account-detail", args=[account.pk]))
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.json()["mailbox"]["quota_used"], 5 * 1048576)
 
     def test_list_filter_by_domain(self):
         domain = models.Domain.objects.get(name="test.com")

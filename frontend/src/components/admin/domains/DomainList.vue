@@ -111,7 +111,14 @@
           v-if="item.quota !== '0'"
           :color="item.allocated_quota_in_percent < 80 ? 'primary' : 'warning'"
           :model-value="item.allocated_quota_in_percent"
-        />
+          height="20"
+          rounded
+        >
+          <span class="quota-label px-2">
+            {{ $filesize(item.allocated_quota * 1048576, mailboxSizeFormat) }} /
+            {{ $filesize(item.quota * 1048576, mailboxSizeFormat) }}
+          </span>
+        </v-progress-linear>
         <span v-else>
           {{ $gettext('Unlimited') }}
         </span>
@@ -222,6 +229,9 @@ const domainHeaders = [
     sortable: false,
   },
 ]
+// Domain quotas are set in MB meaning 1048576 bytes
+const mailboxSizeFormat = { base: 2, standard: 'jedec' }
+
 const itemsPerPageOptions = [
   { value: 10, title: '10' },
   { value: 25, title: '25' },

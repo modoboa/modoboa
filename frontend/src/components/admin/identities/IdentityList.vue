@@ -164,8 +164,16 @@
             v-if="item.mailbox.quota !== '0'"
             :color="item.mailbox.quota_usage < 80 ? 'primary' : 'warning'"
             :model-value="item.mailbox.quota_usage"
-          />
-          <span v-else>
+            height="20"
+            rounded
+          >
+            <span class="quota-label px-2">
+              {{ $filesize(item.mailbox.quota_used, mailboxSizeFormat) }} /
+              {{ $filesize(item.mailbox.quota * 1048576, mailboxSizeFormat) }}
+            </span>
+          </v-progress-linear>
+          <span v-else class="text-caption text-no-wrap">
+            {{ $filesize(item.mailbox.quota_used, mailboxSizeFormat) }} /
             {{ $gettext('Unlimited') }}
           </span>
         </template>
@@ -361,6 +369,9 @@ const defaultAccountsColumns = [
   availableAccountsColumns.role,
   availableAccountsColumns.quota,
 ]
+
+// Mailbox quotas are set in MB meaning 1048576 bytes
+const mailboxSizeFormat = { base: 2, standard: 'jedec' }
 
 const itemsPerPageOptions = [
   { value: 10, title: '10' },

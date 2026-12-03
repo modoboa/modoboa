@@ -345,6 +345,7 @@ class AccountViewSet(v1_viewsets.AccountViewSet):
             )
             .select_related("mailbox", "mailbox__domain")
             .prefetch_related("userobjectlimit_set")
+            .annotate(quota_bytes=quota_bytes)
             .annotate(
                 quota_usage=Case(
                     When(mailbox__quota=0, then=Value(0.0)),
@@ -353,7 +354,7 @@ class AccountViewSet(v1_viewsets.AccountViewSet):
                     # quota * 1048576 as integer * integer, which overflows
                     # for quotas above 2047MB.
                     default=ExpressionWrapper(
-                        quota_bytes * 100.0 / (F("mailbox__quota") * 1048576.0),
+                        F("quota_bytes") * 100.0 / (F("mailbox__quota") * 1048576.0),
                         output_field=FloatField(),
                     ),
                     output_field=FloatField(),

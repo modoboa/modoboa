@@ -17,7 +17,24 @@
         <v-col v-if="domain.quota === '0'" cols="6">{{
           $gettext('Unlimited')
         }}</v-col>
-        <v-col v-else cols="6">{{ domain.quota }} {{ $gettext('MB') }}</v-col>
+        <v-col v-else cols="6">
+          <v-progress-linear
+            :color="
+              domain.allocated_quota_in_percent < 80 ? 'primary' : 'warning'
+            "
+            :model-value="domain.allocated_quota_in_percent"
+            height="20"
+            rounded
+          >
+            <span class="quota-label px-2">
+              {{
+                $filesize(domain.allocated_quota * 1048576, mailboxSizeFormat)
+              }}
+              /
+              {{ $filesize(domain.quota * 1048576, mailboxSizeFormat) }}
+            </span>
+          </v-progress-linear>
+        </v-col>
       </v-row>
       <v-row>
         <v-col cols="6">{{ $gettext('Default mailbox quota') }}</v-col>
@@ -80,4 +97,7 @@ import BooleanIcon from '@/components/tools/BooleanIcon'
 
 const { $gettext } = useGettext()
 defineProps({ domain: { type: Object, default: null } })
+
+// Domain quotas are set in MB meaning 1048576 bytes
+const mailboxSizeFormat = { base: 2, standard: 'jedec' }
 </script>

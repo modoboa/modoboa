@@ -43,7 +43,7 @@ class DomainSerializer(serializers.ModelSerializer):
     default_mailbox_quota = serializers.CharField(
         required=False,
         help_text=gettext_lazy(
-            "Default quota in MB applied to mailboxes. A value of 0 means " "no quota."
+            "Default quota in MB applied to mailboxes. A value of 0 means no quota."
         ),
     )
 
@@ -68,6 +68,7 @@ class DomainSerializer(serializers.ModelSerializer):
             "message_limit",
             "creation",
             "last_modification",
+            "allocated_quota",
             "allocated_quota_in_percent",
             "mailbox_count",
             "mbalias_count",
@@ -79,6 +80,7 @@ class DomainSerializer(serializers.ModelSerializer):
             "dkim_public_key",
             "dkim_private_key_path",
             "dns_global_status",
+            "allocated_quota",
             "allocated_quota_in_percent",
             "mailbox_count",
             "mbalias_count",
@@ -225,6 +227,7 @@ class MailboxSerializer(serializers.ModelSerializer):
     full_address = lib_fields.DRFEmailFieldUTF8()
     quota = serializers.CharField(required=False)
     quota_usage = serializers.SerializerMethodField()
+    quota_used = serializers.SerializerMethodField()
 
     class Meta:
         model = models.Mailbox
@@ -235,12 +238,17 @@ class MailboxSerializer(serializers.ModelSerializer):
             "quota",
             "message_limit",
             "quota_usage",
+            "quota_used",
             "is_send_only",
             "sent_messages_in_percent",
         )
 
     def get_quota_usage(self, mb) -> int:
         return mb.get_quota_in_percent()
+
+    def get_quota_used(self, mb) -> int:
+        """Return the used space, in bytes."""
+        return mb.quota_value.bytes if mb.quota_value else 0
 
     def validate_full_address(self, value):
         """Lower case address."""
@@ -268,8 +276,7 @@ class AccountSerializer(serializers.ModelSerializer):
     mailbox = MailboxSerializer(required=False)
     domains = serializers.SerializerMethodField(
         help_text=_(
-            "List of administered domains (resellers and domain "
-            "administrators only)."
+            "List of administered domains (resellers and domain administrators only)."
         )
     )
 

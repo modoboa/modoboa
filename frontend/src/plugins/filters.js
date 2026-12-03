@@ -21,8 +21,11 @@ export default {
       clamp = clamp || '...'
       return value.length > length ? value.slice(0, length) + clamp : value
     }
-    app.config.globalProperties.$filesize = (value) => {
-      return filesize(value, { locale: localeToBCP47(gettext.current) })
+    app.config.globalProperties.$filesize = (value, options) => {
+      return filesize(value, {
+        locale: localeToBCP47(gettext.current),
+        ...options,
+      })
     }
   },
 }
