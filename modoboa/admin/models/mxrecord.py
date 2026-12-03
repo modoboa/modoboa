@@ -15,7 +15,8 @@ class MXRecordQuerySet(models.QuerySet):
         """Return managed results."""
         valid_mxs = param_tools.get_global_parameter("valid_mxs")
         if valid_mxs and valid_mxs.strip():
-            return self.filter(managed=True).exists()
+            # Iterate (few rows per domain) so a prefetched mxrecord_set is reused
+            return any(mx.managed for mx in self)
         return self.exists()
 
 

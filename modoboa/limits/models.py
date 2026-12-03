@@ -144,7 +144,4 @@ class DomainObjectLimit(ObjectLimitMixin, models.Model):
         definition = self.definition
         if not definition:
             raise RuntimeError(f"Bad limit {self.name}")
-        relation = getattr(self.domain, definition["relation"])
-        if "extra_filters" in definition:
-            relation = relation.filter(**definition["extra_filters"])
-        return relation.count()
+        return getattr(self.domain, definition["counter"])

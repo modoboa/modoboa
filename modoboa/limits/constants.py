@@ -37,7 +37,7 @@ DEFAULT_USER_LIMITS = collections.OrderedDict(
             {
                 "content_type": "admin.alias",
                 "label": _("Mailbox aliases"),
-                "help": _("Maximum number of mailbox aliases this user " "can create"),
+                "help": _("Maximum number of mailbox aliases this user can create"),
             },
         ),
         (
@@ -46,7 +46,7 @@ DEFAULT_USER_LIMITS = collections.OrderedDict(
                 "content_type": "core.user",
                 "label": _("Domain admins"),
                 "help": _(
-                    "Maximum number of domain administrators this user " "can create"
+                    "Maximum number of domain administrators this user can create"
                 ),
                 "required_role": "Resellers",
                 "extra_filters": {"groups__name": "DomainAdmins"},
@@ -72,7 +72,7 @@ DEFAULT_DOMAIN_LIMITS = collections.OrderedDict(
         (
             "domain_aliases",
             {
-                "relation": "domainalias_set",
+                "counter": "domainalias_count",
                 "label": _("Domain aliases"),
                 "help": _("Maximum number of domain aliases allowed for this domain."),
             },
@@ -80,7 +80,7 @@ DEFAULT_DOMAIN_LIMITS = collections.OrderedDict(
         (
             "mailboxes",
             {
-                "relation": "mailbox_set",
+                "counter": "mailbox_count",
                 "label": _("Mailboxes"),
                 "help": _("Maximum number of mailboxes allowed for this domain."),
             },
@@ -88,16 +88,15 @@ DEFAULT_DOMAIN_LIMITS = collections.OrderedDict(
         (
             "mailbox_aliases",
             {
-                "relation": "alias_set",
+                "counter": "mbalias_count",
                 "label": _("Mailbox aliases"),
                 "help": _("Maximum number of mailbox aliases allowed for this domain."),
-                "extra_filters": {"internal": False},
             },
         ),
         (
             "domain_admins",
             {
-                "relation": "admins",
+                "counter": "admins_count",
                 "label": _("Domain admins"),
                 "help": _("Maximum number of domain admins allowed for this domain."),
             },
