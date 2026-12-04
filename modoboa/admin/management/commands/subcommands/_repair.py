@@ -133,6 +133,31 @@ def sometimes_mailbox_have_no_alias(**options):
 
 
 @known_problem
+def sometimes_accounts_keep_the_name_of_a_renamed_domain(dry_run=False, **options):
+    """Sometime accounts keep the name of a renamed domain."""
+    mailboxes = models.Mailbox.objects.select_related("user", "domain")
+    for mb in mailboxes.iterator():
+        username = mb.user.username
+        local_part, _sep, domain = username.rpartition("@")
+        # Only the domain part is stale, other differences are not ours to fix
+        if local_part.lower() != mb.address.lower() or domain.lower() == (
+            mb.domain.name.lower()
+        ):
+            continue
+        if dry_run:
+            log(f"  Account {username} should be {mb.full_address}", **options)
+            continue
+        if User.objects.filter(username__iexact=mb.full_address).exists():
+            log(
+                f"  Account {username} can't be renamed, {mb.full_address} is taken",
+                **options,
+            )
+            continue
+        lib.rename_account_of_mailbox(mb, username)
+        log(f"  Account {username} renamed to {mb.full_address}", **options)
+
+
+@known_problem
 def sometimes_domain_aliases_are_not_routed_correctly(dry_run=False, **options):
     """Sometime domain aliases are not routed correctly."""
     collisions, orphans, wrong_routes = lib.find_domainalias_inconsistencies()

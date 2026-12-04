@@ -140,6 +140,21 @@ def check_if_domain_exists(name, dtypes):
     return None
 
 
+def rename_account_of_mailbox(mailbox, old_address: str) -> bool:
+    """Make the username and email of an account follow its mailbox."""
+    user = mailbox.user
+    fields = [
+        field
+        for field in ("username", "email")
+        if getattr(user, field).lower() == old_address.lower()
+    ]
+    for field in fields:
+        setattr(user, field, mailbox.full_address)
+    if fields:
+        user.save(update_fields=fields)
+    return bool(fields)
+
+
 def get_domainalias_internal_aliases(name):
     """Return the internal aliases generated for a domain alias name."""
     return Alias.objects.filter(address=f"@{name}", internal=True, domain__isnull=True)

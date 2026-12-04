@@ -52,8 +52,9 @@ def update_domain_mxs_and_mailboxes(sender, instance, **kwargs):
             username=username, bytes=q.bytes, messages=q.messages
         )
         q.delete()
-    for mb in instance.mailbox_set.all():
+    for mb in instance.mailbox_set.select_related("user"):
         mb.rename_dir(instance.old_mail_homes[mb.pk])
+        lib.rename_account_of_mailbox(mb, f"{mb.address}@{instance.oldname}")
     # FIXME: could be replaced by
     # .update(address=Concat("local_part", Value(instance.name)))
     # if the local_part was stored aside the address...
