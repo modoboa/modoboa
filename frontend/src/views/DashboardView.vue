@@ -32,6 +32,9 @@
           <DashboardWidget v-if="isSuperAdmin">
             <SystemStatusWidget class="mb-4" />
           </DashboardWidget>
+          <DashboardWidget v-else>
+            <ResourcesWidget class="mb-4" />
+          </DashboardWidget>
           <DashboardWidget>
             <NewsFeedWidget />
           </DashboardWidget>
@@ -50,6 +53,7 @@ import ActionItemsWidget from '@/components/admin/dashboard/ActionItemsWidget'
 import DashboardWidget from '@/components/admin/dashboard/DashboardWidget'
 import GlobalStatisticsWidget from '@/components/admin/dashboard/GlobalStatisticsWidget'
 import NewsFeedWidget from '@/components/admin/dashboard/NewsFeedWidget'
+import ResourcesWidget from '@/components/admin/dashboard/ResourcesWidget'
 import RecentActivityWidget from '@/components/admin/dashboard/RecentActivityWidget'
 import SystemStatusWidget from '@/components/admin/dashboard/SystemStatusWidget'
 import StatisticsDomainSelect from '@/components/tools/StatisticsDomainSelect.vue'
