@@ -1,6 +1,7 @@
 """LDAP related functions."""
 
 import base64
+import logging
 import os
 
 import ldap
@@ -15,6 +16,11 @@ from django.utils.translation import gettext as _
 from modoboa.core import models as core_models
 from modoboa.lib.email_utils import split_mailbox
 from modoboa.lib.exceptions import InternalError
+
+logger = logging.getLogger("modoboa.ldapsync")
+
+# crypt() rejects this salt, so no password can match
+DISABLED_PASSWORD = b"{CRYPT}!"
 
 
 def create_connection(srv_address, srv_port, config, username, password):
@@ -59,18 +65,22 @@ def get_connection(config, username=None, password=None):
 def get_user_password(user, disable=False):
     """Convert the stored (dovecot formatted) password to a userPassword value."""
     if disable:
-        # crypt() rejects this salt, so no password can match
-        return b"{CRYPT}!"
-    scheme, password = user.password[1:].split("}", 1)
+        return DISABLED_PASSWORD
+    match = user.password_expr.match(user.password)
+    scheme, password = match.groups() if match else (None, None)
     if scheme == "PLAIN":
         return force_bytes(password)
     if scheme == "MD5":
         # Stored as an hex digest, LDAP expects the base64 encoded digest
         return b"{MD5}" + base64.b64encode(bytes.fromhex(password))
-    if scheme.endswith("CRYPT") or scheme == "ARGON2ID":
+    if scheme is not None and (scheme.endswith("CRYPT") or scheme == "ARGON2ID"):
         return b"{CRYPT}" + force_bytes(password)
-    # SSHA and SHA256 share the LDAP format
-    return force_bytes(f"{{{scheme}}}{password}")
+    if scheme in ("SSHA", "SHA256"):
+        # Same format on both sides
+        return force_bytes(f"{{{scheme}}}{password}")
+    # Never pass an unknown scheme through ({SASL} delegates authentication...)
+    logger.warning("Unsupported password scheme for %s, LDAP login disabled", user)
+    return DISABLED_PASSWORD
 
 
 def create_ldap_account(user, dn, conn):
@@ -120,31 +130,36 @@ def _account_dn(config, username):
     return config["ldap_sync_account_dn_template"] % {"user": escape_dn_chars(username)}
 
 
+def _move_entry(conn, dn, new_dn):
+    str_dn = ldap.dn.str2dn(new_dn)
+    conn.rename_s(dn, ldap.dn.dn2str(str_dn[:1]), ldap.dn.dn2str(str_dn[1:]))
+
+
 def rename_ldap_account(user, config, conn, dn):
     """Move the entry of a renamed account to its new DN.
 
     If the new DN is already taken (by an entry left over by an older
     version), the old entry is removed or disabled instead.
+    Return the old DN if the entry was moved.
     """
     old_dn = _account_dn(config, user.old_username)
     if old_dn == dn or not check_if_dn_exists(conn, old_dn):
-        return
+        return None
     if check_if_dn_exists(conn, dn):
         remove_ldap_entry(user, config, conn, old_dn)
-        return
-    rdn = ldap.dn.dn2str(ldap.dn.str2dn(dn)[:1])
-    superior = ldap.dn.dn2str(ldap.dn.str2dn(dn)[1:])
+        return None
     try:
-        conn.rename_s(old_dn, rdn, superior)
+        _move_entry(conn, old_dn, dn)
     except ldap.LDAPError as e:
         raise InternalError(_("Failed to rename LDAP account: {}").format(e)) from None
+    return old_dn
 
 
 def update_ldap_account(user, config):
     """Update existing account."""
     dn = _account_dn(config, user.username)
     conn = get_connection(config)
-    rename_ldap_account(user, config, conn, dn)
+    old_dn = rename_ldap_account(user, config, conn, dn)
     if not check_if_dn_exists(conn, dn):
         create_ldap_account(user, dn, conn)
         return
@@ -163,6 +178,12 @@ def update_ldap_account(user, config):
     try:
         conn.modify_s(dn, ldif)
     except ldap.LDAPError as e:
+        if old_dn:
+            # The database change is rolled back: undo the rename too
+            try:
+                _move_entry(conn, dn, old_dn)
+            except ldap.LDAPError:
+                logger.exception("Failed to restore LDAP entry %s", old_dn)
         raise InternalError(_("Failed to update LDAP account: {}").format(e)) from None
 
 

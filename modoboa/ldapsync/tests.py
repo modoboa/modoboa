@@ -3,7 +3,7 @@
 import os
 import shutil
 import tempfile
-from unittest import skipIf
+from unittest import mock, skipIf
 
 from django.conf import settings
 from django.core.management import call_command
@@ -55,6 +55,10 @@ class UserPasswordTestCase(SimpleTestCase):
             ("{BLF-CRYPT}$2b$12$hash", b"{CRYPT}$2b$12$hash"),
             ("{ARGON2ID}$argon2id$v=19$hash", b"{CRYPT}$argon2id$v=19$hash"),
             ("{SSHA}c2FsdGVk", b"{SSHA}c2FsdGVk"),
+            # Unknown schemes are never passed through
+            ("{SASL}victim@REALM", b"{CRYPT}!"),
+            ("{CLEARTEXT}toto", b"{CRYPT}!"),
+            ("no-scheme", b"{CRYPT}!"),
         ]
         for stored, expected in cases:
             with self.subTest(stored=stored):
@@ -220,6 +224,27 @@ class LDAPExportTestCase(ModoTestCase):
         with self.assertRaises(ldap.INVALID_CREDENTIALS):
             lib.get_connection(self.config, self.dn, "toto")
         lib.get_connection(self.config, new_dn, "toto")
+
+    def test_rename_user_rollback(self):
+        """If the update fails, the rename is undone (the DB is rolled back)."""
+        new_username = "renamed@test.com"
+        new_dn = self.config["ldap_sync_account_dn_template"] % {"user": new_username}
+        self.reset_ldap_directory()
+        user = core_factories.UserFactory(
+            username=self.username,
+            first_name="Test",
+            last_name="LDAP",
+            groups=("SimpleUsers",),
+        )
+
+        user.username = new_username
+        with mock.patch.object(
+            ldap.ldapobject.SimpleLDAPObject, "modify_s", side_effect=ldap.OTHER
+        ):
+            with self.assertRaises(InternalError):
+                user.save()
+        self.assertTrue(lib.check_if_dn_exists(self.conn, self.dn))
+        self.assertFalse(lib.check_if_dn_exists(self.conn, new_dn))
 
     def test_sync_hashed_password(self):
         """The LDAP server must be able to check converted hashes."""
