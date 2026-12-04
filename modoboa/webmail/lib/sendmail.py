@@ -47,14 +47,20 @@ def set_send_error(sched_msg: models.ScheduledMessage, error: str) -> None:
     sched_msg.save()
 
 
-def send_mail(request, attributes: dict, attachments: list) -> tuple[bool, str | None]:
+def send_mail(
+    request, attributes: dict, attachments: list, extra_parts: tuple = ()
+) -> tuple[bool, str | None]:
     """
     Send a new email.
 
     A new MIME message is first constructed. Then, a connection is established with the defined
     SMTP server and the message is finally sent.
+
+    extra_parts: MIME parts built by the caller, added as is.
     """
     msg = create_message(request.user, attributes, attachments)
+    for part in extra_parts:
+        msg.attach(part)
     conf = dict(param_tools.get_global_parameters("webmail"))
     options = {"host": conf["smtp_server"], "port": conf["smtp_port"]}
     if conf["smtp_secured_mode"] == "ssl":

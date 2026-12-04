@@ -411,6 +411,18 @@ class BodyStructure:
         """
         return [self.describe_part(att) for att in self.attachments]
 
+    def listed_attachments(self) -> list[dict]:
+        """The attachments a listing shows.
+
+        A calendar part is displayed as the invitation it carries, but
+        it stays an attachment: a forwarded invitation keeps it.
+        """
+        return [
+            att
+            for att in self.list_attachments()
+            if att["content_type"] not in constants.CALENDAR_TYPES
+        ]
+
     @staticmethod
     def describe_part(part: dict) -> dict:
         """Describe a part the way the interface lists attachments.
@@ -1576,12 +1588,16 @@ class IMAPconnector:
             if r"\Flagged" in msg_data["FLAGS"]:
                 msg["flagged"] = True
             msg["tags"] = get_keywords(msg_data["FLAGS"])
+            # Described here rather than on demand: the body structure
+            # is already parsed, naming its parts is free
             bstruct = BodyStructure(msg_data["BODYSTRUCTURE"])
-            if bstruct.has_attachments():
+            attachments = bstruct.listed_attachments()
+            if attachments:
                 msg["attachments"] = True
-                # Described here rather than on demand: the body
-                # structure is already parsed, naming its parts is free
-                msg["attachment_list"] = bstruct.list_attachments()
+                msg["attachment_list"] = attachments
+            # What the listing leaves out are calendar parts
+            if len(attachments) < bstruct.has_attachments():
+                msg["invitation"] = True
             result += [msg]
         return result
 
@@ -1632,6 +1648,7 @@ class IMAPconnector:
                     "flagged": any(msg.get("flagged") for msg in msgs),
                     "tags": sorted({tag for msg in msgs for tag in msg["tags"]}),
                     "attachments": any(msg.get("attachments") for msg in msgs),
+                    "invitation": any(msg.get("invitation") for msg in msgs),
                     "participants": list(participants.values()),
                     "uids": [str(msg["imapid"]) for msg in msgs],
                 }

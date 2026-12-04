@@ -1,11 +1,13 @@
 """CalDAV calendar backend."""
 
 import datetime
+from urllib.parse import quote
 import uuid
 
 import caldav
 from caldav.elements import dav, ical
 from caldav import Calendar
+from caldav.lib import error as caldav_error
 from dateutil.relativedelta import relativedelta
 import icalendar
 import vobject
@@ -142,7 +144,7 @@ def get_until(until, dtstart):
         )
     if dtstart.tzinfo is None:
         return until.replace(tzinfo=None)
-    return until.astimezone(datetime.timezone.utc)
+    return until.astimezone(datetime.UTC)
 
 
 def build_rrule(recurrence, dtstart):
@@ -400,6 +402,27 @@ class Caldav_Backend(CalendarBackend):
         master = get_master(vcal)
         master.add("exdate").value = [convert_date(recurrence_id, master.dtstart.value)]
         self.remote_cal.add_event(vcal.serialize())
+
+    def find_event(self, uid):
+        """Return the event with this UID, whatever its resource name, or None."""
+        try:
+            return self.remote_cal.event_by_uid(uid)
+        except caldav_error.NotFoundError:
+            return None
+
+    def put_event(self, uid, data, url=None):
+        """Store iCalendar data as is.
+
+        caldav's save() would increment SEQUENCE, which must stay the
+        organizer's one.
+        """
+        if url is None:
+            url = f"{self.remote_cal.url.geturl()}/{quote(uid, safe='@')}.ics"
+        response = self.client.put(
+            str(url), data, {"Content-Type": 'text/calendar; charset="utf-8"'}
+        )
+        if response.status not in (200, 201, 204):
+            raise caldav_error.PutError(f"{response.status} {response.reason}")
 
     def import_events(self, fp):
         """Import events from file."""

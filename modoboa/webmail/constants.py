@@ -50,6 +50,9 @@ def get_sharing_level(rights: str) -> str:
 CUSTOM_HEADER_SCHEDULED_ID = "X-Scheduled-ID"
 CUSTOM_HEADER_SCHEDULED_DATETIME = "X-Scheduled-Datetime"
 
+#: Content types of the calendar parts carrying an invitation (iMIP)
+CALENDAR_TYPES = ("text/calendar", "application/ics")
+
 # Inline images embedded as data: URIs when displaying a message
 # (SVG is excluded on purpose: it can carry active content).
 INLINE_IMAGE_MIME_TYPES = (

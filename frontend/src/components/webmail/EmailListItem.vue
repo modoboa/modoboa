@@ -46,6 +46,11 @@
     <span class="cell-flags">
       <v-icon v-if="email.answered" icon="mdi-reply-outline" size="small" />
       <v-icon v-if="email.forwarded" icon="mdi-share-outline" size="small" />
+      <v-icon
+        v-if="email.invitation"
+        icon="mdi-calendar-outline"
+        size="small"
+      />
       <v-icon v-if="email.attachments" icon="mdi-paperclip" size="small" />
     </span>
     <span

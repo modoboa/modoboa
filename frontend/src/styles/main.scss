@@ -715,6 +715,117 @@ h6 {
   }
 }
 
+/**
+ * Calendar invitation carried by a message
+ *
+ * Bordered like the attachment cards. The day of the event takes the
+ * tonal primary of the sender avatar, the details the muted text of the
+ * header and the answers its small text buttons: only the answer given
+ * is coloured.
+ */
+.mail-invitation {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid rgba(var(--v-border-color), 0.12);
+  border-radius: 8px;
+
+  .mail-invitation-date {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    line-height: 1;
+    background-color: rgba(var(--v-theme-primary), 0.12);
+    color: rgb(var(--v-theme-primary));
+  }
+
+  .mail-invitation-month {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .mail-invitation-day {
+    margin-top: 2px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mail-invitation-main {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  /* As tall as the date leaf's first line, like the sender line */
+  .mail-invitation-title-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 24px;
+  }
+
+  .mail-invitation-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .mail-invitation-status {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+    font-size: 0.8125rem;
+    color: rgba(var(--v-theme-on-surface), 0.6);
+  }
+
+  .mail-invitation-meta {
+    font-size: 0.8125rem;
+    color: rgba(var(--v-theme-on-surface), 0.6);
+  }
+
+  /* The negative margin puts the text of the first button, not its
+     padding, on the column */
+  .mail-invitation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin: 8px 0 0 -8px;
+  }
+
+  .mail-invitation-separator {
+    width: 1px;
+    height: 20px;
+    margin: 0 4px;
+    background-color: rgba(var(--v-border-color), 0.16);
+  }
+
+  &.mail-invitation-cancelled {
+    .mail-invitation-date {
+      background-color: rgba(var(--v-theme-on-surface), 0.06);
+      color: rgba(var(--v-theme-on-surface), 0.5);
+    }
+
+    .mail-invitation-title {
+      text-decoration: line-through;
+    }
+  }
+}
+
 // Text displayed inside quota progress bars
 .quota-label {
   font-size: 0.6875rem;

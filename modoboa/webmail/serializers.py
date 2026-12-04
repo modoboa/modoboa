@@ -231,6 +231,8 @@ class EmailHeadersSerializer(serializers.Serializer):
     size = serializers.IntegerField()
     answered = serializers.BooleanField(default=False)
     attachments = serializers.BooleanField(default=False)
+    # Carries a calendar invitation (not counted as an attachment)
+    invitation = serializers.BooleanField(default=False)
     forwarded = serializers.BooleanField(default=False)
     flagged = serializers.BooleanField(default=False)
     tags = serializers.ListField(child=serializers.CharField(), required=False)
@@ -298,6 +300,7 @@ class ThreadSummarySerializer(serializers.Serializer):
     flagged = serializers.BooleanField(default=False)
     tags = serializers.ListField(child=serializers.CharField(), required=False)
     attachments = serializers.BooleanField(default=False)
+    invitation = serializers.BooleanField(default=False)
     participants = EmailAddressSerializer(many=True)
     uids = serializers.ListField(child=serializers.CharField())
 
@@ -360,6 +363,19 @@ class EmailSerializer(serializers.Serializer):
             for partnum, attachment in email.attachments.items():
                 result.append({"partnum": partnum, **attachment})
         return result
+
+
+class InvitationSerializer(serializers.Serializer):
+    """The calendar part of a message, and what to do with its event."""
+
+    mailbox = serializers.CharField()
+    mailid = serializers.CharField()
+    partnum = serializers.CharField()
+    action = serializers.ChoiceField(
+        choices=["save", "delete", "accept", "tentative", "decline"], required=False
+    )
+    # Where to store a new event: one of the personal calendars of the user
+    calendar = serializers.IntegerField(required=False)
 
 
 class MoveSelectionSerializer(serializers.Serializer):

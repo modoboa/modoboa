@@ -57,6 +57,11 @@
         icon="mdi-reply-outline"
         size="small"
       />
+      <v-icon
+        v-if="thread.invitation"
+        icon="mdi-calendar-outline"
+        size="small"
+      />
       <v-icon v-if="thread.attachments" icon="mdi-paperclip" size="small" />
     </span>
     <span class="cell-date">{{ thread.latest.date }}</span>
@@ -72,6 +77,11 @@
       <span class="cell-sender">{{ senderName(message) }}</span>
       <span class="cell-subject">{{ message.subject }}</span>
       <span class="cell-flags">
+        <v-icon
+          v-if="message.invitation"
+          icon="mdi-calendar-outline"
+          size="small"
+        />
         <v-icon v-if="message.attachments" icon="mdi-paperclip" size="small" />
       </span>
       <span class="cell-date">{{ message.date }}</span>

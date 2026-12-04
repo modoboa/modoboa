@@ -1,8 +1,8 @@
 import repository from './repository'
 
 export default {
-  getUserCalendars() {
-    return repository.get('/user-calendars/')
+  getUserCalendars(config) {
+    return repository.get('/user-calendars/', config)
   },
   getUserCalendar(pk) {
     return repository.get(`/user-calendars/${pk}/`)
