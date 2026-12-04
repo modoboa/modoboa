@@ -85,7 +85,11 @@ If you have any questions, you can get help through the following platforms:
    :target: https://pypi.python.org/pypi/modoboa/
    :alt: Latest version on Pypi
 .. |workflow| image:: https://github.com/modoboa/modoboa/actions/workflows/modoboa.yml/badge.svg
+   :target: https://github.com/modoboa/modoboa/actions/workflows/modoboa.yml
+   :alt: CI status
 .. |codecov| image:: https://codecov.io/gh/modoboa/modoboa/graph/badge.svg?token=1E5eBxJO33
    :target: https://codecov.io/gh/modoboa/modoboa
-.. |deepwiki| image:: https://deepwiki.com/badge.svg
+   :alt: Code coverage
+.. |deepwiki| image:: https://img.shields.io/badge/Ask-DeepWiki-blue.svg
    :target: https://deepwiki.com/modoboa/modoboa
+   :alt: Ask DeepWiki
