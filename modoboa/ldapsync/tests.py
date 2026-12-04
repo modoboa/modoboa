@@ -44,6 +44,26 @@ class AccountDNTestCase(SimpleTestCase):
 
 
 @skipIf(NO_LDAP, "No ldap module installed")
+class UserPasswordTestCase(SimpleTestCase):
+    """Stored passwords must be converted to the LDAP format."""
+
+    def test_conversion(self):
+        cases = [
+            ("{PLAIN}toto", b"toto"),
+            ("{MD5}f71dbe52628a3f83a77ab494817525c6", b"{MD5}9x2+UmKKP4OnerSUgXUlxg=="),
+            ("{SHA512-CRYPT}$6$salt$hash", b"{CRYPT}$6$salt$hash"),
+            ("{BLF-CRYPT}$2b$12$hash", b"{CRYPT}$2b$12$hash"),
+            ("{ARGON2ID}$argon2id$v=19$hash", b"{CRYPT}$argon2id$v=19$hash"),
+            ("{SSHA}c2FsdGVk", b"{SSHA}c2FsdGVk"),
+        ]
+        for stored, expected in cases:
+            with self.subTest(stored=stored):
+                user = core_models.User(password=stored)
+                self.assertEqual(lib.get_user_password(user), expected)
+                self.assertEqual(lib.get_user_password(user, True), b"{CRYPT}!")
+
+
+@skipIf(NO_LDAP, "No ldap module installed")
 class DovecotConfFileTestCase(SimpleTestCase):
     """The generated dovecot conf must be protected against injection."""
 
@@ -155,6 +175,70 @@ class LDAPExportTestCase(ModoTestCase):
         )
         self.assertIn(force_bytes(user.last_name), res[0][1]["sn"])
 
+    def _create_renamed_user(self, new_dn):
+        self.reset_ldap_directory()
+        self.addCleanup(self.conn.delete_s, new_dn)
+        user = core_factories.UserFactory(
+            username=self.username,
+            first_name="Test",
+            last_name="LDAP",
+            groups=("SimpleUsers",),
+        )
+        return user
+
+    def test_rename_user(self):
+        new_username = "renamed@test.com"
+        new_dn = self.config["ldap_sync_account_dn_template"] % {"user": new_username}
+        user = self._create_renamed_user(new_dn)
+        self.assertTrue(lib.check_if_dn_exists(self.conn, self.dn))
+
+        user.username = new_username
+        user.save()
+        self.assertFalse(lib.check_if_dn_exists(self.conn, self.dn))
+        res = self.conn.search_s(new_dn, ldap.SCOPE_BASE)
+        self.assertEqual(res[0][1]["uid"], [force_bytes(new_username)])
+        self.assertEqual(res[0][1]["cn"], [force_bytes(new_username)])
+
+    def test_rename_user_to_existing_entry(self):
+        """A leftover entry for the new name: the old one gets disabled."""
+        new_username = "renamed@test.com"
+        new_dn = self.config["ldap_sync_account_dn_template"] % {"user": new_username}
+        user = self._create_renamed_user(new_dn)
+        lib.create_ldap_account(
+            core_models.User(
+                username=new_username,
+                first_name="Old",
+                last_name="Entry",
+                password="{PLAIN}old",
+            ),
+            new_dn,
+            self.conn,
+        )
+
+        user.username = new_username
+        user.save()
+        with self.assertRaises(ldap.INVALID_CREDENTIALS):
+            lib.get_connection(self.config, self.dn, "toto")
+        lib.get_connection(self.config, new_dn, "toto")
+
+    def test_sync_hashed_password(self):
+        """The LDAP server must be able to check converted hashes."""
+        self.reset_ldap_directory()
+        user = core_factories.UserFactory(
+            username=self.username,
+            first_name="Test",
+            last_name="LDAP",
+            groups=("SimpleUsers",),
+        )
+        for scheme in ("sha512crypt", "md5"):
+            with self.subTest(scheme=scheme):
+                self.set_global_parameter("password_scheme", scheme, app="core")
+                user.set_password("Toto1234")
+                user.save()
+                lib.get_connection(self.config, self.dn, "Toto1234")
+                with self.assertRaises(ldap.INVALID_CREDENTIALS):
+                    lib.get_connection(self.config, self.dn, "wrong")
+
     def test_sync_domainadmin(self):
         self.reset_ldap_directory()
         core_factories.UserFactory(
@@ -179,8 +263,7 @@ class LDAPExportTestCase(ModoTestCase):
             ldap.SCOPE_SUBTREE,
             force_str("(&(objectClass=inetOrgPerson))"),
         )
-        password = ldap_record[0][1]["userPassword"][0].split(b"}")[1]
-        self.assertTrue(password.startswith(b"#"))
+        self.assertEqual(ldap_record[0][1]["userPassword"], [b"{CRYPT}!"])
         with self.assertRaises(ldap.INVALID_CREDENTIALS):
             lib.get_connection(self.config, self.dn, "toto")
 

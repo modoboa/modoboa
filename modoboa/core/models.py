@@ -110,6 +110,8 @@ class User(AbstractUser):
         """Load parameter manager."""
         super().__init__(*args, **kwargs)
         self.parameters = param_tools.Manager("user", self._parameters)
+        # Lets post_save handlers (LDAP sync) follow a rename
+        self.old_username = self.username
 
     def _crypt_password(self, raw_value: str) -> str:
         """Crypt the local password using the appropriate scheme.
@@ -378,6 +380,7 @@ class User(AbstractUser):
     def save(self, *args, **kwargs):
         creator = kwargs.pop("creator", None)
         super().save(*args, **kwargs)
+        self.old_username = self.username
         if creator is not None:
             self.post_create(creator)
 

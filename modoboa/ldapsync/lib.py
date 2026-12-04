@@ -1,5 +1,6 @@
 """LDAP related functions."""
 
+import base64
 import os
 
 import ldap
@@ -56,9 +57,20 @@ def get_connection(config, username=None, password=None):
 
 
 def get_user_password(user, disable=False):
-    """Return ready-to-use password from user instance."""
-    scheme, password = user.password.split("}")
-    return force_bytes(scheme) + b"}" + b"#" if disable else b"" + force_bytes(password)
+    """Convert the stored (dovecot formatted) password to a userPassword value."""
+    if disable:
+        # crypt() rejects this salt, so no password can match
+        return b"{CRYPT}!"
+    scheme, password = user.password[1:].split("}", 1)
+    if scheme == "PLAIN":
+        return force_bytes(password)
+    if scheme == "MD5":
+        # Stored as an hex digest, LDAP expects the base64 encoded digest
+        return b"{MD5}" + base64.b64encode(bytes.fromhex(password))
+    if scheme.endswith("CRYPT") or scheme == "ARGON2ID":
+        return b"{CRYPT}" + force_bytes(password)
+    # SSHA and SHA256 share the LDAP format
+    return force_bytes(f"{{{scheme}}}{password}")
 
 
 def create_ldap_account(user, dn, conn):
@@ -77,7 +89,6 @@ def create_ldap_account(user, dn, conn):
         "homePhone": [force_bytes(user.phone_number)],
     }
     if user.password:
-        scheme, password = user.password.split("}")
         attrs["userPassword"] = [get_user_password(user)]
     ldif = modlist.addModlist(attrs)
     try:
@@ -109,10 +120,31 @@ def _account_dn(config, username):
     return config["ldap_sync_account_dn_template"] % {"user": escape_dn_chars(username)}
 
 
+def rename_ldap_account(user, config, conn, dn):
+    """Move the entry of a renamed account to its new DN.
+
+    If the new DN is already taken (by an entry left over by an older
+    version), the old entry is removed or disabled instead.
+    """
+    old_dn = _account_dn(config, user.old_username)
+    if old_dn == dn or not check_if_dn_exists(conn, old_dn):
+        return
+    if check_if_dn_exists(conn, dn):
+        remove_ldap_entry(user, config, conn, old_dn)
+        return
+    rdn = ldap.dn.dn2str(ldap.dn.str2dn(dn)[:1])
+    superior = ldap.dn.dn2str(ldap.dn.str2dn(dn)[1:])
+    try:
+        conn.rename_s(old_dn, rdn, superior)
+    except ldap.LDAPError as e:
+        raise InternalError(_("Failed to rename LDAP account: {}").format(e)) from None
+
+
 def update_ldap_account(user, config):
     """Update existing account."""
     dn = _account_dn(config, user.username)
     conn = get_connection(config)
+    rename_ldap_account(user, config, conn, dn)
     if not check_if_dn_exists(conn, dn):
         create_ldap_account(user, dn, conn)
         return
@@ -140,6 +172,11 @@ def delete_ldap_account(user, config):
     conn = get_connection(config)
     if not check_if_dn_exists(conn, dn):
         return
+    remove_ldap_entry(user, config, conn, dn)
+
+
+def remove_ldap_entry(user, config, conn, dn):
+    """Delete or disable the given entry, depending on configuration."""
     if config["ldap_sync_delete_remote_account"]:
         try:
             conn.delete_s(dn)
