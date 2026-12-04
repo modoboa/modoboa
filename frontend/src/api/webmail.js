@@ -98,6 +98,25 @@ export default {
     }
     return repository.get(`/webmail/emails/source/`, { params })
   },
+  // The event of a calendar part, compared to the user's calendars.
+  // Silent: the message is displayed without it if it can't be read.
+  getInvitation(mailbox, mailid, partnum) {
+    const params = { mailbox, mailid, partnum }
+    return repository.get('/webmail/emails/invitation/', {
+      params,
+      ignoreErrors: true,
+    })
+  },
+  // action: save, delete, accept, tentative or decline
+  applyInvitationAction(mailbox, mailid, partnum, action, calendar) {
+    return repository.post('/webmail/emails/invitation/', {
+      mailbox,
+      mailid,
+      partnum,
+      action,
+      calendar,
+    })
+  },
   getEmailAttachment(mailbox, mailid, partnum) {
     const params = {
       mailbox,

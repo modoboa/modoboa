@@ -35,6 +35,20 @@ def _names(bs):
 
 
 class BodyStructureTestCase(SimpleTestCase):
+    def test_calendar_part_not_listed(self):
+        """An invitation is an attachment, but listings don't show it."""
+        invitation = (
+            '("text" "calendar" ("charset" "utf-8" "method" "REQUEST") NIL NIL '
+            '"7bit" 500 10 NIL NIL NIL NIL)'
+        )
+        bs = _load(_multipart("alternative", PLAIN, HTML, invitation))
+        self.assertEqual(_names(bs), ["part_3"])
+        self.assertEqual(bs.listed_attachments(), [])
+        bs = _load(
+            _multipart("mixed", _multipart("alternative", PLAIN, invitation), PDF)
+        )
+        self.assertEqual([att["name"] for att in bs.listed_attachments()], ["doc.pdf"])
+
     def test_related_at_top_level(self):
         """The images of a top-level multipart/related are inlines."""
         bs = _load(_multipart("related", _multipart("alternative", PLAIN, HTML), LOGO))

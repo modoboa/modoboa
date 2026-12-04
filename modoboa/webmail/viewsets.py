@@ -1,6 +1,9 @@
 """Webmail viewsets."""
 
+from email.mime.text import MIMEText
+
 from django import forms
+from django.conf import settings
 from django.core.validators import validate_email
 from django.http import Http404, HttpResponse
 from django.utils.http import content_disposition_header
@@ -19,7 +22,7 @@ from modoboa.parameters import tools as param_tools
 from modoboa.webmail import constants, lib, models, serializers
 from modoboa.webmail.exceptions import ImapError, WebmailInternalError
 from modoboa.webmail.lib import attachments
-from modoboa.webmail.lib.utils import convert_body
+from modoboa.webmail.lib.utils import allowed_sender_addresses, convert_body
 from modoboa.webmail.lib.imaputils import UID_RE, PARTNUM_RE
 from modoboa.webmail.lib.sendmail import send_mail, schedule_email
 
@@ -327,6 +330,8 @@ class UserEmailViewSet(ImapConnectionMixin, viewsets.GenericViewSet):
             return serializers.FlagSelectionSerializer
         if self.action == "tag":
             return serializers.TagSelectionSerializer
+        if self.action == "invitation":
+            return serializers.InvitationSerializer
         return serializers.EmailSerializer
 
     def list(self, request):
@@ -622,6 +627,78 @@ class UserEmailViewSet(ImapConnectionMixin, viewsets.GenericViewSet):
         # The size given by the server is the one of the encoded part
         resp["Content-Length"] = len(resp.content)
         return resp
+
+    # The calendars app is imported in the methods: it may be disabled
+
+    def _get_invitation(self, request, params):
+        """Fetch and parse the calendar part of a message."""
+        from modoboa.calendars import invitations
+
+        _validate_mailid(params["mailid"])
+        _validate_partnum(params["partnum"])
+        with lib.get_imapconnector(request) as imapc:
+            partdef, payload = imapc.fetchpart(
+                params["mailid"], params["mailbox"], params["partnum"]
+            )
+        if partdef is None or partdef["Content-Type"] not in constants.CALENDAR_TYPES:
+            raise Http404
+        content = lib.decode_payload(partdef["encoding"], payload)
+        max_size = size2integer(
+            request.localconfig.parameters.get_value(
+                "max_ics_file_size", app="calendars"
+            )
+        )
+        if len(content) > max_size:
+            raise exceptions.BadRequest(_("The calendar data is too big"))
+        try:
+            return invitations.parse(content)
+        except invitations.InvitationError as exc:
+            raise exceptions.BadRequest(str(exc)) from exc
+
+    @action(methods=["get", "post"], detail=False)
+    def invitation(self, request):
+        """The event of a calendar part (iMIP), and actions on it."""
+        if "modoboa.calendars" not in settings.MODOBOA_APPS:
+            raise Http404
+        from caldav.lib import error as caldav_error
+        from modoboa.calendars import invitations
+
+        data = request.data if request.method == "POST" else request.query_params
+        serializer = self.get_serializer(data=data)
+        serializer.is_valid(raise_exception=True)
+        params = serializer.validated_data
+        cal = self._get_invitation(request, params)
+        addresses = allowed_sender_addresses(request.user)
+        try:
+            if request.method == "POST":
+                self._apply_invitation_action(request, cal, addresses, params)
+            result = invitations.describe(request, cal, addresses)
+        except caldav_error.DAVError as exc:
+            raise exceptions.InternalError(
+                _("The calendar server could not be reached")
+            ) from exc
+        return response.Response(result)
+
+    def _apply_invitation_action(self, request, cal, addresses, params):
+        from modoboa.calendars import invitations
+
+        action = params.get("action")
+        if action is None:
+            raise exceptions.BadRequest(_("No action provided"))
+        try:
+            invitations.apply(request, cal, action, addresses, params.get("calendar"))
+        except invitations.InvitationError as exc:
+            raise exceptions.BadRequest(str(exc)) from exc
+        if action not in invitations.PARTSTATS:
+            return
+        # Sent once the calendar is up to date: if it fails, the user
+        # only has to answer again
+        attributes, ical = invitations.build_reply(request.user, cal, addresses, action)
+        part = MIMEText(ical, "calendar", "utf-8")
+        part.set_param("method", "REPLY")
+        sent, error = send_mail(request, attributes, [], extra_parts=[part])
+        if not sent:
+            raise exceptions.BadRequest(_("Your answer could not be sent: %s") % error)
 
 
 class ComposeSessionViewSet(ImapConnectionMixin, viewsets.GenericViewSet):

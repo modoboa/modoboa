@@ -134,7 +134,7 @@
 
     <MessageHeader
       v-if="email"
-      :message="email"
+      :message="headerMessage"
       class="mb-3"
       @download="downloadAttachment"
     />
@@ -148,6 +148,13 @@
       {{ $gettext('Message scheduled at:') }}
       {{ $date(email.scheduled_datetime) }}
     </v-alert>
+    <CalendarInvitationCard
+      v-if="invitationPart"
+      :mailbox="$route.query.mailbox"
+      :mailid="$route.query.mailid"
+      :partnum="invitationPart.partnum"
+      @shown="hideInvitationPart = $event"
+    />
     <RemoteContentBanner
       v-if="email?.remote_content_blocked && !enableImages"
       @show="enableImages = true"
@@ -171,13 +178,14 @@
 </template>
 
 <script setup>
-import { onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useGettext } from 'vue3-gettext'
 import { useBusStore, useWebmailStore } from '@/stores'
 import { useSpecialFolders } from '@/composables/webmail'
 import api from '@/api/webmail'
 import { downloadBlob } from '@/utils'
+import CalendarInvitationCard from '@/components/webmail/CalendarInvitationCard.vue'
 import EmailMessageBody from '@/components/webmail/EmailMessageBody.vue'
 import MessageHeader from '@/components/webmail/MessageHeader.vue'
 import RemoteContentBanner from '@/components/webmail/RemoteContentBanner.vue'
@@ -200,6 +208,25 @@ const emailSource = ref(null)
 const loaded = ref(false)
 const showEmailSource = ref(false)
 const working = ref(false)
+
+// Calendar part of an invitation (iMIP)
+const invitationPart = computed(() =>
+  email.value?.attachments?.find((attachment) =>
+    ['text/calendar', 'application/ics'].includes(attachment.content_type)
+  )
+)
+// The card replaces the calendar part, shown again only if it can't be read
+const hideInvitationPart = ref(true)
+const headerMessage = computed(() =>
+  invitationPart.value && hideInvitationPart.value
+    ? {
+        ...email.value,
+        attachments: email.value.attachments.filter(
+          (attachment) => attachment !== invitationPart.value
+        ),
+      }
+    : email.value
+)
 
 onMounted(() => {
   fetchMailContent()
