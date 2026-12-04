@@ -59,7 +59,7 @@
           <v-col cols="12" md="6">
             <DNSDetail v-model="domain" />
             <div class="mt-4" />
-            <ResourcesForm
+            <ResourcesView
               v-if="
                 limitsConfig.params &&
                 limitsConfig.params.enable_domain_limits &&
@@ -123,7 +123,7 @@ import DomainSummary from '@/components/admin/domains/DomainSummary.vue'
 import RelayDomainSummary from '@/components/admin/domains/RelayDomainSummary.vue'
 import DomainPolicy from '@/components/admin/domains/DomainPolicy.vue'
 import LoadingData from '@/components/tools/LoadingData.vue'
-import ResourcesForm from '@/components/tools/ResourcesForm.vue'
+import ResourcesView from '@/components/tools/ResourcesView.vue'
 import TimeSerieChart from '@/components/tools/TimeSerieChart.vue'
 import { useGettext } from 'vue3-gettext'
 import { computed, ref } from 'vue'

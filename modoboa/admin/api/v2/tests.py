@@ -578,6 +578,15 @@ class AccountViewSetTestCase(ModoAPITestCase):
         self.assertEqual(resp.status_code, 200)
         self.assertEqual(resp.json()["mailbox"]["quota_used"], 5 * 1048576)
 
+    def test_retrieve_own_resources_as_domain_admin(self):
+        """The dashboard relies on admins reading their own limits."""
+        admin = core_models.User.objects.get(username="admin@test.com")
+        self.authenticate_user(admin)
+        resp = self.client.get(reverse("v2:account-detail", args=[admin.pk]))
+        self.assertEqual(resp.status_code, 200)
+        names = {r["name"] for r in resp.json()["resources"]}
+        self.assertIn("mailboxes", names)
+
     def test_list_filter_by_domain(self):
         domain = models.Domain.objects.get(name="test.com")
         url = reverse("v2:account-list")
