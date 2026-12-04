@@ -250,6 +250,7 @@
     <ConfirmDialog ref="confirmAlias" />
     <ConfirmDialog ref="confirmAccount">
       <v-checkbox
+        v-if="'handle_mailboxes' in globalStore.capabilities"
         v-model="keepAccountFolder"
         :label="$gettext('Do not delete account folder')"
         hide-details
@@ -274,7 +275,7 @@ import ListToolbar from '@/components/tools/ListToolbar.vue'
 import ConfirmDialog from '@/components/tools/ConfirmDialog.vue'
 import ChooseColumnsForm from '@/components/tools/ChooseColumnsForm.vue'
 import { useRouter } from 'vue-router'
-import { useAuthStore, useBusStore, useDomainsStore } from '@/stores'
+import { useAuthStore, useBusStore, useDomainsStore, useGlobalStore } from '@/stores'
 import { useStoredRef } from '@/composables/storage'
 import accountsApi from '@/api/accounts'
 import aliasesApi from '@/api/aliases'
@@ -285,6 +286,7 @@ const router = useRouter()
 const { displayNotification } = useBusStore()
 const domainsStore = useDomainsStore()
 const authStore = useAuthStore()
+const globalStore = useGlobalStore()
 
 const availableAliasesColumns = {
   address: { title: $gettext('Address'), key: 'address' },

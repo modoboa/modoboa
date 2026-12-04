@@ -13,6 +13,7 @@ from django.utils.translation import gettext as _
 
 from modoboa.core.extensions import exts_pool
 from modoboa.core.password_hashers import get_configured_password_hasher, PasswordHasher
+from modoboa.lib import dovecot
 from modoboa.lib.api_client import ModoAPIClient
 from modoboa.rspamd.utils import get_rspamd_options
 
@@ -153,4 +154,11 @@ def get_capabilities():
 
     if not param_tools.get_global_parameter("hide_pro_promotion", app="core"):
         capabilities.update({"pro_promotion": {}})
+    # Mailbox directories are managed (the deletion dialogs offer to keep them).
+    # A remote Dovecot is out of reach: see Mailbox.delete_dir
+    if (
+        param_tools.get_global_parameter("handle_mailboxes", app="admin")
+        and dovecot.get_dovecot_operation_mode() == dovecot.DOVECOT_OPERATION_MODE_CMD
+    ):
+        capabilities.update({"handle_mailboxes": {}})
     return capabilities

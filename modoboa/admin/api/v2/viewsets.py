@@ -65,6 +65,17 @@ def _count(queryset):
     )
 
 
+def set_keepdir(keepdir: bool) -> None:
+    """Expose the keepdir intent to the mailbox pre_delete handler.
+
+    The handler can only reach the request via the thread-local store and
+    request.POST is empty for a JSON body.
+    """
+    current_request = lib_signals.get_request()
+    if current_request is not None:
+        current_request._keepdir = keepdir
+
+
 @extend_schema_view(
     retrieve=extend_schema(
         description="Retrieve a particular domain",
@@ -200,6 +211,7 @@ class DomainViewSet(
             raise PermissionDenied(_("You can't delete your own domain"))
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
+        set_keepdir(serializer.validated_data["keep_folder"])
         domain.delete(request.user, serializer.validated_data["keep_folder"])
         return response.Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -219,6 +231,7 @@ class DomainViewSet(
                 status=status.HTTP_400_BAD_REQUEST,
             )
         keep_folder = serializer.validated_data["keep_folder"]
+        set_keepdir(keep_folder)
         for domain in domains:
             domain.delete(request.user, keep_folder)
         return response.Response(status=status.HTTP_204_NO_CONTENT)
@@ -471,12 +484,7 @@ class AccountViewSet(v1_viewsets.AccountViewSet):
         account = self.get_object()
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        # The mailbox pre_delete handler needs the keepdir intent, but it can
-        # only reach the request via the thread-local store and request.POST
-        # is empty for a JSON body. Expose it explicitly.
-        current_request = lib_signals.get_request()
-        if current_request is not None:
-            current_request._keepdir = serializer.validated_data["keepdir"]
+        set_keepdir(serializer.validated_data["keepdir"])
         account.delete()
         return response.Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -494,6 +502,7 @@ class AccountViewSet(v1_viewsets.AccountViewSet):
         accounts = self.get_queryset().filter(pk__in=ids)
         if accounts.count() != len(set(ids)):
             return response.Response(status=status.HTTP_404_NOT_FOUND)
+        set_keepdir(serializer.validated_data["keepdir"])
         accounts.delete()
         return response.Response(status=status.HTTP_204_NO_CONTENT)
 

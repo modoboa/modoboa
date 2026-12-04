@@ -361,6 +361,20 @@ class CapabilitiesAPITestCase(ModoAPITestCase):
         self.assertEqual(resp.status_code, 200)
         self.assertNotIn("pro_promotion", resp.json()["capabilities"])
 
+    def test_capabilities_handle_mailboxes(self):
+        url = reverse("v2:capabilities")
+        self.set_global_parameter("handle_mailboxes", False, app="admin")
+        resp = self.client.get(url)
+        self.assertNotIn("handle_mailboxes", resp.json()["capabilities"])
+
+        self.set_global_parameter("handle_mailboxes", True, app="admin")
+        resp = self.client.get(url)
+        self.assertIn("handle_mailboxes", resp.json()["capabilities"])
+
+        with override_settings(DOVECOT_OPERATION_MODE="rest"):
+            resp = self.client.get(url)
+        self.assertNotIn("handle_mailboxes", resp.json()["capabilities"])
+
 
 class NotificationAPITestCase(ModoAPITestCase):
     def test_get_notifications(self):
