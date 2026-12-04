@@ -169,6 +169,7 @@
     </v-data-table-server>
     <ConfirmDialog ref="confirm">
       <v-checkbox
+        v-if="'handle_mailboxes' in globalStore.capabilities"
         v-model="keepDomainFolder"
         :label="$gettext('Do not delete domain folder')"
         hide-details
@@ -192,7 +193,7 @@
 </template>
 
 <script setup lang="js">
-import { useBusStore } from '@/stores'
+import { useBusStore, useGlobalStore } from '@/stores'
 import ListToolbar from '@/components/tools/ListToolbar.vue'
 import { useGettext } from 'vue3-gettext'
 import { useRouter } from 'vue-router'
@@ -212,6 +213,7 @@ const router = useRouter()
 
 const { canSetRole, canDeleteDomain } = usePermissions()
 const busStore = useBusStore()
+const globalStore = useGlobalStore()
 
 const domainHeaders = [
   { title: $gettext('Name'), key: 'name' },
