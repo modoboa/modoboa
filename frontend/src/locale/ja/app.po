@@ -65,11 +65,11 @@ msgstr ""
 #: src/components/account/APISetupForm.vue:94
 #: src/components/account/FidoAuthForm.vue:189
 #: src/components/admin/domains/DNSDetail.vue:268
-#: src/components/admin/domains/DomainList.vue:299
-#: src/components/admin/domains/DomainList.vue:326
-#: src/components/admin/identities/IdentityList.vue:570
-#: src/components/admin/identities/IdentityList.vue:610
-#: src/components/admin/identities/IdentityList.vue:639
+#: src/components/admin/domains/DomainList.vue:311
+#: src/components/admin/domains/DomainList.vue:338
+#: src/components/admin/identities/IdentityList.vue:642
+#: src/components/admin/identities/IdentityList.vue:682
+#: src/components/admin/identities/IdentityList.vue:711
 #: src/components/tools/CreationForm.vue:135
 #: src/layouts/webmail/WebmailLayout.vue:316
 #: src/views/calendars/CalendarView.vue:511
@@ -107,8 +107,8 @@ msgstr ""
 
 #: src/components/account/AutoReplyForm.vue:7
 #: src/components/admin/domains/DomainCreationForm.vue:226
-#: src/components/admin/domains/DomainList.vue:211
-#: src/components/admin/domains/DomainSummary.vue:68
+#: src/components/admin/domains/DomainList.vue:220
+#: src/components/admin/domains/DomainSummary.vue:85
 #: src/components/admin/domains/form_steps/DomainGeneralForm.vue:20
 #: src/components/admin/identities/AccountCreationForm.vue:112
 #: src/components/admin/identities/AccountEditForm.vue:49
@@ -117,8 +117,8 @@ msgstr ""
 #: src/components/admin/identities/AliasSummary.vue:16
 #: src/components/admin/identities/form_steps/AccountGeneralForm.vue:48
 #: src/components/admin/identities/form_steps/AliasGeneralForm.vue:53
-#: src/components/admin/identities/IdentityList.vue:281
-#: src/components/admin/identities/IdentityList.vue:320
+#: src/components/admin/identities/IdentityList.vue:293
+#: src/components/admin/identities/IdentityList.vue:332
 msgid "Enabled"
 msgstr ""
 
@@ -242,9 +242,9 @@ msgstr ""
 #: src/components/admin/domains/DomainAdminList.vue:112
 #: src/components/admin/domains/DomainAliasForm.vue:8
 #: src/components/admin/domains/DomainCreationForm.vue:223
-#: src/components/admin/domains/DomainList.vue:210
+#: src/components/admin/domains/DomainList.vue:219
 #: src/components/admin/domains/form_steps/DomainOptionsForm.vue:11
-#: src/components/admin/identities/IdentityList.vue:311
+#: src/components/admin/identities/IdentityList.vue:323
 #: src/components/admin/imap_migration/ProviderCreationForm.vue:53
 #: src/components/admin/imap_migration/ProvidersList.vue:96
 #: src/components/calendars/CalendarForm.vue:15
@@ -273,9 +273,9 @@ msgstr ""
 #: src/components/admin/alarms/AlarmList.vue:29
 #: src/components/admin/alarms/AlarmList.vue:111
 #: src/components/admin/domains/DomainList.vue:34
-#: src/components/admin/domains/DomainList.vue:234
+#: src/components/admin/domains/DomainList.vue:246
 #: src/components/admin/identities/IdentityList.vue:77
-#: src/components/admin/identities/IdentityList.vue:396
+#: src/components/admin/identities/IdentityList.vue:433
 #: src/components/admin/imap_migration/MigrationsList.vue:69
 #: src/components/admin/imap_migration/ProvidersList.vue:102
 #: src/components/contacts/ContactList.vue:220
@@ -292,11 +292,11 @@ msgstr ""
 
 #: src/components/account/FidoAuthForm.vue:193
 #: src/components/admin/domains/DNSDetail.vue:270
-#: src/components/admin/domains/DomainList.vue:305
-#: src/components/admin/domains/DomainList.vue:330
-#: src/components/admin/identities/IdentityList.vue:575
-#: src/components/admin/identities/IdentityList.vue:615
-#: src/components/admin/identities/IdentityList.vue:644
+#: src/components/admin/domains/DomainList.vue:317
+#: src/components/admin/domains/DomainList.vue:342
+#: src/components/admin/identities/IdentityList.vue:647
+#: src/components/admin/identities/IdentityList.vue:687
+#: src/components/admin/identities/IdentityList.vue:716
 #: src/components/tools/CreationForm.vue:142
 #: src/layouts/webmail/WebmailLayout.vue:321
 msgid "No"
@@ -304,11 +304,11 @@ msgstr ""
 
 #: src/components/account/FidoAuthForm.vue:194
 #: src/components/admin/domains/DNSDetail.vue:271
-#: src/components/admin/domains/DomainList.vue:306
-#: src/components/admin/domains/DomainList.vue:331
-#: src/components/admin/identities/IdentityList.vue:574
-#: src/components/admin/identities/IdentityList.vue:614
-#: src/components/admin/identities/IdentityList.vue:643
+#: src/components/admin/domains/DomainList.vue:318
+#: src/components/admin/domains/DomainList.vue:343
+#: src/components/admin/identities/IdentityList.vue:646
+#: src/components/admin/identities/IdentityList.vue:686
+#: src/components/admin/identities/IdentityList.vue:715
 #: src/components/tools/CreationForm.vue:141
 #: src/layouts/webmail/WebmailLayout.vue:320
 msgid "Yes"
@@ -462,7 +462,7 @@ msgid "No login recorded yet"
 msgstr ""
 
 #: src/components/account/LoginHistory.vue:54
-#: src/components/admin/logs/AuditTrailList.vue:131
+#: src/components/admin/logs/AuditTrailList.vue:145
 #: src/components/admin/logs/MessageList.vue:38
 #: src/components/quarantine/QuarantineList.vue:238
 #: src/components/webmail/EmailList.vue:269
@@ -484,7 +484,7 @@ msgstr ""
 #: src/components/account/ProfileForm.vue:9
 #: src/components/admin/identities/AccountCreationForm.vue:101
 #: src/components/admin/identities/form_steps/AccountGeneralForm.vue:18
-#: src/components/admin/identities/IdentityList.vue:313
+#: src/components/admin/identities/IdentityList.vue:325
 #: src/components/contacts/ContactForm.vue:12
 #: src/components/contacts/ContactList.vue:217
 msgid "First name"
@@ -501,7 +501,7 @@ msgstr ""
 #: src/components/account/ProfileForm.vue:22
 #: src/components/admin/identities/AccountSummary.vue:27
 #: src/components/admin/identities/form_steps/AccountProfileForm.vue:3
-#: src/components/admin/identities/IdentityList.vue:327
+#: src/components/admin/identities/IdentityList.vue:339
 msgid "Language"
 msgstr ""
 
@@ -521,7 +521,7 @@ msgstr ""
 #: src/components/account/ProfileForm.vue:50
 #: src/components/admin/identities/AccountSummary.vue:37
 #: src/components/admin/identities/form_steps/AccountProfileForm.vue:13
-#: src/components/admin/identities/IdentityList.vue:329
+#: src/components/admin/identities/IdentityList.vue:341
 #: src/components/contacts/PhoneNumberField.vue:5
 msgid "Phone number"
 msgstr ""
@@ -529,7 +529,7 @@ msgstr ""
 #: src/components/account/ProfileForm.vue:54
 #: src/components/admin/identities/AccountSummary.vue:33
 #: src/components/admin/identities/form_steps/AccountProfileForm.vue:19
-#: src/components/admin/identities/IdentityList.vue:333
+#: src/components/admin/identities/IdentityList.vue:345
 msgid "Secondary email"
 msgstr ""
 
@@ -591,7 +591,7 @@ msgstr ""
 #: src/components/webmail/MailboxShareDialog.vue:88
 #: src/components/webmail/TagsForm.vue:48
 #: src/layouts/connected/ConnectedLayout.vue:50
-#: src/views/webmail/EmailView.vue:164
+#: src/views/webmail/EmailView.vue:171
 msgid "Close"
 msgstr ""
 
@@ -673,7 +673,7 @@ msgstr ""
 #: src/components/admin/identities/form_steps/AliasGeneralForm.vue:21
 #: src/components/admin/identities/IdentityList.vue:47
 #: src/components/admin/logs/AuditTrailList.vue:46
-#: src/components/admin/logs/AuditTrailList.vue:134
+#: src/components/admin/logs/AuditTrailList.vue:148
 #: src/components/tools/StatisticsDomainSelect.vue:11
 #: src/views/admin/domains/DomainsView.vue:22
 #: src/views/admin/domains/DomainView.vue:6
@@ -694,18 +694,18 @@ msgstr ""
 #: src/components/admin/alarms/AlarmList.vue:127
 #: src/components/admin/alarms/AlarmList.vue:138
 #: src/components/admin/domains/DomainAliasForm.vue:41
-#: src/components/admin/domains/DomainList.vue:355
-#: src/components/admin/domains/DomainList.vue:400
-#: src/components/admin/identities/IdentityList.vue:530
-#: src/components/admin/identities/IdentityList.vue:542
-#: src/components/admin/identities/IdentityList.vue:555
+#: src/components/admin/domains/DomainList.vue:367
+#: src/components/admin/domains/DomainList.vue:412
+#: src/components/admin/identities/IdentityList.vue:602
+#: src/components/admin/identities/IdentityList.vue:614
+#: src/components/admin/identities/IdentityList.vue:627
 #: src/components/admin/imap_migration/MigrationsList.vue:109
 #: src/components/admin/imap_migration/ProvidersList.vue:128
 #: src/components/calendars/EventForm.vue:182
 #: src/components/contacts/CategoryForm.vue:18
 #: src/components/contacts/ContactList.vue:235
 #: src/components/webmail/EmailList.vue:36
-#: src/components/webmail/EmailListItem.vue:132
+#: src/components/webmail/EmailListItem.vue:137
 #: src/components/webmail/TagsForm.vue:27 src/views/account/FiltersView.vue:345
 #: src/views/calendars/CalendarView.vue:262
 #: src/views/calendars/CalendarView.vue:337 src/views/webmail/EmailView.vue:64
@@ -772,8 +772,8 @@ msgid "Accounts"
 msgstr ""
 
 #: src/components/admin/dashboard/GlobalStatisticsWidget.vue:52
-#: src/components/admin/domains/DomainList.vue:212
-#: src/components/admin/domains/DomainSummary.vue:64
+#: src/components/admin/domains/DomainList.vue:221
+#: src/components/admin/domains/DomainSummary.vue:81
 #: src/components/admin/identities/AccountAliases.vue:4
 #: src/components/admin/identities/AccountCreationForm.vue:146
 #: src/components/admin/identities/AccountCreationForm.vue:149
@@ -973,7 +973,7 @@ msgstr ""
 #: src/components/admin/identities/AccountSenderAddresses.vue:73
 #: src/components/admin/identities/AliasCreationForm.vue:60
 #: src/components/admin/identities/AliasEditForm.vue:16
-#: src/components/admin/identities/IdentityList.vue:280
+#: src/components/admin/identities/IdentityList.vue:292
 #: src/components/admin/imap_migration/ProviderCreationForm.vue:54
 #: src/components/admin/imap_migration/ProvidersList.vue:97
 #: src/components/contacts/ContactForm.vue:85
@@ -1024,7 +1024,7 @@ msgid "Administrators of"
 msgstr ""
 
 #: src/components/admin/domains/DomainAdminList.vue:9
-#: src/components/admin/domains/DomainList.vue:390
+#: src/components/admin/domains/DomainList.vue:402
 msgid "Administrators"
 msgstr ""
 
@@ -1156,18 +1156,18 @@ msgid "Enable DKIM signing"
 msgstr ""
 
 #: src/components/admin/domains/DomainCreationForm.vue:250
-#: src/components/admin/domains/DomainList.vue:220
+#: src/components/admin/domains/DomainList.vue:229
 #: src/components/admin/domains/DomainSummary.vue:16
 #: src/components/admin/domains/form_steps/DomainLimitationsForm.vue:5
 #: src/components/admin/identities/AccountCreationForm.vue:129
 #: src/components/admin/identities/AccountSummary.vue:52
 #: src/components/admin/identities/form_steps/AccountMailboxForm.vue:3
-#: src/components/admin/identities/IdentityList.vue:322
+#: src/components/admin/identities/IdentityList.vue:334
 msgid "Quota"
 msgstr ""
 
 #: src/components/admin/domains/DomainCreationForm.vue:252
-#: src/components/admin/domains/DomainSummary.vue:23
+#: src/components/admin/domains/DomainSummary.vue:40
 #: src/components/admin/domains/form_steps/DomainLimitationsForm.vue:19
 msgid "Default mailbox quota"
 msgstr ""
@@ -1303,48 +1303,48 @@ msgid "Relay"
 msgstr ""
 
 #: src/components/admin/domains/DomainList.vue:105
-#: src/components/admin/domains/DomainList.vue:116
+#: src/components/admin/domains/DomainList.vue:123
 #: src/components/admin/domains/DomainSummary.vue:18
-#: src/components/admin/domains/DomainSummary.vue:25
-#: src/components/admin/domains/DomainSummary.vue:56
-#: src/components/admin/identities/AccountSummary.vue:54
-#: src/components/admin/identities/IdentityList.vue:169
-#: src/components/admin/identities/IdentityList.vue:198
+#: src/components/admin/domains/DomainSummary.vue:42
+#: src/components/admin/domains/DomainSummary.vue:73
+#: src/components/admin/identities/AccountSummary.vue:55
+#: src/components/admin/identities/IdentityList.vue:177
+#: src/components/admin/identities/IdentityList.vue:206
 #: src/components/tools/ResourcesView.vue:9
 msgid "Unlimited"
 msgstr ""
 
-#: src/components/admin/domains/DomainList.vue:166
+#: src/components/admin/domains/DomainList.vue:174
 msgid "Do not delete domain folder"
 msgstr ""
 
-#: src/components/admin/domains/DomainList.vue:214
+#: src/components/admin/domains/DomainList.vue:223
 msgid "DNS status"
 msgstr ""
 
-#: src/components/admin/domains/DomainList.vue:218
+#: src/components/admin/domains/DomainList.vue:227
 msgid "Sending limit"
 msgstr ""
 
-#: src/components/admin/domains/DomainList.vue:300
+#: src/components/admin/domains/DomainList.vue:312
 msgid "Do you really want to delete the domain %{ domain }?"
 msgstr ""
 
-#: src/components/admin/domains/DomainList.vue:317
+#: src/components/admin/domains/DomainList.vue:329
 msgid "Domain deleted"
 msgstr ""
 
-#: src/components/admin/domains/DomainList.vue:327
+#: src/components/admin/domains/DomainList.vue:339
 msgid "Do you really want to delete the selected domains?"
 msgstr ""
 
-#: src/components/admin/domains/DomainList.vue:346
+#: src/components/admin/domains/DomainList.vue:358
 msgid "Domains deleted"
 msgstr ""
 
-#: src/components/admin/domains/DomainList.vue:395
-#: src/components/admin/identities/IdentityList.vue:525
-#: src/components/admin/identities/IdentityList.vue:537
+#: src/components/admin/domains/DomainList.vue:407
+#: src/components/admin/identities/IdentityList.vue:597
+#: src/components/admin/identities/IdentityList.vue:609
 #: src/components/admin/imap_migration/ProvidersList.vue:134
 #: src/components/contacts/ContactList.vue:230
 #: src/components/webmail/MailboxShareDialog.vue:70
@@ -1354,7 +1354,7 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: src/components/admin/domains/DomainList.vue:408
+#: src/components/admin/domains/DomainList.vue:420
 #: src/layouts/admin/AdminLayout.vue:92
 msgid "Alarms"
 msgstr ""
@@ -1451,8 +1451,8 @@ msgstr ""
 #: src/components/admin/domains/DomainSummary.vue:8
 #: src/components/admin/identities/AccountSummary.vue:8
 #: src/components/admin/identities/AliasSummary.vue:8
-#: src/components/admin/identities/IdentityList.vue:295
-#: src/components/admin/identities/IdentityList.vue:349
+#: src/components/admin/identities/IdentityList.vue:307
+#: src/components/admin/identities/IdentityList.vue:361
 msgid "Creation date"
 msgstr ""
 
@@ -1460,28 +1460,23 @@ msgstr ""
 msgid "Last modification date"
 msgstr ""
 
-#: src/components/admin/domains/DomainSummary.vue:20
-#: src/components/admin/identities/AccountSummary.vue:65
-msgid "MB"
-msgstr ""
-
-#: src/components/admin/domains/DomainSummary.vue:30
-#: src/components/admin/identities/AccountSummary.vue:76
+#: src/components/admin/domains/DomainSummary.vue:47
+#: src/components/admin/identities/AccountSummary.vue:80
 msgid "Daily sending limit"
 msgstr ""
 
-#: src/components/admin/domains/DomainSummary.vue:38
-#: src/components/admin/identities/AccountSummary.vue:79
-#: src/components/admin/identities/IdentityList.vue:194
+#: src/components/admin/domains/DomainSummary.vue:55
+#: src/components/admin/identities/AccountSummary.vue:83
+#: src/components/admin/identities/IdentityList.vue:202
 msgid "Sending forbidden"
 msgstr ""
 
-#: src/components/admin/domains/DomainSummary.vue:51
-#: src/components/admin/identities/AccountSummary.vue:94
+#: src/components/admin/domains/DomainSummary.vue:68
+#: src/components/admin/identities/AccountSummary.vue:98
 msgid "messages"
 msgstr ""
 
-#: src/components/admin/domains/DomainSummary.vue:60
+#: src/components/admin/domains/DomainSummary.vue:77
 msgid "Mailboxes"
 msgstr ""
 
@@ -1540,7 +1535,7 @@ msgstr ""
 #: src/components/admin/identities/AccountCreationForm.vue:165
 #: src/components/admin/identities/AccountEditForm.vue:13
 #: src/components/admin/identities/AccountSummary.vue:23
-#: src/components/admin/identities/IdentityList.vue:321
+#: src/components/admin/identities/IdentityList.vue:333
 msgid "Role"
 msgstr ""
 
@@ -1674,14 +1669,14 @@ msgstr ""
 #: src/components/admin/identities/AliasCreationForm.vue:66
 #: src/components/admin/identities/AliasSummary.vue:26
 #: src/components/admin/identities/form_steps/AliasGeneralForm.vue:56
-#: src/components/admin/identities/IdentityList.vue:287
+#: src/components/admin/identities/IdentityList.vue:299
 msgid "Expire at"
 msgstr ""
 
 #: src/components/admin/identities/AliasCreationForm.vue:72
 #: src/components/admin/identities/AliasSummary.vue:30
 #: src/components/admin/identities/form_steps/AliasGeneralForm.vue:58
-#: src/components/admin/identities/IdentityList.vue:291
+#: src/components/admin/identities/IdentityList.vue:303
 #: src/components/calendars/EventForm.vue:161
 #: src/views/admin/InformationView.vue:231
 msgid "Description"
@@ -1692,7 +1687,7 @@ msgstr ""
 #: src/components/admin/identities/AliasCreationForm.vue:97
 #: src/components/admin/identities/AliasEditForm.vue:41
 #: src/components/admin/identities/AliasRecipientsSummary.vue:4
-#: src/components/admin/identities/IdentityList.vue:283
+#: src/components/admin/identities/IdentityList.vue:295
 #: src/components/webmail/EmailList.vue:266
 msgid "Recipients"
 msgstr ""
@@ -1859,68 +1854,68 @@ msgstr ""
 msgid "Customize displayed columns"
 msgstr ""
 
-#: src/components/admin/identities/IdentityList.vue:173
-#: src/components/admin/identities/IdentityList.vue:202
+#: src/components/admin/identities/IdentityList.vue:181
+#: src/components/admin/identities/IdentityList.vue:210
 msgid "No mailbox"
 msgstr ""
 
-#: src/components/admin/identities/IdentityList.vue:210
+#: src/components/admin/identities/IdentityList.vue:218
 msgid "Deleting..."
 msgstr ""
 
-#: src/components/admin/identities/IdentityList.vue:246
+#: src/components/admin/identities/IdentityList.vue:255
 msgid "Do not delete account folder"
 msgstr ""
 
-#: src/components/admin/identities/IdentityList.vue:299
+#: src/components/admin/identities/IdentityList.vue:311
 msgid "Last modification"
 msgstr ""
 
-#: src/components/admin/identities/IdentityList.vue:317
+#: src/components/admin/identities/IdentityList.vue:329
 msgid "Last Name"
 msgstr ""
 
-#: src/components/admin/identities/IdentityList.vue:324
+#: src/components/admin/identities/IdentityList.vue:336
 msgid "Message limit"
 msgstr ""
 
-#: src/components/admin/identities/IdentityList.vue:337
+#: src/components/admin/identities/IdentityList.vue:349
 msgid "TFA enabled"
 msgstr ""
 
-#: src/components/admin/identities/IdentityList.vue:341
+#: src/components/admin/identities/IdentityList.vue:353
 msgid "TOTP enabled"
 msgstr ""
 
-#: src/components/admin/identities/IdentityList.vue:345
+#: src/components/admin/identities/IdentityList.vue:357
 msgid "WebAutn enabled"
 msgstr ""
 
-#: src/components/admin/identities/IdentityList.vue:353
+#: src/components/admin/identities/IdentityList.vue:365
 msgid "Last login"
 msgstr ""
 
-#: src/components/admin/identities/IdentityList.vue:571
+#: src/components/admin/identities/IdentityList.vue:643
 msgid "Are you sure you want to delete this identity ?"
 msgstr ""
 
-#: src/components/admin/identities/IdentityList.vue:587
+#: src/components/admin/identities/IdentityList.vue:659
 msgid "Account deleted"
 msgstr ""
 
-#: src/components/admin/identities/IdentityList.vue:611
+#: src/components/admin/identities/IdentityList.vue:683
 msgid "Are you sure you want to delete the selected accounts?"
 msgstr ""
 
-#: src/components/admin/identities/IdentityList.vue:630
+#: src/components/admin/identities/IdentityList.vue:702
 msgid "Accounts deleted"
 msgstr ""
 
-#: src/components/admin/identities/IdentityList.vue:640
+#: src/components/admin/identities/IdentityList.vue:712
 msgid "Are you sure you want to delete this alias?"
 msgstr ""
 
-#: src/components/admin/identities/IdentityList.vue:655
+#: src/components/admin/identities/IdentityList.vue:727
 msgid "Alias deleted"
 msgstr ""
 
@@ -2126,7 +2121,7 @@ msgid "Export the filtered entries to CSV"
 msgstr ""
 
 #: src/components/admin/logs/AuditTrailList.vue:34
-#: src/components/admin/logs/AuditTrailList.vue:132
+#: src/components/admin/logs/AuditTrailList.vue:146
 msgid "Action"
 msgstr ""
 
@@ -2135,7 +2130,7 @@ msgstr ""
 msgid "Period"
 msgstr ""
 
-#: src/components/admin/logs/AuditTrailList.vue:133
+#: src/components/admin/logs/AuditTrailList.vue:147
 msgid "Actor"
 msgstr ""
 
@@ -2220,6 +2215,7 @@ msgstr ""
 
 #: src/components/calendars/CalendarForm.vue:102
 #: src/components/calendars/SharedWithMeCalendarForm.vue:65
+#: src/components/webmail/CalendarInvitationCard.vue:307
 msgid "Calendar updated"
 msgstr ""
 
@@ -2304,6 +2300,7 @@ msgid "Every year"
 msgstr ""
 
 #: src/components/calendars/EventForm.vue:252
+#: src/components/webmail/CalendarInvitationCard.vue:21
 msgid "Event"
 msgstr ""
 
@@ -2690,11 +2687,11 @@ msgstr ""
 msgid "Resources usage"
 msgstr ""
 
-#: src/components/tools/ResourcesView.vue:37
+#: src/components/tools/ResourcesView.vue:55
 msgid "No quota"
 msgstr ""
 
-#: src/components/tools/ResourcesView.vue:39
+#: src/components/tools/ResourcesView.vue:57
 msgid "Creation denied"
 msgstr ""
 
@@ -2770,6 +2767,111 @@ msgstr ""
 
 #: src/components/webmail/BodyEditor.vue:86
 msgid "Continue"
+msgstr ""
+
+#: src/components/webmail/CalendarInvitationCard.vue:15
+msgid "Loading the invitation..."
+msgstr ""
+
+#: src/components/webmail/CalendarInvitationCard.vue:36
+msgid "Organized by %{ name }"
+msgstr ""
+
+#: src/components/webmail/CalendarInvitationCard.vue:51
+msgid ""
+"This message does not come from the organizer of the event in your calendar."
+msgstr ""
+
+#: src/components/webmail/CalendarInvitationCard.vue:79
+msgid "Calendar to add the event to"
+msgstr ""
+
+#: src/components/webmail/CalendarInvitationCard.vue:128
+msgid "Accepted"
+msgstr ""
+
+#: src/components/webmail/CalendarInvitationCard.vue:133
+#: src/components/webmail/CalendarInvitationCard.vue:262
+msgid "Maybe"
+msgstr ""
+
+#: src/components/webmail/CalendarInvitationCard.vue:138
+msgid "Declined"
+msgstr ""
+
+#: src/components/webmail/CalendarInvitationCard.vue:143
+msgid "Awaiting your answer"
+msgstr ""
+
+#: src/components/webmail/CalendarInvitationCard.vue:179
+msgid "Recurring event"
+msgstr ""
+
+#: src/components/webmail/CalendarInvitationCard.vue:197
+msgid "Cancelled"
+msgstr ""
+
+#: src/components/webmail/CalendarInvitationCard.vue:213
+msgid "This event is not in your calendars yet."
+msgstr ""
+
+#: src/components/webmail/CalendarInvitationCard.vue:215
+msgid "This message updates the event of your calendar \"%{ name }\"."
+msgstr ""
+
+#: src/components/webmail/CalendarInvitationCard.vue:220
+msgid "This event is in your calendar \"%{ name }\"."
+msgstr ""
+
+#: src/components/webmail/CalendarInvitationCard.vue:222
+msgid "This message is older than the event of your calendar \"%{ name }\"."
+msgstr ""
+
+#: src/components/webmail/CalendarInvitationCard.vue:227
+msgid ""
+"This event has been cancelled. It is still in your calendar \"%{ name }\"."
+msgstr ""
+
+#: src/components/webmail/CalendarInvitationCard.vue:232
+msgid "This event has been cancelled."
+msgstr ""
+
+#: src/components/webmail/CalendarInvitationCard.vue:254
+msgid "Accept"
+msgstr ""
+
+#: src/components/webmail/CalendarInvitationCard.vue:270
+msgid "Decline"
+msgstr ""
+
+#: src/components/webmail/CalendarInvitationCard.vue:281
+msgid "Add without answering"
+msgstr ""
+
+#: src/components/webmail/CalendarInvitationCard.vue:282
+msgid "Add to calendar"
+msgstr ""
+
+#: src/components/webmail/CalendarInvitationCard.vue:290
+msgid "Update without answering"
+msgstr ""
+
+#: src/components/webmail/CalendarInvitationCard.vue:291
+msgid "Update the event"
+msgstr ""
+
+#: src/components/webmail/CalendarInvitationCard.vue:297
+msgid "Remove from my calendar"
+msgstr ""
+
+#: src/components/webmail/CalendarInvitationCard.vue:308
+msgid "Event removed from your calendar"
+msgstr ""
+
+#: src/components/webmail/CalendarInvitationCard.vue:309
+#: src/components/webmail/CalendarInvitationCard.vue:310
+#: src/components/webmail/CalendarInvitationCard.vue:311
+msgid "Your answer has been sent"
 msgstr ""
 
 #: src/components/webmail/ComposeEmailForm.vue:37
@@ -3057,7 +3159,7 @@ msgstr ""
 msgid "(no subject)"
 msgstr ""
 
-#: src/components/webmail/EmailListItem.vue:127
+#: src/components/webmail/EmailListItem.vue:132
 msgid "Reschedule"
 msgstr ""
 
@@ -3713,7 +3815,7 @@ msgstr ""
 msgid "Add a category"
 msgstr ""
 
-#: src/views/DashboardView.vue:75
+#: src/views/DashboardView.vue:79
 msgid "Welcome to Modoboa"
 msgstr ""
 
@@ -3745,7 +3847,7 @@ msgstr ""
 msgid "Hide full headers"
 msgstr ""
 
-#: src/views/quarantine/MessageView.vue:199 src/views/webmail/EmailView.vue:267
+#: src/views/quarantine/MessageView.vue:199 src/views/webmail/EmailView.vue:294
 msgid "Message deleted"
 msgstr ""
 
@@ -3795,15 +3897,15 @@ msgstr ""
 msgid "Message scheduled at:"
 msgstr ""
 
-#: src/views/webmail/EmailView.vue:157
+#: src/views/webmail/EmailView.vue:164
 msgid "Message source"
 msgstr ""
 
-#: src/views/webmail/EmailView.vue:282
+#: src/views/webmail/EmailView.vue:309
 msgid "Message marked as junk"
 msgstr ""
 
-#: src/views/webmail/EmailView.vue:297
+#: src/views/webmail/EmailView.vue:324
 msgid "Message marked as not junk"
 msgstr ""
 

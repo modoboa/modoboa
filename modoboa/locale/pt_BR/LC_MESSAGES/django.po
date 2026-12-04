@@ -26,7 +26,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Modoboa\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-13 14:54+0100\n"
+"POT-Creation-Date: 2026-12-04 16:28+0100\n"
 "PO-Revision-Date: 2011-07-01 08:15+0000\n"
 "Last-Translator: Rafael Barretto Alves <ch3yd@hotmail.com>, "
 "2013,2015-2017,2025\n"
@@ -53,106 +53,106 @@ msgstr ""
 "Cota padrão em MB aplicada para caixas de correio. Um valor 0 significa que "
 "não há cota."
 
-#: admin/api/v1/serializers.py:96 admin/api/v1/serializers.py:181
+#: admin/api/v1/serializers.py:98 admin/api/v1/serializers.py:183
 #: lib/validators.py:13 relaydomains/api/v1/serializers.py:63
 msgid "Enter a valid domain name"
 msgstr "Digite um nome de domínio válido"
 
-#: admin/api/v1/serializers.py:99 relaydomains/api/v1/serializers.py:66
+#: admin/api/v1/serializers.py:101 relaydomains/api/v1/serializers.py:66
 #, fuzzy
 #| msgid "Alias with this name already exists"
 msgid "domain alias with this name already exists"
 msgstr "Já existe um apelido com este nome"
 
-#: admin/api/v1/serializers.py:108
+#: admin/api/v1/serializers.py:110
 msgid "No authorized MX record found for this domain"
 msgstr "Nenhum registro MX autorizado encontrado para este domínio"
 
-#: admin/api/v1/serializers.py:126
+#: admin/api/v1/serializers.py:128
 msgid "Cannot be greater than domain quota"
 msgstr "Não pode ser maior que a cota de domínio"
 
-#: admin/api/v1/serializers.py:172 admin/api/v1/serializers.py:424
-#: admin/api/v1/serializers.py:472 admin/api/v2/serializers.py:402
-#: admin/api/v2/serializers.py:724 admin/api/v2/serializers.py:777
+#: admin/api/v1/serializers.py:174 admin/api/v1/serializers.py:431
+#: admin/api/v1/serializers.py:479 admin/api/v2/serializers.py:402
+#: admin/api/v2/serializers.py:735 admin/api/v2/serializers.py:788
 #: admin/models/alias.py:45 calendars/serializers.py:218
 msgid "Permission denied."
 msgstr "Permissão negada."
 
-#: admin/api/v1/serializers.py:183
+#: admin/api/v1/serializers.py:185
 #, fuzzy
 #| msgid "Alias with this name already exists"
 msgid "domain with this name already exists"
 msgstr "Já existe um apelido com este nome"
 
-#: admin/api/v1/serializers.py:196
+#: admin/api/v1/serializers.py:198
 #, fuzzy
 #| msgid "Alias with this name already exists"
 msgid ""
 "domain with this name already exists, rename or delete this domain alias"
 msgstr "Já existe um apelido com este nome"
 
-#: admin/api/v1/serializers.py:259 admin/api/v2/serializers.py:118
-#: admin/api/v2/serializers.py:612 amavis/serializers.py:39
+#: admin/api/v1/serializers.py:267 admin/api/v2/serializers.py:118
+#: admin/api/v2/serializers.py:615 amavis/serializers.py:39
 #: core/api/v2/serializers.py:230 core/api/v2/serializers.py:232
 #: core/api/v2/serializers.py:241 transport/backends.py:40
 msgid "This field is required"
 msgstr "Este campo é obrigatório"
 
-#: admin/api/v1/serializers.py:271
+#: admin/api/v1/serializers.py:279
 msgid ""
 "List of administered domains (resellers and domain administrators only)."
 msgstr ""
 "Lista de domínios administrados (somente revendedores e administradores de "
 "domínio)."
 
-#: admin/api/v1/serializers.py:355
+#: admin/api/v1/serializers.py:362
 #, fuzzy
 #| msgid "Enter a valid domain name"
 msgid "Invalid character in username."
 msgstr "Digite um nome de domínio válido"
 
-#: admin/api/v1/serializers.py:361
+#: admin/api/v1/serializers.py:368
 #, fuzzy
 #| msgid "This alias already exists"
 msgid "This username is already used."
 msgstr "Este apelido já existe"
 
-#: admin/api/v1/serializers.py:381
+#: admin/api/v1/serializers.py:388
 msgid "This field can't be changed for this account."
 msgstr ""
 
-#: admin/api/v1/serializers.py:391 admin/api/v2/serializers.py:684
+#: admin/api/v1/serializers.py:398 admin/api/v2/serializers.py:695
 msgid "Not allowed for this role."
 msgstr "Não é permitido para esta função."
 
-#: admin/api/v1/serializers.py:409
+#: admin/api/v1/serializers.py:416
 msgid "Must be equal to mailbox full_address"
 msgstr "Deve ser igual a full_address de caixa de correio"
 
-#: admin/api/v1/serializers.py:415 admin/api/v1/serializers.py:458
-#: admin/api/v2/serializers.py:758 calendars/serializers.py:316
+#: admin/api/v1/serializers.py:422 admin/api/v1/serializers.py:465
+#: admin/api/v2/serializers.py:769 calendars/serializers.py:316
 #: calendars/serializers.py:385 pdfcredentials/api/v2/serializers.py:91
 msgid "This field is required."
 msgstr "Este campo é obrigatório."
 
-#: admin/api/v1/serializers.py:469 admin/api/v2/serializers.py:774
+#: admin/api/v1/serializers.py:476 admin/api/v2/serializers.py:785
 msgid "Local domain {} does not exist"
 msgstr "Domínio local {} não existe"
 
-#: admin/api/v1/serializers.py:569
+#: admin/api/v1/serializers.py:576
 msgid "A list of recipient"
 msgstr "Uma lista de destinatários"
 
-#: admin/api/v1/serializers.py:585 admin/api/v2/viewsets.py:514
+#: admin/api/v1/serializers.py:592 admin/api/v2/viewsets.py:585
 msgid "This alias already exists"
 msgstr "Este apelido já existe"
 
-#: admin/api/v1/serializers.py:621
+#: admin/api/v1/serializers.py:628
 msgid "You don't have access to this domain."
 msgstr "Você não tem acesso a este domínio."
 
-#: admin/api/v1/serializers.py:630
+#: admin/api/v1/serializers.py:637
 msgid "You don't have access to this mailbox."
 msgstr "Você não tem acesso a esta caixa de correio."
 
@@ -202,37 +202,37 @@ msgstr "Desative a migração imap antes de desativar esta opção."
 msgid "Define at least one authorized network / address"
 msgstr "Defina pelo menos uma rede/endereço autorizado"
 
-#: admin/api/v2/serializers.py:717
+#: admin/api/v2/serializers.py:728
 msgid "An account with a mailbox must use an email address as username."
 msgstr ""
 
-#: admin/api/v2/serializers.py:741
+#: admin/api/v2/serializers.py:752
 msgid "The left part of an email address can't be more than 64 characters."
 msgstr ""
 "A parte à esquerda de um endereço de e-mail não pode ter mais de 64 "
 "caracteres."
 
-#: admin/api/v2/serializers.py:763
+#: admin/api/v2/serializers.py:774
 msgid "A mailbox is required to create aliases."
 msgstr "Uma caixa de correio é necessária para criar apelidos."
 
-#: admin/api/v2/serializers.py:1006
+#: admin/api/v2/serializers.py:1019
 msgid "Unknown status"
 msgstr "Status desconhecido"
 
-#: admin/api/v2/viewsets.py:136
+#: admin/api/v2/viewsets.py:208
 msgid "You don't have access to this domain"
 msgstr "Você não tem acesso a este domínio"
 
-#: admin/api/v2/viewsets.py:139 admin/api/v2/viewsets.py:157
+#: admin/api/v2/viewsets.py:211 admin/api/v2/viewsets.py:230
 msgid "You can't delete your own domain"
 msgstr "Você não pode excluir seu próprio domínio"
 
-#: admin/api/v2/viewsets.py:172
+#: admin/api/v2/viewsets.py:246
 msgid "DKIM signing is not enabled for this domain"
 msgstr ""
 
-#: admin/api/v2/viewsets.py:429 core/handlers.py:109
+#: admin/api/v2/viewsets.py:499 core/handlers.py:131
 msgid "You can't delete your own account"
 msgstr "Você não pode remover sua própria conta"
 
@@ -590,16 +590,16 @@ msgstr "[modoboa] Problema(s) de MX para o domínio {}"
 msgid "[modoboa] DNSBL issue(s) for domain {}"
 msgstr "[modoboa] Problema(s) de DNSBL para o domínio {}"
 
-#: admin/handlers.py:281
+#: admin/handlers.py:282
 msgid "domain alias"
 msgstr "apelido de domínio"
 
-#: admin/handlers.py:329
+#: admin/handlers.py:330
 #, python-format
 msgid "Account import failed (%s): domain does not exist"
 msgstr "Falha na importação da conta (%s): o domínio não existe"
 
-#: admin/handlers.py:348
+#: admin/handlers.py:349
 #, python-format
 msgid "Account import failed (%s): wrong quota value"
 msgstr "Falha na importação da conta (%s): valor de cota incorreto"
@@ -610,52 +610,52 @@ msgstr "Falha na importação da conta (%s): valor de cota incorreto"
 msgid "Failed to move mailbox folder {} to {} ({})"
 msgstr "Falha ao recuperar o local da caixa de correio (%s)"
 
-#: admin/lib.py:187
+#: admin/lib.py:202
 msgid "You are not allowed to import domains"
 msgstr "Você não tem permissão para importar domínios"
 
-#: admin/lib.py:196
+#: admin/lib.py:211
 msgid "You are not allowed to import domain aliases."
 msgstr "Você não tem permissão para importar apelidos de domínio."
 
-#: admin/lib.py:288 admin/tests/test_mx.py:139 admin/tests/test_mx.py:152
+#: admin/lib.py:303 admin/tests/test_mx.py:139 admin/tests/test_mx.py:152
 #: admin/tests/test_mx.py:157
 #, python-format
 msgid "No DNS record found for %s"
 msgstr "Nenhum registro de DNS encontrado para %s"
 
-#: admin/lib.py:291
+#: admin/lib.py:306
 #, python-format
 msgid "No %(type)s record for %(name)s"
 msgstr "Nenhum registro %(type)s para %(name)s"
 
-#: admin/lib.py:295 admin/tests/test_mx.py:142
+#: admin/lib.py:310 admin/tests/test_mx.py:142
 msgid "No working name servers found"
 msgstr "Nenhum servidor de nomes funcional encontrado"
 
-#: admin/lib.py:298 admin/tests/test_mx.py:146
+#: admin/lib.py:313 admin/tests/test_mx.py:146
 #, python-format
 msgid "DNS resolution timeout, unable to query %s at the moment"
 msgstr ""
 "Tempo limite de resolução de DNS, não é possível consultar %s no momento"
 
-#: admin/lib.py:302
+#: admin/lib.py:317
 #, fuzzy
 #| msgid "DNS name is too long: %s"
 msgid "DNS name is too long: {}"
 msgstr "O nome DNS é muito longo: %s"
 
-#: admin/lib.py:333
+#: admin/lib.py:348
 #, python-brace-format
 msgid "Invalid IP address format for {domain}; {addr}"
 msgstr "Formato de endereço IP inválido para {domain}; {addr}"
 
-#: admin/lib.py:426
+#: admin/lib.py:441
 #, python-format
 msgid "Object already exists: %s"
 msgstr "O objeto já existe: %s"
 
-#: admin/lib.py:430
+#: admin/lib.py:445
 #, python-format
 msgid "%d objects imported successfully"
 msgstr "%d objetos importados com sucesso"
@@ -790,36 +790,36 @@ msgstr ""
 msgid "Key length"
 msgstr "Comprimento da chave"
 
-#: admin/models/domain.py:396 admin/models/domain_alias.py:104
-#: core/models.py:400 relaydomains/lib.py:21
+#: admin/models/domain.py:414 admin/models/domain_alias.py:104
+#: core/models.py:403 relaydomains/lib.py:21
 msgid "Invalid line"
 msgstr "Linha inválida"
 
-#: admin/models/domain.py:401
+#: admin/models/domain.py:419
 #, fuzzy
 #| msgid "Enter a valid domain name"
 msgid "Invalid domain name"
 msgstr "Digite um nome de domínio válido"
 
-#: admin/models/domain.py:405 relaydomains/lib.py:26
+#: admin/models/domain.py:423 relaydomains/lib.py:26
 #, fuzzy
 #| msgid "Enter a valid domain name"
 msgid "{}: invalid domain name"
 msgstr "Digite um nome de domínio válido"
 
-#: admin/models/domain.py:415
+#: admin/models/domain.py:433
 msgid "{}: no authorized MX record found for domain"
 msgstr "{}: nenhum registro MX autorizado encontrado para o domínio"
 
-#: admin/models/domain.py:421
+#: admin/models/domain.py:439
 msgid "{}: invalid quota value for domain"
 msgstr "{}: valor de cota inválido para domínio"
 
-#: admin/models/domain.py:427
+#: admin/models/domain.py:445
 msgid "{}: invalid default mailbox quota value for domain"
 msgstr "{}: valor de cota de caixa de correio padrão inválido para domínio"
 
-#: admin/models/domain.py:434
+#: admin/models/domain.py:452
 msgid "{}: default mailbox quota cannot be greater than domain quota"
 msgstr ""
 "{}: a cota de caixa de correio padrão não pode ser maior que a cota de "
@@ -1476,6 +1476,62 @@ msgstr ""
 msgid "Calendars"
 msgstr "Calendários"
 
+#: calendars/invitations.py:33
+#, fuzzy
+#| msgid "Invalid code"
+msgid "Invalid calendar data"
+msgstr "Código inválido"
+
+#: calendars/invitations.py:36
+msgid "The message does not describe a single event"
+msgstr ""
+
+#: calendars/invitations.py:292
+msgid "This event is not in your calendars"
+msgstr ""
+
+#: calendars/invitations.py:296
+msgid "This message can't be added to a calendar"
+msgstr ""
+
+#: calendars/invitations.py:298
+msgid "You can't answer this invitation"
+msgstr ""
+
+#: calendars/invitations.py:318
+msgid "Select one of your calendars"
+msgstr ""
+
+#: calendars/invitations.py:338
+#, python-format
+msgid "Accepted: %(summary)s"
+msgstr ""
+
+#: calendars/invitations.py:339
+#, python-format
+msgid "%(name)s has accepted the invitation: %(summary)s"
+msgstr ""
+
+#: calendars/invitations.py:342
+#, python-format
+msgid "Tentative: %(summary)s"
+msgstr ""
+
+#: calendars/invitations.py:343
+#, python-format
+msgid "%(name)s has tentatively accepted the invitation: %(summary)s"
+msgstr ""
+
+#: calendars/invitations.py:346
+#, python-format
+msgid "Declined: %(summary)s"
+msgstr ""
+
+#: calendars/invitations.py:347
+#, python-format
+msgid "%(name)s has declined the invitation: %(summary)s"
+msgstr ""
+
 #: calendars/models.py:37
 #, python-format
 msgid ""
@@ -1595,7 +1651,7 @@ msgstr "Contatos"
 msgid "Home"
 msgstr "Inicio"
 
-#: contacts/constants.py:15 contacts/constants.py:21 webmail/constants.py:140
+#: contacts/constants.py:15 contacts/constants.py:21 webmail/constants.py:143
 msgid "Work"
 msgstr "Trabalho"
 
@@ -1641,7 +1697,7 @@ msgstr "Código PIN inválido"
 msgid "2FA is already enabled"
 msgstr "2FA já está habilitado"
 
-#: core/api/v1/serializers.py:99 core/api/v2/serializers.py:463
+#: core/api/v1/serializers.py:99 core/api/v2/serializers.py:464
 msgid "Invalid password"
 msgstr "Senha inválida"
 
@@ -1662,7 +1718,7 @@ msgstr "Sintaxe inválida"
 msgid "Invalid rounds number"
 msgstr "Número de ciclos inválido"
 
-#: core/api/v2/serializers.py:451 core/forms.py:86
+#: core/api/v2/serializers.py:452 core/forms.py:86
 msgid "This code is invalid"
 msgstr "Este código é inválido"
 
@@ -2456,11 +2512,11 @@ msgstr "Código de verificação"
 msgid "Invalid code"
 msgstr "Código inválido"
 
-#: core/handlers.py:140
+#: core/handlers.py:162
 msgid "One or more updates are available"
 msgstr "Uma ou mais atualizações disponíveis"
 
-#: core/handlers.py:153
+#: core/handlers.py:175
 #, python-format
 msgid "You are still using a deprecated password scheme (%s)"
 msgstr "Você ainda está usando um esquema de senha obsoleto (%s)"
@@ -2553,6 +2609,12 @@ msgstr ""
 msgid "Global parameters modified"
 msgstr ""
 
+#: core/loggers.py:59
+#, fuzzy
+#| msgid "Password"
+msgid "Role changed"
+msgstr "Senha"
+
 #: core/management/commands/communicate_with_public_api.py:42
 msgid "[modoboa] Update(s) available"
 msgstr "[modoboa] Atualização(ões) disponível(is)"
@@ -2592,29 +2654,29 @@ msgstr ""
 "Endereço de e-mail alternativo, pode ser usado para recuperar a conta caso "
 "precise."
 
-#: core/models.py:151
+#: core/models.py:153
 msgid "Failed to update password: LDAP module not installed"
 msgstr "Falha ao atualizar senha: módulo LDAP não instalado"
 
-#: core/models.py:208 policyd/core.py:123
+#: core/models.py:210 policyd/core.py:123
 msgid "account"
 msgstr "conta"
 
-#: core/models.py:365
+#: core/models.py:367
 msgid "Unknown"
 msgstr "Desconhecido"
 
-#: core/models.py:408
+#: core/models.py:411
 msgid "You can't import an account with a role greater than yours"
 msgstr "Você não pode importar uma conta com um papel maior que o seu"
 
-#: core/models.py:423
+#: core/models.py:426
 #, fuzzy
 #| msgid "The simple user '%s' must have a valid email address"
 msgid "The simple user '{}' must have a valid email address"
 msgstr "O usuário simples '%s' deve ter um endereço de e-mail válido"
 
-#: core/models.py:431
+#: core/models.py:434
 #, fuzzy
 #| msgid "username and email fields must not differ for '%s'"
 msgid "username and email fields must not differ for '{}'"
@@ -2718,7 +2780,7 @@ msgstr[2] ""
 "\n"
 "As seguintes atualizações estão disponíveis:\n"
 
-#: core/utils.py:43
+#: core/utils.py:44
 msgid "The core part of Modoboa"
 msgstr "Core do Modoboa"
 
@@ -2755,12 +2817,12 @@ msgstr ""
 msgid "DMARC"
 msgstr "DMARC"
 
-#: dmarc/lib.py:344
+#: dmarc/lib.py:348
 msgid "Not resolved"
 msgstr "Não resolvido"
 
 #: dmarc/models.py:10 dmarc/models.py:16 pdfcredentials/constants.py:7
-#: webmail/constants.py:90
+#: webmail/constants.py:93
 msgid "None"
 msgstr "Nenhuma"
 
@@ -2984,31 +3046,37 @@ msgid ""
 msgstr ""
 "Vá para o painel de parâmetros online (guia admin) e ative esse recurso."
 
-#: ldapsync/lib.py:86
+#: ldapsync/lib.py:107
 msgid "Failed to create LDAP account: {}"
 msgstr "Falha ao criar uma conta LDAP: {}"
 
-#: ldapsync/lib.py:134
+#: ldapsync/lib.py:154
+#, fuzzy
+#| msgid "Failed to create LDAP account: {}"
+msgid "Failed to rename LDAP account: {}"
+msgstr "Falha ao criar uma conta LDAP: {}"
+
+#: ldapsync/lib.py:187
 msgid "Failed to update LDAP account: {}"
 msgstr "Falha ao atualizar a conta LDAP: {}"
 
-#: ldapsync/lib.py:148
+#: ldapsync/lib.py:206
 msgid "Failed to delete LDAP account: {}"
 msgstr "Falha ao excluir a conta LDAP: {}"
 
-#: ldapsync/lib.py:157
+#: ldapsync/lib.py:215
 msgid "Failed to disable LDAP account: {}"
 msgstr "Falha ao desativar a conta LDAP: {}"
 
-#: ldapsync/lib.py:261
+#: ldapsync/lib.py:319
 msgid "LDAP parameter {} contains forbidden characters"
 msgstr ""
 
-#: ldapsync/lib.py:271
+#: ldapsync/lib.py:329
 msgid "ldap_dovecot_conf_file must be an absolute path ending with '.conf'"
 msgstr ""
 
-#: ldapsync/lib.py:298
+#: ldapsync/lib.py:356
 msgid "LDAP bind DN and password cannot contain quote characters"
 msgstr ""
 
@@ -3069,7 +3137,7 @@ msgid "Enable or disable per-admin limits"
 msgstr "Habilitar ou desabilitar limites por administrador"
 
 #: limits/app_settings.py:26 limits/app_settings.py:111 limits/constants.py:47
-#: limits/constants.py:101
+#: limits/constants.py:100
 msgid "Domain admins"
 msgstr "Administradores de domínio"
 
@@ -3223,7 +3291,7 @@ msgid "Maximum number of mailbox aliases allowed for this domain."
 msgstr ""
 "Número máximo de apelidos de caixa de correio permitidos para este domínio."
 
-#: limits/constants.py:102
+#: limits/constants.py:101
 msgid "Maximum number of domain admins allowed for this domain."
 msgstr ""
 "Número máximo de administradores de domínio permitidos para este domínio."
@@ -3694,7 +3762,7 @@ msgstr ""
 msgid "Name contains forbidden characters"
 msgstr ""
 
-#: sievefilters/api/v2/serializers.py:69 webmail/serializers.py:465
+#: sievefilters/api/v2/serializers.py:69 webmail/serializers.py:481
 #, fuzzy
 #| msgid "Unknown tag {}"
 msgid "Unknown tag"
@@ -4275,43 +4343,43 @@ msgstr ""
 msgid "Run the purge_webmail_legacy_data management command."
 msgstr ""
 
-#: webmail/constants.py:113
+#: webmail/constants.py:116
 #, fuzzy
 #| msgid "bounced messages"
 msgid "Above the quoted message"
 msgstr "mensagens devolvidas"
 
-#: webmail/constants.py:114
+#: webmail/constants.py:117
 #, fuzzy
 #| msgid "rejected messages"
 msgid "Below the quoted message"
 msgstr "mensagens rejeitadas"
 
-#: webmail/constants.py:124
+#: webmail/constants.py:127
 #, fuzzy
 #| msgid "All messages"
 msgid "Messages"
 msgstr "Todas mensagens"
 
-#: webmail/constants.py:125
+#: webmail/constants.py:128
 #, fuzzy
 #| msgid "Check new versions"
 msgid "Conversations"
 msgstr "Verificar novas versões"
 
-#: webmail/constants.py:139
+#: webmail/constants.py:142
 msgid "Important"
 msgstr ""
 
-#: webmail/constants.py:141
+#: webmail/constants.py:144
 msgid "Personal"
 msgstr ""
 
-#: webmail/constants.py:142
+#: webmail/constants.py:145
 msgid "To do"
 msgstr ""
 
-#: webmail/constants.py:143
+#: webmail/constants.py:146
 msgid "Later"
 msgstr ""
 
@@ -4355,11 +4423,11 @@ msgstr "Data"
 msgid "Original message"
 msgstr "Todas as mensagens"
 
-#: webmail/lib/imaputils.py:90 webmail/viewsets.py:30
+#: webmail/lib/imaputils.py:90 webmail/viewsets.py:33
 msgid "Invalid message identifier"
 msgstr ""
 
-#: webmail/lib/imaputils.py:97 webmail/viewsets.py:44
+#: webmail/lib/imaputils.py:97 webmail/viewsets.py:47
 #, fuzzy
 #| msgid "Invalid rounds number"
 msgid "Invalid part number"
@@ -4371,7 +4439,7 @@ msgstr "Número de ciclos inválido"
 msgid "Invalid tag"
 msgstr "Tag inválida {}"
 
-#: webmail/lib/imaputils.py:122 webmail/viewsets.py:51
+#: webmail/lib/imaputils.py:122 webmail/viewsets.py:54
 msgid "Invalid search pattern"
 msgstr ""
 
@@ -4393,37 +4461,37 @@ msgstr "Endereço inválido"
 msgid "Invalid mailbox name"
 msgstr "Digite um nome de domínio válido"
 
-#: webmail/lib/imaputils.py:585
+#: webmail/lib/imaputils.py:597
 msgid "Failed to retrieve hierarchy delimiter"
 msgstr "Falha ao recuperar o delimitador de hierarquia"
 
-#: webmail/lib/imaputils.py:1064
+#: webmail/lib/imaputils.py:1076
 msgid "Shared with me"
 msgstr ""
 
-#: webmail/lib/imaputils.py:1113
+#: webmail/lib/imaputils.py:1125
 msgid "Inbox"
 msgstr ""
 
-#: webmail/lib/imaputils.py:1117
+#: webmail/lib/imaputils.py:1129
 #, fuzzy
 #| msgid "Drafts folder"
 msgid "Drafts"
 msgstr "Pasta para Rascunhos"
 
-#: webmail/lib/imaputils.py:1122
+#: webmail/lib/imaputils.py:1134
 msgid "Junk"
 msgstr ""
 
-#: webmail/lib/imaputils.py:1127
+#: webmail/lib/imaputils.py:1139
 msgid "Sent"
 msgstr ""
 
-#: webmail/lib/imaputils.py:1135
+#: webmail/lib/imaputils.py:1147
 msgid "Scheduled"
 msgstr ""
 
-#: webmail/lib/imaputils.py:1142
+#: webmail/lib/imaputils.py:1154
 msgid "Trash"
 msgstr ""
 
@@ -4467,92 +4535,111 @@ msgstr "Linha inválida"
 msgid "You can't remove your own rights"
 msgstr "Você não pode excluir seu próprio domínio"
 
-#: webmail/serializers.py:373
+#: webmail/serializers.py:389
 msgid "Moving scheduled messages is forbidden"
 msgstr ""
 
-#: webmail/serializers.py:411
+#: webmail/serializers.py:427
 #, fuzzy
 #| msgid "Alias with this name already exists"
 msgid "A tag with this name already exists"
 msgstr "Já existe um apelido com este nome"
 
-#: webmail/serializers.py:421
+#: webmail/serializers.py:437
 #, fuzzy, python-format
 #| msgid "You can't delete your own account"
 msgid "You can't create more than %(count)d tags"
 msgstr "Você não pode remover sua própria conta"
 
-#: webmail/serializers.py:477
+#: webmail/serializers.py:493
 msgid "Only datetime in the future is allowed"
 msgstr ""
 
-#: webmail/serializers.py:482
+#: webmail/serializers.py:498
 msgid "Provived datetime must be one minute in the future at least"
 msgstr ""
 
-#: webmail/serializers.py:513
+#: webmail/serializers.py:529
 #, fuzzy
 #| msgid "You are not allowed to import domain aliases."
 msgid "You are not allowed to send from this address"
 msgstr "Você não tem permissão para importar apelidos de domínio."
 
-#: webmail/serializers.py:528
+#: webmail/serializers.py:544
 #, fuzzy, python-format
 #| msgid "Invalid address"
 msgid "Invalid addresses: %s"
 msgstr "Endereço inválido"
 
-#: webmail/serializers.py:569
+#: webmail/serializers.py:585
 msgid ""
 "original_mailbox, original_mailid and original_action must be provided "
 "together"
 msgstr ""
 
-#: webmail/serializers.py:586
+#: webmail/serializers.py:602
 #, python-format
 msgid ""
 "Ensure this field has no more than %(max_length)s characters to schedule the "
 "message"
 msgstr ""
 
-#: webmail/serializers.py:662
+#: webmail/serializers.py:678
 msgid "forward_mailbox and forward_mailid must be provided together"
 msgstr ""
 
-#: webmail/serializers.py:666
+#: webmail/serializers.py:682
 msgid "A session can't start from a draft and a forwarded message"
 msgstr ""
 
-#: webmail/viewsets.py:37
+#: webmail/viewsets.py:40
 #, fuzzy
 #| msgid "Invalid rounds number"
 msgid "Invalid page number"
 msgstr "Número de ciclos inválido"
 
-#: webmail/viewsets.py:185
+#: webmail/viewsets.py:188
 msgid "This mailbox is used by the webmail and can't be renamed"
 msgstr ""
 
-#: webmail/viewsets.py:226
+#: webmail/viewsets.py:229
 msgid "This mailbox is used by the webmail and can't be deleted"
 msgstr ""
 
-#: webmail/viewsets.py:255
+#: webmail/viewsets.py:258
 msgid "Folder sharing is not available"
 msgstr ""
 
-#: webmail/viewsets.py:736
+#: webmail/viewsets.py:652
+msgid "The calendar data is too big"
+msgstr ""
+
+#: webmail/viewsets.py:678
+msgid "The calendar server could not be reached"
+msgstr ""
+
+#: webmail/viewsets.py:687
+#, fuzzy
+#| msgid "No alarm ID provided"
+msgid "No action provided"
+msgstr "Nenhum ID de alarme fornecido"
+
+#: webmail/viewsets.py:701
+#, python-format
+msgid "Your answer could not be sent: %s"
+msgstr ""
+
+#: webmail/viewsets.py:813
 #, python-format
 msgid "A message cannot carry more than %s attachments"
 msgstr ""
 
-#: webmail/viewsets.py:748
+#: webmail/viewsets.py:825
 #, python-format
 msgid "Attachment is too big (limit: %s)"
 msgstr "Anexo muito grande (limite: %s)"
 
-#: webmail/viewsets.py:764
+#: webmail/viewsets.py:841
 #, fuzzy, python-format
 #| msgid "Attachment is too big (limit: %s)"
 msgid "Attachments are too big (limit: %s for the whole message)"
@@ -4614,9 +4701,6 @@ msgstr "Anexo muito grande (limite: %s)"
 #~ msgid "The default redirection used when no application is specified"
 #~ msgstr ""
 #~ "O redirecionamento padrão usado quando nenhuma aplicação é especificada"
-
-#~ msgid "No alarm ID provided"
-#~ msgstr "Nenhum ID de alarme fornecido"
 
 #~ msgid "Received invalid alarm id(s)"
 #~ msgstr "IDs de alarme inválidos recebidos"

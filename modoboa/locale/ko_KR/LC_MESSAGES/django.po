@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Modoboa\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-13 14:54+0100\n"
+"POT-Creation-Date: 2026-12-04 16:28+0100\n"
 "PO-Revision-Date: 2011-07-01 08:15+0000\n"
 "Last-Translator: 미나리나물, 2026\n"
 "Language-Team: Korean (Korea) (http://app.transifex.com/tonio/modoboa/"
@@ -35,102 +35,102 @@ msgid "Default quota in MB applied to mailboxes. A value of 0 means no quota."
 msgstr ""
 "사서함에 적용될 기본 용량(MB)입니다. 0으로 설정하면 용량 제한이 없습니다."
 
-#: admin/api/v1/serializers.py:96 admin/api/v1/serializers.py:181
+#: admin/api/v1/serializers.py:98 admin/api/v1/serializers.py:183
 #: lib/validators.py:13 relaydomains/api/v1/serializers.py:63
 msgid "Enter a valid domain name"
 msgstr "유효한 도메인 이름을 입력하세요."
 
-#: admin/api/v1/serializers.py:99 relaydomains/api/v1/serializers.py:66
+#: admin/api/v1/serializers.py:101 relaydomains/api/v1/serializers.py:66
 msgid "domain alias with this name already exists"
 msgstr "같은 이름의 도메인 별칭이 이미 존재합니다."
 
-#: admin/api/v1/serializers.py:108
+#: admin/api/v1/serializers.py:110
 msgid "No authorized MX record found for this domain"
 msgstr "이 도메인에서 인증된 MX 레코드를 찾을 수 없습니다."
 
-#: admin/api/v1/serializers.py:126
+#: admin/api/v1/serializers.py:128
 msgid "Cannot be greater than domain quota"
 msgstr "도메인 할당량보다 큰 값을 설정할 수 없습니다."
 
-#: admin/api/v1/serializers.py:172 admin/api/v1/serializers.py:424
-#: admin/api/v1/serializers.py:472 admin/api/v2/serializers.py:402
-#: admin/api/v2/serializers.py:724 admin/api/v2/serializers.py:777
+#: admin/api/v1/serializers.py:174 admin/api/v1/serializers.py:431
+#: admin/api/v1/serializers.py:479 admin/api/v2/serializers.py:402
+#: admin/api/v2/serializers.py:735 admin/api/v2/serializers.py:788
 #: admin/models/alias.py:45 calendars/serializers.py:218
 msgid "Permission denied."
 msgstr "권한이 거부되었습니다."
 
-#: admin/api/v1/serializers.py:183
+#: admin/api/v1/serializers.py:185
 #, fuzzy
 #| msgid "domain alias with this name already exists"
 msgid "domain with this name already exists"
 msgstr "같은 이름의 도메인 별칭이 이미 존재합니다."
 
-#: admin/api/v1/serializers.py:196
+#: admin/api/v1/serializers.py:198
 #, fuzzy
 #| msgid "domain alias with this name already exists"
 msgid ""
 "domain with this name already exists, rename or delete this domain alias"
 msgstr "같은 이름의 도메인 별칭이 이미 존재합니다."
 
-#: admin/api/v1/serializers.py:259 admin/api/v2/serializers.py:118
-#: admin/api/v2/serializers.py:612 amavis/serializers.py:39
+#: admin/api/v1/serializers.py:267 admin/api/v2/serializers.py:118
+#: admin/api/v2/serializers.py:615 amavis/serializers.py:39
 #: core/api/v2/serializers.py:230 core/api/v2/serializers.py:232
 #: core/api/v2/serializers.py:241 transport/backends.py:40
 msgid "This field is required"
 msgstr "이 필드는 필수 항목입니다."
 
-#: admin/api/v1/serializers.py:271
+#: admin/api/v1/serializers.py:279
 msgid ""
 "List of administered domains (resellers and domain administrators only)."
 msgstr "관리 중인 도메인 목록 (리셀러 및 도메인 관리자 전용)."
 
-#: admin/api/v1/serializers.py:355
+#: admin/api/v1/serializers.py:362
 #, fuzzy
 #| msgid "Enter a valid domain name"
 msgid "Invalid character in username."
 msgstr "유효한 도메인 이름을 입력하세요."
 
-#: admin/api/v1/serializers.py:361
+#: admin/api/v1/serializers.py:368
 #, fuzzy
 #| msgid "This alias already exists"
 msgid "This username is already used."
 msgstr "이 별칭은 이미 존재합니다."
 
-#: admin/api/v1/serializers.py:381
+#: admin/api/v1/serializers.py:388
 msgid "This field can't be changed for this account."
 msgstr ""
 
-#: admin/api/v1/serializers.py:391 admin/api/v2/serializers.py:684
+#: admin/api/v1/serializers.py:398 admin/api/v2/serializers.py:695
 msgid "Not allowed for this role."
 msgstr "이 역할에는 허용되지 않는 작업입니다."
 
-#: admin/api/v1/serializers.py:409
+#: admin/api/v1/serializers.py:416
 msgid "Must be equal to mailbox full_address"
 msgstr "사서함의 전체 주소(full_address)와 일치해야 합니다."
 
-#: admin/api/v1/serializers.py:415 admin/api/v1/serializers.py:458
-#: admin/api/v2/serializers.py:758 calendars/serializers.py:316
+#: admin/api/v1/serializers.py:422 admin/api/v1/serializers.py:465
+#: admin/api/v2/serializers.py:769 calendars/serializers.py:316
 #: calendars/serializers.py:385 pdfcredentials/api/v2/serializers.py:91
 msgid "This field is required."
 msgstr "이 필드는 필수 입력 항목입니다."
 
-#: admin/api/v1/serializers.py:469 admin/api/v2/serializers.py:774
+#: admin/api/v1/serializers.py:476 admin/api/v2/serializers.py:785
 msgid "Local domain {} does not exist"
 msgstr "로컬 도메인 {}이(가) 존재하지 않습니다."
 
-#: admin/api/v1/serializers.py:569
+#: admin/api/v1/serializers.py:576
 msgid "A list of recipient"
 msgstr "수신자 목록"
 
-#: admin/api/v1/serializers.py:585 admin/api/v2/viewsets.py:514
+#: admin/api/v1/serializers.py:592 admin/api/v2/viewsets.py:585
 msgid "This alias already exists"
 msgstr "이 별칭은 이미 존재합니다."
 
-#: admin/api/v1/serializers.py:621
+#: admin/api/v1/serializers.py:628
 msgid "You don't have access to this domain."
 msgstr "이 도메인에 대한 접근 권한이 없습니다."
 
-#: admin/api/v1/serializers.py:630
+#: admin/api/v1/serializers.py:637
 msgid "You don't have access to this mailbox."
 msgstr "이 사서함에 대한 접근 권한이 없습니다."
 
@@ -180,35 +180,35 @@ msgstr "이 옵션을 끄기 전에 IMAP 마이그레이션을 먼저 비활성�
 msgid "Define at least one authorized network / address"
 msgstr "최소 하나 이상의 허용된 네트워크 또는 주소를 정의해야 합니다."
 
-#: admin/api/v2/serializers.py:717
+#: admin/api/v2/serializers.py:728
 msgid "An account with a mailbox must use an email address as username."
 msgstr ""
 
-#: admin/api/v2/serializers.py:741
+#: admin/api/v2/serializers.py:752
 msgid "The left part of an email address can't be more than 64 characters."
 msgstr "이메일 주소의 앞부분(ID)은 64자를 초과할 수 없습니다."
 
-#: admin/api/v2/serializers.py:763
+#: admin/api/v2/serializers.py:774
 msgid "A mailbox is required to create aliases."
 msgstr "별칭을 생성하려면 사서함이 지정되어야 합니다."
 
-#: admin/api/v2/serializers.py:1006
+#: admin/api/v2/serializers.py:1019
 msgid "Unknown status"
 msgstr "알 수 없는 상태"
 
-#: admin/api/v2/viewsets.py:136
+#: admin/api/v2/viewsets.py:208
 msgid "You don't have access to this domain"
 msgstr "이 도메인에 대한 접근 권한이 없습니다."
 
-#: admin/api/v2/viewsets.py:139 admin/api/v2/viewsets.py:157
+#: admin/api/v2/viewsets.py:211 admin/api/v2/viewsets.py:230
 msgid "You can't delete your own domain"
 msgstr "자신의 도메인은 삭제할 수 없습니다."
 
-#: admin/api/v2/viewsets.py:172
+#: admin/api/v2/viewsets.py:246
 msgid "DKIM signing is not enabled for this domain"
 msgstr ""
 
-#: admin/api/v2/viewsets.py:429 core/handlers.py:109
+#: admin/api/v2/viewsets.py:499 core/handlers.py:131
 msgid "You can't delete your own account"
 msgstr "자신의 계정은 삭제할 수 없습니다."
 
@@ -555,16 +555,16 @@ msgstr "[modoboa] 도메인 {}에 대한 MX 관련 문제 발생"
 msgid "[modoboa] DNSBL issue(s) for domain {}"
 msgstr "[modoboa] 도메인 {}에 대한 DNSBL 관련 문제 발생"
 
-#: admin/handlers.py:281
+#: admin/handlers.py:282
 msgid "domain alias"
 msgstr "도메인 별칭"
 
-#: admin/handlers.py:329
+#: admin/handlers.py:330
 #, python-format
 msgid "Account import failed (%s): domain does not exist"
 msgstr "계정 가져오기 실패 (%s): 도메인이 존재하지 않습니다."
 
-#: admin/handlers.py:348
+#: admin/handlers.py:349
 #, python-format
 msgid "Account import failed (%s): wrong quota value"
 msgstr "계정 가져오기 실패 (%s): 잘못된 할당량 값입니다."
@@ -575,49 +575,49 @@ msgstr "계정 가져오기 실패 (%s): 잘못된 할당량 값입니다."
 msgid "Failed to move mailbox folder {} to {} ({})"
 msgstr "사서함 위치를 가져오지 못했습니다 (%s)"
 
-#: admin/lib.py:187
+#: admin/lib.py:202
 msgid "You are not allowed to import domains"
 msgstr "도메인을 가져올 권한이 없습니다."
 
-#: admin/lib.py:196
+#: admin/lib.py:211
 msgid "You are not allowed to import domain aliases."
 msgstr "도메인 별칭을 가져올 권한이 없습니다."
 
-#: admin/lib.py:288 admin/tests/test_mx.py:139 admin/tests/test_mx.py:152
+#: admin/lib.py:303 admin/tests/test_mx.py:139 admin/tests/test_mx.py:152
 #: admin/tests/test_mx.py:157
 #, python-format
 msgid "No DNS record found for %s"
 msgstr "%s에 대한 DNS 레코드를 찾을 수 없습니다."
 
-#: admin/lib.py:291
+#: admin/lib.py:306
 #, python-format
 msgid "No %(type)s record for %(name)s"
 msgstr "%(name)s에 대한 %(type)s 레코드가 없습니다."
 
-#: admin/lib.py:295 admin/tests/test_mx.py:142
+#: admin/lib.py:310 admin/tests/test_mx.py:142
 msgid "No working name servers found"
 msgstr "작동 중인 네임 서버를 찾을 수 없습니다."
 
-#: admin/lib.py:298 admin/tests/test_mx.py:146
+#: admin/lib.py:313 admin/tests/test_mx.py:146
 #, python-format
 msgid "DNS resolution timeout, unable to query %s at the moment"
 msgstr "DNS 조회 시간 초과로 현재 %s에 쿼리할 수 없습니다."
 
-#: admin/lib.py:302
+#: admin/lib.py:317
 msgid "DNS name is too long: {}"
 msgstr "DNS 이름이 너무 깁니다: {}"
 
-#: admin/lib.py:333
+#: admin/lib.py:348
 #, python-brace-format
 msgid "Invalid IP address format for {domain}; {addr}"
 msgstr "{domain}의 IP 주소 형식이 잘못되었습니다; {addr}"
 
-#: admin/lib.py:426
+#: admin/lib.py:441
 #, python-format
 msgid "Object already exists: %s"
 msgstr "객체가 이미 존재합니다: %s"
 
-#: admin/lib.py:430
+#: admin/lib.py:445
 #, python-format
 msgid "%d objects imported successfully"
 msgstr "%d개의 객체를 성공적으로 가져왔습니다."
@@ -747,36 +747,36 @@ msgstr "이 기능을 활성화하면 이 도메인에 대한 DKIM 키가 생성
 msgid "Key length"
 msgstr "키 길이"
 
-#: admin/models/domain.py:396 admin/models/domain_alias.py:104
-#: core/models.py:400 relaydomains/lib.py:21
+#: admin/models/domain.py:414 admin/models/domain_alias.py:104
+#: core/models.py:403 relaydomains/lib.py:21
 msgid "Invalid line"
 msgstr "유효하지 않은 행"
 
-#: admin/models/domain.py:401
+#: admin/models/domain.py:419
 #, fuzzy
 #| msgid "Enter a valid domain name"
 msgid "Invalid domain name"
 msgstr "유효한 도메인 이름을 입력하세요."
 
-#: admin/models/domain.py:405 relaydomains/lib.py:26
+#: admin/models/domain.py:423 relaydomains/lib.py:26
 #, fuzzy
 #| msgid "Enter a valid domain name"
 msgid "{}: invalid domain name"
 msgstr "유효한 도메인 이름을 입력하세요."
 
-#: admin/models/domain.py:415
+#: admin/models/domain.py:433
 msgid "{}: no authorized MX record found for domain"
 msgstr "{}: 도메인에 대한 인증된 MX 레코드를 찾을 수 없습니다."
 
-#: admin/models/domain.py:421
+#: admin/models/domain.py:439
 msgid "{}: invalid quota value for domain"
 msgstr "{}: 도메인의 할당량 값이 잘못되었습니다."
 
-#: admin/models/domain.py:427
+#: admin/models/domain.py:445
 msgid "{}: invalid default mailbox quota value for domain"
 msgstr "{}: 도메인의 기본 사서함 할당량 값이 잘못되었습니다."
 
-#: admin/models/domain.py:434
+#: admin/models/domain.py:452
 msgid "{}: default mailbox quota cannot be greater than domain quota"
 msgstr "{}: 기본 사서함 할당량은 도메인 할당량보다 클 수 없습니다."
 
@@ -1359,6 +1359,62 @@ msgstr ""
 msgid "Calendars"
 msgstr "캘린더"
 
+#: calendars/invitations.py:33
+#, fuzzy
+#| msgid "Invalid code"
+msgid "Invalid calendar data"
+msgstr "유효하지 않은 코드"
+
+#: calendars/invitations.py:36
+msgid "The message does not describe a single event"
+msgstr ""
+
+#: calendars/invitations.py:292
+msgid "This event is not in your calendars"
+msgstr ""
+
+#: calendars/invitations.py:296
+msgid "This message can't be added to a calendar"
+msgstr ""
+
+#: calendars/invitations.py:298
+msgid "You can't answer this invitation"
+msgstr ""
+
+#: calendars/invitations.py:318
+msgid "Select one of your calendars"
+msgstr ""
+
+#: calendars/invitations.py:338
+#, python-format
+msgid "Accepted: %(summary)s"
+msgstr ""
+
+#: calendars/invitations.py:339
+#, python-format
+msgid "%(name)s has accepted the invitation: %(summary)s"
+msgstr ""
+
+#: calendars/invitations.py:342
+#, python-format
+msgid "Tentative: %(summary)s"
+msgstr ""
+
+#: calendars/invitations.py:343
+#, python-format
+msgid "%(name)s has tentatively accepted the invitation: %(summary)s"
+msgstr ""
+
+#: calendars/invitations.py:346
+#, python-format
+msgid "Declined: %(summary)s"
+msgstr ""
+
+#: calendars/invitations.py:347
+#, python-format
+msgid "%(name)s has declined the invitation: %(summary)s"
+msgstr ""
+
 #: calendars/models.py:37
 #, python-format
 msgid ""
@@ -1480,7 +1536,7 @@ msgstr "연락처"
 msgid "Home"
 msgstr "집"
 
-#: contacts/constants.py:15 contacts/constants.py:21 webmail/constants.py:140
+#: contacts/constants.py:15 contacts/constants.py:21 webmail/constants.py:143
 msgid "Work"
 msgstr "직장"
 
@@ -1526,7 +1582,7 @@ msgstr "유효하지 않은 PIN 코드"
 msgid "2FA is already enabled"
 msgstr "2단계 인증(2FA)이 이미 활성화되어 있습니다."
 
-#: core/api/v1/serializers.py:99 core/api/v2/serializers.py:463
+#: core/api/v1/serializers.py:99 core/api/v2/serializers.py:464
 msgid "Invalid password"
 msgstr "유효하지 않은 비밀번호입니다."
 
@@ -1547,7 +1603,7 @@ msgstr "유효하지 않은 구문"
 msgid "Invalid rounds number"
 msgstr "유효하지 않은 라운드(Rounds) 횟수입니다."
 
-#: core/api/v2/serializers.py:451 core/forms.py:86
+#: core/api/v2/serializers.py:452 core/forms.py:86
 msgid "This code is invalid"
 msgstr "이 코드는 유효하지 않습니다."
 
@@ -2313,11 +2369,11 @@ msgstr "인증 코드"
 msgid "Invalid code"
 msgstr "유효하지 않은 코드"
 
-#: core/handlers.py:140
+#: core/handlers.py:162
 msgid "One or more updates are available"
 msgstr "하나 이상의 업데이트를 사용할 수 있습니다."
 
-#: core/handlers.py:153
+#: core/handlers.py:175
 #, python-format
 msgid "You are still using a deprecated password scheme (%s)"
 msgstr "여전히 권장되지 않는 비밀번호 암호화 방식(%s)을 사용 중입니다."
@@ -2410,6 +2466,12 @@ msgstr ""
 msgid "Global parameters modified"
 msgstr ""
 
+#: core/loggers.py:59
+#, fuzzy
+#| msgid "Password"
+msgid "Role changed"
+msgstr "비밀번호"
+
 #: core/management/commands/communicate_with_public_api.py:42
 msgid "[modoboa] Update(s) available"
 msgstr "[modoboa] 업데이트 가능"
@@ -2446,27 +2508,27 @@ msgstr "보조 이메일"
 msgid "An alternative e-mail address, can be used for recovery needs."
 msgstr "계정 복구용으로 사용할 수 있는 보조 이메일 주소입니다."
 
-#: core/models.py:151
+#: core/models.py:153
 msgid "Failed to update password: LDAP module not installed"
 msgstr "비밀번호 업데이트 실패: LDAP 모듈이 설치되지 않았습니다."
 
-#: core/models.py:208 policyd/core.py:123
+#: core/models.py:210 policyd/core.py:123
 msgid "account"
 msgstr "계정"
 
-#: core/models.py:365
+#: core/models.py:367
 msgid "Unknown"
 msgstr "알 수 없음"
 
-#: core/models.py:408
+#: core/models.py:411
 msgid "You can't import an account with a role greater than yours"
 msgstr "자신의 권한보다 높은 역할의 계정은 가져올 수 없습니다."
 
-#: core/models.py:423
+#: core/models.py:426
 msgid "The simple user '{}' must have a valid email address"
 msgstr "일반 사용자 '{}'는 유효한 이메일 주소를 가져야 합니다."
 
-#: core/models.py:431
+#: core/models.py:434
 msgid "username and email fields must not differ for '{}'"
 msgstr "'{}'의 사용자 이름과 이메일 필드는 서로 달라서는 안 됩니다."
 
@@ -2553,7 +2615,7 @@ msgstr[0] ""
 "\n"
 "  다음 업데이트를 사용할 수 있습니다:\n"
 
-#: core/utils.py:43
+#: core/utils.py:44
 msgid "The core part of Modoboa"
 msgstr "Modoboa의 핵심부"
 
@@ -2587,12 +2649,12 @@ msgstr "역방향 DNS 조회 활성화 (보고서 표시 시간이 길어질 수
 msgid "DMARC"
 msgstr "DMARC"
 
-#: dmarc/lib.py:344
+#: dmarc/lib.py:348
 msgid "Not resolved"
 msgstr "해결되지 않음"
 
 #: dmarc/models.py:10 dmarc/models.py:16 pdfcredentials/constants.py:7
-#: webmail/constants.py:90
+#: webmail/constants.py:93
 msgid "None"
 msgstr "없음"
 
@@ -2810,31 +2872,37 @@ msgid ""
 "Go to the online parameters panel (admin tab) and activate this feature."
 msgstr "온라인 파라미터 패널(관리 탭)로 이동하여 이 기능을 활성화하세요."
 
-#: ldapsync/lib.py:86
+#: ldapsync/lib.py:107
 msgid "Failed to create LDAP account: {}"
 msgstr "LDAP 계정 생성 실패: {}"
 
-#: ldapsync/lib.py:134
+#: ldapsync/lib.py:154
+#, fuzzy
+#| msgid "Failed to create LDAP account: {}"
+msgid "Failed to rename LDAP account: {}"
+msgstr "LDAP 계정 생성 실패: {}"
+
+#: ldapsync/lib.py:187
 msgid "Failed to update LDAP account: {}"
 msgstr "LDAP 계정 업데이트 실패: {}"
 
-#: ldapsync/lib.py:148
+#: ldapsync/lib.py:206
 msgid "Failed to delete LDAP account: {}"
 msgstr "LDAP 계정 삭제 실패: {}"
 
-#: ldapsync/lib.py:157
+#: ldapsync/lib.py:215
 msgid "Failed to disable LDAP account: {}"
 msgstr "LDAP 계정 비활성화 실패: {}"
 
-#: ldapsync/lib.py:261
+#: ldapsync/lib.py:319
 msgid "LDAP parameter {} contains forbidden characters"
 msgstr ""
 
-#: ldapsync/lib.py:271
+#: ldapsync/lib.py:329
 msgid "ldap_dovecot_conf_file must be an absolute path ending with '.conf'"
 msgstr ""
 
-#: ldapsync/lib.py:298
+#: ldapsync/lib.py:356
 msgid "LDAP bind DN and password cannot contain quote characters"
 msgstr ""
 
@@ -2893,7 +2961,7 @@ msgid "Enable or disable per-admin limits"
 msgstr "관리자별 제한 기능을 활성화하거나 비활성화합니다."
 
 #: limits/app_settings.py:26 limits/app_settings.py:111 limits/constants.py:47
-#: limits/constants.py:101
+#: limits/constants.py:100
 msgid "Domain admins"
 msgstr "도메인 관리자"
 
@@ -3040,7 +3108,7 @@ msgstr "이 도메인에 허용되는 사서함의 최대 수입니다."
 msgid "Maximum number of mailbox aliases allowed for this domain."
 msgstr "이 도메인에 허용되는 사서함 별칭의 최대 수입니다."
 
-#: limits/constants.py:102
+#: limits/constants.py:101
 msgid "Maximum number of domain admins allowed for this domain."
 msgstr "이 도메인에 허용되는 도메인 관리자의 최대 수입니다."
 
@@ -3503,7 +3571,7 @@ msgstr "Rspamd"
 msgid "Name contains forbidden characters"
 msgstr ""
 
-#: sievefilters/api/v2/serializers.py:69 webmail/serializers.py:465
+#: sievefilters/api/v2/serializers.py:69 webmail/serializers.py:481
 #, fuzzy
 #| msgid "Unknown tag {}"
 msgid "Unknown tag"
@@ -4050,43 +4118,43 @@ msgstr ""
 msgid "Run the purge_webmail_legacy_data management command."
 msgstr ""
 
-#: webmail/constants.py:113
+#: webmail/constants.py:116
 #, fuzzy
 #| msgid "bounced messages"
 msgid "Above the quoted message"
 msgstr "반송된 메시지(Bounced)"
 
-#: webmail/constants.py:114
+#: webmail/constants.py:117
 #, fuzzy
 #| msgid "rejected messages"
 msgid "Below the quoted message"
 msgstr "거부된 메시지(Rejected)"
 
-#: webmail/constants.py:124
+#: webmail/constants.py:127
 #, fuzzy
 #| msgid "All messages"
 msgid "Messages"
 msgstr "모든 메시지"
 
-#: webmail/constants.py:125
+#: webmail/constants.py:128
 #, fuzzy
 #| msgid "Check new versions"
 msgid "Conversations"
 msgstr "새 버전 확인"
 
-#: webmail/constants.py:139
+#: webmail/constants.py:142
 msgid "Important"
 msgstr ""
 
-#: webmail/constants.py:141
+#: webmail/constants.py:144
 msgid "Personal"
 msgstr ""
 
-#: webmail/constants.py:142
+#: webmail/constants.py:145
 msgid "To do"
 msgstr ""
 
-#: webmail/constants.py:143
+#: webmail/constants.py:146
 msgid "Later"
 msgstr ""
 
@@ -4124,11 +4192,11 @@ msgstr "날짜"
 msgid "Original message"
 msgstr "원본 메시지"
 
-#: webmail/lib/imaputils.py:90 webmail/viewsets.py:30
+#: webmail/lib/imaputils.py:90 webmail/viewsets.py:33
 msgid "Invalid message identifier"
 msgstr ""
 
-#: webmail/lib/imaputils.py:97 webmail/viewsets.py:44
+#: webmail/lib/imaputils.py:97 webmail/viewsets.py:47
 #, fuzzy
 #| msgid "Invalid rounds number"
 msgid "Invalid part number"
@@ -4140,7 +4208,7 @@ msgstr "유효하지 않은 라운드(Rounds) 횟수입니다."
 msgid "Invalid tag"
 msgstr "유효하지 않은 태그: {}"
 
-#: webmail/lib/imaputils.py:122 webmail/viewsets.py:51
+#: webmail/lib/imaputils.py:122 webmail/viewsets.py:54
 msgid "Invalid search pattern"
 msgstr ""
 
@@ -4162,35 +4230,35 @@ msgstr "유효하지 않은 요청"
 msgid "Invalid mailbox name"
 msgstr "유효한 도메인 이름을 입력하세요."
 
-#: webmail/lib/imaputils.py:585
+#: webmail/lib/imaputils.py:597
 msgid "Failed to retrieve hierarchy delimiter"
 msgstr "계층 구조 구분 기호를 가져오지 못했습니다."
 
-#: webmail/lib/imaputils.py:1064
+#: webmail/lib/imaputils.py:1076
 msgid "Shared with me"
 msgstr ""
 
-#: webmail/lib/imaputils.py:1113
+#: webmail/lib/imaputils.py:1125
 msgid "Inbox"
 msgstr "받은 편지함"
 
-#: webmail/lib/imaputils.py:1117
+#: webmail/lib/imaputils.py:1129
 msgid "Drafts"
 msgstr "임시 보관함"
 
-#: webmail/lib/imaputils.py:1122
+#: webmail/lib/imaputils.py:1134
 msgid "Junk"
 msgstr "스팸 메일함"
 
-#: webmail/lib/imaputils.py:1127
+#: webmail/lib/imaputils.py:1139
 msgid "Sent"
 msgstr "보낸 편지함"
 
-#: webmail/lib/imaputils.py:1135
+#: webmail/lib/imaputils.py:1147
 msgid "Scheduled"
 msgstr "예약됨"
 
-#: webmail/lib/imaputils.py:1142
+#: webmail/lib/imaputils.py:1154
 msgid "Trash"
 msgstr "휴지통"
 
@@ -4234,92 +4302,113 @@ msgstr "유효하지 않은 행"
 msgid "You can't remove your own rights"
 msgstr "자신의 도메인은 삭제할 수 없습니다."
 
-#: webmail/serializers.py:373
+#: webmail/serializers.py:389
 msgid "Moving scheduled messages is forbidden"
 msgstr "예약된 메시지를 이동하는 것은 금지되어 있습니다."
 
-#: webmail/serializers.py:411
+#: webmail/serializers.py:427
 #, fuzzy
 #| msgid "domain alias with this name already exists"
 msgid "A tag with this name already exists"
 msgstr "같은 이름의 도메인 별칭이 이미 존재합니다."
 
-#: webmail/serializers.py:421
+#: webmail/serializers.py:437
 #, fuzzy, python-format
 #| msgid "You can't delete your own account"
 msgid "You can't create more than %(count)d tags"
 msgstr "자신의 계정은 삭제할 수 없습니다."
 
-#: webmail/serializers.py:477
+#: webmail/serializers.py:493
 msgid "Only datetime in the future is allowed"
 msgstr "미래의 날짜와 시간만 허용됩니다."
 
-#: webmail/serializers.py:482
+#: webmail/serializers.py:498
 msgid "Provived datetime must be one minute in the future at least"
 msgstr "제공된 시간은 최소 1분 뒤의 미래여야 합니다."
 
-#: webmail/serializers.py:513
+#: webmail/serializers.py:529
 #, fuzzy
 #| msgid "You are not allowed to import domain aliases."
 msgid "You are not allowed to send from this address"
 msgstr "도메인 별칭을 가져올 권한이 없습니다."
 
-#: webmail/serializers.py:528
+#: webmail/serializers.py:544
 #, fuzzy, python-format
 #| msgid "Invalid address"
 msgid "Invalid addresses: %s"
 msgstr "유효하지 않은 주소"
 
-#: webmail/serializers.py:569
+#: webmail/serializers.py:585
 msgid ""
 "original_mailbox, original_mailid and original_action must be provided "
 "together"
 msgstr ""
 
-#: webmail/serializers.py:586
+#: webmail/serializers.py:602
 #, python-format
 msgid ""
 "Ensure this field has no more than %(max_length)s characters to schedule the "
 "message"
 msgstr ""
 
-#: webmail/serializers.py:662
+#: webmail/serializers.py:678
 msgid "forward_mailbox and forward_mailid must be provided together"
 msgstr ""
 
-#: webmail/serializers.py:666
+#: webmail/serializers.py:682
 msgid "A session can't start from a draft and a forwarded message"
 msgstr ""
 
-#: webmail/viewsets.py:37
+#: webmail/viewsets.py:40
 #, fuzzy
 #| msgid "Invalid rounds number"
 msgid "Invalid page number"
 msgstr "유효하지 않은 라운드(Rounds) 횟수입니다."
 
-#: webmail/viewsets.py:185
+#: webmail/viewsets.py:188
 msgid "This mailbox is used by the webmail and can't be renamed"
 msgstr ""
 
-#: webmail/viewsets.py:226
+#: webmail/viewsets.py:229
 msgid "This mailbox is used by the webmail and can't be deleted"
 msgstr ""
 
-#: webmail/viewsets.py:255
+#: webmail/viewsets.py:258
 msgid "Folder sharing is not available"
 msgstr ""
 
-#: webmail/viewsets.py:736
+#: webmail/viewsets.py:652
+msgid "The calendar data is too big"
+msgstr ""
+
+#: webmail/viewsets.py:678
+#, fuzzy
+#| msgid "The IP address where spamd can be reached"
+msgid "The calendar server could not be reached"
+msgstr "spamd에 연결할 수 있는 IP 주소입니다."
+
+#: webmail/viewsets.py:687
+#, fuzzy
+#| msgid "Choose a provider"
+msgid "No action provided"
+msgstr "제공업체 선택"
+
+#: webmail/viewsets.py:701
+#, python-format
+msgid "Your answer could not be sent: %s"
+msgstr ""
+
+#: webmail/viewsets.py:813
 #, python-format
 msgid "A message cannot carry more than %s attachments"
 msgstr ""
 
-#: webmail/viewsets.py:748
+#: webmail/viewsets.py:825
 #, python-format
 msgid "Attachment is too big (limit: %s)"
 msgstr "첨부 파일이 너무 큽니다 (제한: %s)"
 
-#: webmail/viewsets.py:764
+#: webmail/viewsets.py:841
 #, fuzzy, python-format
 #| msgid "Attachment is too big (limit: %s)"
 msgid "Attachments are too big (limit: %s for the whole message)"
