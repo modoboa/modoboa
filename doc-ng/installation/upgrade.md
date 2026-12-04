@@ -141,6 +141,28 @@ If you need to rebuild you virtualenv, you can check this [part of the documenta
 
 The section below containt specific migration steps to upgrade Modoboa instance.
 
+## Version 2.13.2
+
+### Accounts of renamed domains
+
+Renaming a domain now renames the accounts of its mailboxes too
+(username and email address). Previous versions left them with the old
+domain name: these accounts kept logging in with their old address and
+could not be edited anymore. The `repair` command fixes them:
+
+``` shell
+$ python manage.py modo repair --dry-run  # list the accounts to rename
+$ python manage.py modo repair
+```
+
+An account is not renamed if its new address is already used by
+another account: rename or delete one of them, then run the command
+again. Once renamed, users must log in with their new address.
+
+If you synchronize accounts to an LDAP directory, the renamed accounts
+are created again under their new DN, and their former entry is left
+untouched: remove or disable it yourself.
+
 ## Version 2.13.0
 
 ### Client address detection

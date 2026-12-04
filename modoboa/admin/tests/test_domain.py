@@ -503,3 +503,36 @@ class DNSChecksJobTestCase(ModoAPITestCase):
         domain.refresh_from_db()
         self.assertEqual(domain.name, "renamed.example")
         self.assertIsNotNone(domain.last_dns_check_execution)
+
+
+class DomainRenameTestCase(ModoAPITestCase):
+    @classmethod
+    def setUpTestData(cls):  # NOQA:N802
+        """Create test data."""
+        super().setUpTestData()
+        factories.populate_database()
+
+    def test_rename_renames_accounts(self):
+        """Check accounts follow their renamed domain."""
+        domain = Domain.objects.get(name="test.com")
+        domain.name = "renamed.com"
+        domain.save()
+        user = User.objects.get(username="user@renamed.com")
+        self.assertEqual(user.email, "user@renamed.com")
+        self.assertFalse(User.objects.filter(username__endswith="@test.com").exists())
+        response = self.client.patch(
+            reverse("v2:account-detail", args=[user.pk]),
+            {"username": user.username, "first_name": "Renamed"},
+            format="json",
+        )
+        self.assertEqual(response.status_code, 200)
+
+    def test_repair_renames_stale_accounts(self):
+        """Check the repair command fixes accounts of an already renamed domain."""
+        Domain.objects.filter(name="test.com").update(name="renamed.com")
+        call_command("modo", "repair", "--quiet", "--dry-run")
+        self.assertTrue(User.objects.filter(username="user@test.com").exists())
+        call_command("modo", "repair", "--quiet")
+        user = User.objects.get(username="user@renamed.com")
+        self.assertEqual(user.email, "user@renamed.com")
+        self.assertTrue(User.objects.filter(username="admin@renamed.com").exists())
