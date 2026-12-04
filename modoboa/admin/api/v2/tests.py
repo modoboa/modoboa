@@ -5,9 +5,11 @@ from unittest import mock
 
 from django.contrib.auth.models import Group, Permission
 from django.core.files.base import ContentFile
+from django.db import connection
 from django.db.models import Q
 from django.urls import reverse
 from django.utils import timezone
+from django.test.utils import CaptureQueriesContext
 from django.utils.encoding import force_str
 
 from oauth2_provider.models import get_access_token_model, get_refresh_token_model
@@ -35,6 +37,81 @@ class DomainViewSetTestCase(ModoAPITestCase):
         cls.da_token = Token.objects.create(
             user=core_models.User.objects.get(username="admin@test.com")
         )
+
+    def _list_domains(self):
+        with CaptureQueriesContext(connection) as ctx:
+            resp = self.client.get(reverse("v2:domain-list"))
+        self.assertEqual(resp.status_code, 200)
+        return resp.json()["results"], len(ctx.captured_queries)
+
+    def test_list_queries_do_not_grow_with_domains(self):
+        """Values come from the main query or a prefetch, not per domain."""
+        self.set_global_parameter("enable_domain_limits", True, app="limits")
+        self.set_global_parameter("valid_mxs", "127.0.0.1", app="admin")
+        domain = models.Domain.objects.get(name="test.com")
+        mx = factories.MXRecordFactory(
+            domain=domain, name="mx.test.com", managed=True, updated=timezone.now()
+        )
+        models.DNSBLResult.objects.create(
+            domain=domain, provider="dnsbl.test", mx=mx, status="127.0.0.2"
+        )
+        factories.AlarmFactory(domain=domain, mailbox=None, title="Test")
+        factories.DomainAliasFactory(name="alias-test.com", target=domain)
+        self._list_domains()  # warm parameter caches
+        _, queries = self._list_domains()
+
+        factories.MXRecordFactory(
+            domain=factories.DomainFactory(name="extra.com"),
+            name="mx.extra.com",
+            updated=timezone.now(),
+        )
+        # Older than 24h so dns_global_status runs every check
+        models.Domain.objects.update(
+            enable_dns_checks=True,
+            creation=timezone.now() - datetime.timedelta(days=3),
+        )
+        results, more_queries = self._list_domains()
+        self.assertEqual(more_queries, queries)
+
+        for entry in results:
+            domain = models.Domain.objects.get(pk=entry["pk"])
+            for field in [
+                "mailbox_count",
+                "mbalias_count",
+                "domainalias_count",
+                "opened_alarms_count",
+                "dns_global_status",
+                "allocated_quota",
+                "allocated_quota_in_percent",
+            ]:
+                self.assertEqual(entry[field], getattr(domain, field), field)
+            self.assertEqual(
+                {r["name"]: r["current_value"] for r in entry["resources"]},
+                {
+                    limit.name: limit.current_value
+                    for limit in domain.domainobjectlimit_set.all()
+                },
+            )
+        test_com = next(e for e in results if e["name"] == "test.com")
+        self.assertEqual(test_com["dns_global_status"], "critical")
+        self.assertEqual(test_com["opened_alarms_count"], 1)
+        self.assertEqual(test_com["domainalias_count"], 1)
+        self.assertGreater(test_com["allocated_quota"], 0)
+
+    def test_retrieve_allocated_quota(self):
+        domain = models.Domain.objects.get(name="test.com")
+        resp = self.client.get(reverse("v2:domain-detail", args=[domain.pk]))
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.json()["allocated_quota"], domain.allocated_quota)
+
+    def test_list_allocated_quota_unlimited_domain(self):
+        domain = models.Domain.objects.get(name="test.com")
+        domain.quota = 0
+        domain.save(update_fields=["quota"])
+        resp = self.client.get(reverse("v2:domain-detail", args=[domain.pk]))
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.json()["allocated_quota"], 0)
+        self.assertEqual(resp.json()["allocated_quota_in_percent"], 0)
 
     def test_create(self):
         url = reverse("v2:domain-list")
@@ -460,12 +537,24 @@ class AccountViewSetTestCase(ModoAPITestCase):
         """quota_usage is computed from the Quota table (mailbox quota is MB)."""
         self._set_quota_usage("user@test.com", 5)  # mailbox quota is 10MB -> 50%
         url = reverse("v2:account-list")
-        resp = self.client.get(url)
+        # Quota values come from the queryset annotation, not one query per row
+        with mock.patch.object(
+            models.Quota.objects, "get", side_effect=AssertionError("N+1 query")
+        ):
+            resp = self.client.get(url)
         self.assertEqual(resp.status_code, 200)
         entry = next(
             a for a in resp.json()["results"] if a["username"] == "user@test.com"
         )
         self.assertEqual(entry["mailbox"]["quota_usage"], 50)
+        self.assertEqual(entry["mailbox"]["quota_used"], 5 * 1048576)
+
+    def test_retrieve_quota_used(self):
+        self._set_quota_usage("user@test.com", 5)
+        account = core_models.User.objects.get(username="user@test.com")
+        resp = self.client.get(reverse("v2:account-detail", args=[account.pk]))
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.json()["mailbox"]["quota_used"], 5 * 1048576)
 
     def test_list_filter_by_domain(self):
         domain = models.Domain.objects.get(name="test.com")

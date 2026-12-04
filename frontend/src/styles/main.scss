@@ -714,3 +714,10 @@ h6 {
     color: rgb(var(--v-theme-primary));
   }
 }
+
+// Text displayed inside quota progress bars
+.quota-label {
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

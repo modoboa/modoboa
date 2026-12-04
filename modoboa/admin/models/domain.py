@@ -120,17 +120,23 @@ class Domain(mixins.MessageLimitMixin, AdminObject):
         self.oldname = self.name
         self.old_dkim_key_length = self.dkim_key_length
 
+    # The *_count properties below use the "_<name>" annotation when the
+    # queryset provides it (see DomainViewSet) to avoid one query per domain.
+
     @property
     def domainalias_count(self) -> int:
-        return self.domainalias_set.count()
+        count = getattr(self, "_domainalias_count", None)
+        return self.domainalias_set.count() if count is None else count
 
     @property
     def mailbox_count(self) -> int:
-        return self.mailbox_set.count()
+        count = getattr(self, "_mailbox_count", None)
+        return self.mailbox_set.count() if count is None else count
 
     @property
     def mbalias_count(self) -> int:
-        return self.alias_set.filter(internal=False).count()
+        count = getattr(self, "_mbalias_count", None)
+        return self.alias_set.filter(internal=False).count() if count is None else count
 
     @property
     def identities_count(self) -> int:
@@ -140,7 +146,8 @@ class Domain(mixins.MessageLimitMixin, AdminObject):
     @property
     def opened_alarms_count(self) -> int:
         """Number of alarms currently opened for this domain."""
-        return self.alarms.opened().count()
+        count = getattr(self, "_opened_alarms_count", None)
+        return self.alarms.opened().count() if count is None else count
 
     @property
     def admins(self):
@@ -153,6 +160,11 @@ class Domain(mixins.MessageLimitMixin, AdminObject):
             objectaccess__content_type__model="domain",
             objectaccess__object_id=self.pk,
         )
+
+    @property
+    def admins_count(self) -> int:
+        count = getattr(self, "_admins_count", None)
+        return self.admins.count() if count is None else count
 
     @property
     def aliases(self):
@@ -189,11 +201,12 @@ class Domain(mixins.MessageLimitMixin, AdminObject):
         errors = []
         if config["enable_mx_checks"] and not self.mxrecord_set.has_valids():
             errors.append("mx")
-        if (
-            config["enable_dnsbl_checks"]
-            and self.dnsblresult_set.blacklisted().exists()
-        ):
-            errors.append("dnsbl")
+        if config["enable_dnsbl_checks"]:
+            blacklisted = getattr(self, "_dnsbl_blacklisted", None)
+            if blacklisted is None:
+                blacklisted = self.dnsblresult_set.blacklisted().exists()
+            if blacklisted:
+                errors.append("dnsbl")
         if config["enable_spf_checks"] and (
             self.spf_record is None or not self.spf_record.is_valid
         ):
@@ -216,30 +229,35 @@ class Domain(mixins.MessageLimitMixin, AdminObject):
             return "ok"
         return "critical"
 
+    def _dns_record(self, rtype):
+        # Filtered in Python so a prefetched dnsrecord_set is reused; there is
+        # at most one record per type.
+        return next((r for r in self.dnsrecord_set.all() if r.type == rtype), None)
+
     @property
     def spf_record(self):
         """Return SPF record."""
-        return self.dnsrecord_set.filter(type="spf").first()
+        return self._dns_record("spf")
 
     @property
     def dkim_record(self):
         """Return DKIM record."""
-        return self.dnsrecord_set.filter(type="dkim").first()
+        return self._dns_record("dkim")
 
     @property
     def dmarc_record(self):
         """Return DMARC record."""
-        return self.dnsrecord_set.filter(type="dmarc").first()
+        return self._dns_record("dmarc")
 
     @property
     def autoconfig_record(self):
         """Return autoconfig record."""
-        return self.dnsrecord_set.filter(type="autoconfig").first()
+        return self._dns_record("autoconfig")
 
     @property
     def autodiscover_record(self):
         """Return autodiscover record."""
-        return self.dnsrecord_set.filter(type="autodiscover").first()
+        return self._dns_record("autodiscover")
 
     @cached_property
     def allocated_quota(self) -> int:
@@ -431,7 +449,7 @@ class Domain(mixins.MessageLimitMixin, AdminObject):
         if self.quota != 0 and self.default_mailbox_quota > self.quota:
             raise BadRequest(
                 _(
-                    "{}: default mailbox quota cannot be greater than domain " "quota"
+                    "{}: default mailbox quota cannot be greater than domain quota"
                 ).format(self.name)
             )
         self.enabled = row[4].strip().lower() in ["true", "1", "yes", "y"]

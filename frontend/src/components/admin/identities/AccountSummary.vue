@@ -51,19 +51,23 @@
         <v-row>
           <v-col cols="6">{{ $gettext('Quota') }} </v-col>
           <v-col v-if="account.mailbox.quota === '0'" cols="6">
+            {{ $filesize(account.mailbox.quota_used, mailboxSizeFormat) }} /
             {{ $gettext('Unlimited') }}
           </v-col>
           <v-col v-else cols="6">
             <v-progress-linear
               :color="account.mailbox.quota_usage < 80 ? 'primary' : 'warning'"
               :model-value="account.mailbox.quota_usage"
-              height="25"
-              class="white--text"
+              height="20"
+              rounded
             >
-              <template #default="{ value }">
-                {{ Math.ceil(value) }}% ({{ account.mailbox.quota }}
-                {{ $gettext('MB') }})
-              </template>
+              <span class="quota-label px-2">
+                {{ $filesize(account.mailbox.quota_used, mailboxSizeFormat) }}
+                /
+                {{
+                  $filesize(account.mailbox.quota * 1048576, mailboxSizeFormat)
+                }}
+              </span>
             </v-progress-linear>
           </v-col>
         </v-row>
@@ -107,6 +111,9 @@ import { useLanguageStore } from '@/stores'
 defineProps({ account: { type: Object, default: null } })
 
 const languageStore = useLanguageStore()
+
+// Mailbox quotas are set in MB meaning 1048576 bytes
+const mailboxSizeFormat = { base: 2, standard: 'jedec' }
 
 await languageStore.getLanguages()
 </script>

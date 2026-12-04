@@ -11,12 +11,15 @@ from django.db.models import (
     ExpressionWrapper,
     F,
     FloatField,
+    Func,
+    IntegerField,
     OuterRef,
     Subquery,
+    Sum,
     Value,
     When,
 )
-from django.db.models.functions import Concat
+from django.db.models.functions import Coalesce, Concat
 from django.utils.functional import cached_property
 
 from django_filters import rest_framework as dj_filters
@@ -50,6 +53,16 @@ from ... import constants
 from . import serializers
 
 logger = logging.getLogger("modoboa.admin")
+
+
+def _count(queryset):
+    """Return a subquery expression counting the rows of queryset."""
+    return Subquery(
+        queryset.order_by()
+        .annotate(total=Func(F("pk"), function="COUNT"))
+        .values("total"),
+        output_field=IntegerField(),
+    )
 
 
 @extend_schema_view(
@@ -94,9 +107,57 @@ class DomainViewSet(
 
     def get_queryset(self):
         """Filter queryset based on current user."""
-        if self.request.user and not self.request.user.is_anonymous:
-            return models.Domain.objects.get_for_admin(self.request.user)
-        return models.Domain.objects.none()
+        if not self.request.user or self.request.user.is_anonymous:
+            return models.Domain.objects.none()
+        queryset = models.Domain.objects.get_for_admin(self.request.user)
+        if self.action not in ["list", "retrieve"]:
+            # Writes must not serialize a value computed before the change
+            return queryset
+        # Compute in the main query what the serializer would otherwise fetch
+        # with several queries per domain. allocated_quota takes precedence
+        # over the cached_property, the "_" ones are read by Domain properties.
+        mailboxes_quota = Subquery(
+            models.Mailbox.objects.filter(domain=OuterRef("pk"))
+            .order_by()
+            .values("domain")
+            .annotate(total=Sum("quota"))
+            .values("total")
+        )
+        return (
+            queryset.select_related("transport")
+            .prefetch_related("mxrecord_set", "dnsrecord_set", "domainobjectlimit_set")
+            .annotate(
+                allocated_quota=Case(
+                    When(quota=0, then=Value(0)),
+                    default=Coalesce(mailboxes_quota, Value(0)),
+                    output_field=IntegerField(),
+                ),
+                _mailbox_count=_count(
+                    models.Mailbox.objects.filter(domain=OuterRef("pk"))
+                ),
+                _mbalias_count=_count(
+                    models.Alias.objects.filter(domain=OuterRef("pk"), internal=False)
+                ),
+                _domainalias_count=_count(
+                    models.DomainAlias.objects.filter(target=OuterRef("pk"))
+                ),
+                _opened_alarms_count=_count(
+                    models.Alarm.objects.opened().filter(domain=OuterRef("pk"))
+                ),
+                _admins_count=_count(
+                    core_models.User.objects.filter(
+                        is_superuser=False,
+                        objectaccess__content_type__model="domain",
+                        objectaccess__object_id=OuterRef("pk"),
+                    )
+                ),
+                _dnsbl_blacklisted=Exists(
+                    models.DNSBLResult.objects.blacklisted().filter(
+                        domain=OuterRef("pk")
+                    )
+                ),
+            )
+        )
 
     def get_permissions(self):
         if self.action in ["delete", "bulk_delete"]:
@@ -345,6 +406,7 @@ class AccountViewSet(v1_viewsets.AccountViewSet):
             )
             .select_related("mailbox", "mailbox__domain")
             .prefetch_related("userobjectlimit_set")
+            .annotate(quota_bytes=quota_bytes)
             .annotate(
                 quota_usage=Case(
                     When(mailbox__quota=0, then=Value(0.0)),
@@ -353,7 +415,7 @@ class AccountViewSet(v1_viewsets.AccountViewSet):
                     # quota * 1048576 as integer * integer, which overflows
                     # for quotas above 2047MB.
                     default=ExpressionWrapper(
-                        quota_bytes * 100.0 / (F("mailbox__quota") * 1048576.0),
+                        F("quota_bytes") * 100.0 / (F("mailbox__quota") * 1048576.0),
                         output_field=FloatField(),
                     ),
                     output_field=FloatField(),
