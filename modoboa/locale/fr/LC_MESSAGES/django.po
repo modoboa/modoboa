@@ -1407,62 +1407,58 @@ msgid "Calendars"
 msgstr "Calendriers"
 
 #: calendars/invitations.py:33
-#, fuzzy
-#| msgid "Invalid date"
 msgid "Invalid calendar data"
-msgstr "Date incorrecte"
+msgstr "Données de calendrier invalides"
 
 #: calendars/invitations.py:36
 msgid "The message does not describe a single event"
-msgstr ""
+msgstr "Le message ne décrit pas un unique évènement"
 
 #: calendars/invitations.py:292
 msgid "This event is not in your calendars"
-msgstr ""
+msgstr "Cet évènement n'est pas dans vos calendriers"
 
 #: calendars/invitations.py:296
-#, fuzzy
-#| msgid "An occurrence cannot be moved to another calendar"
 msgid "This message can't be added to a calendar"
-msgstr "Une occurence ne peut pas être déplacée vers un autre calendrier"
+msgstr "Ce message ne peut pas être ajouté à un calendrier"
 
 #: calendars/invitations.py:298
 msgid "You can't answer this invitation"
-msgstr ""
+msgstr "Vous ne pouvez pas répondre à cette invitation"
 
 #: calendars/invitations.py:318
 msgid "Select one of your calendars"
-msgstr ""
+msgstr "Sélectionnez l'un de vos calendriers"
 
 #: calendars/invitations.py:338
 #, python-format
 msgid "Accepted: %(summary)s"
-msgstr ""
+msgstr "Accepté : %(summary)s"
 
 #: calendars/invitations.py:339
 #, python-format
 msgid "%(name)s has accepted the invitation: %(summary)s"
-msgstr ""
+msgstr "%(name)s a accepté l'invitation : %(summary)s"
 
 #: calendars/invitations.py:342
 #, python-format
 msgid "Tentative: %(summary)s"
-msgstr ""
+msgstr "Provisoire : %(summary)s"
 
 #: calendars/invitations.py:343
 #, python-format
 msgid "%(name)s has tentatively accepted the invitation: %(summary)s"
-msgstr ""
+msgstr "%(name)s a accepté provisoirement l'invitation : %(summary)s"
 
 #: calendars/invitations.py:346
 #, python-format
 msgid "Declined: %(summary)s"
-msgstr ""
+msgstr "Refusé : %(summary)s"
 
 #: calendars/invitations.py:347
 #, python-format
 msgid "%(name)s has declined the invitation: %(summary)s"
-msgstr ""
+msgstr "%(name)s a refusé l'invitation : %(summary)s"
 
 #: calendars/models.py:37
 #, python-format
@@ -2540,10 +2536,8 @@ msgid "Global parameters modified"
 msgstr "Paramètres globaux modifiés"
 
 #: core/loggers.py:59
-#, fuzzy
-#| msgid "Password changed"
 msgid "Role changed"
-msgstr "Mot de passe modifié"
+msgstr "Rôle modifié"
 
 #: core/management/commands/communicate_with_public_api.py:42
 msgid "[modoboa] Update(s) available"
@@ -2981,10 +2975,8 @@ msgid "Failed to create LDAP account: {}"
 msgstr "Impossible de créer le compte LDAP : {}"
 
 #: ldapsync/lib.py:154
-#, fuzzy
-#| msgid "Failed to create LDAP account: {}"
 msgid "Failed to rename LDAP account: {}"
-msgstr "Impossible de créer le compte LDAP : {}"
+msgstr "Impossible de renommer le compte LDAP : {}"
 
 #: ldapsync/lib.py:187
 msgid "Failed to update LDAP account: {}"
@@ -4469,27 +4461,21 @@ msgid "Folder sharing is not available"
 msgstr "Le partage de dossier n'est pas disponible"
 
 #: webmail/viewsets.py:652
-#, fuzzy
-#| msgid "The calendar is too big"
 msgid "The calendar data is too big"
-msgstr "Le calendrier est trop gros"
+msgstr "Les données du calendrier sont trop volumineuses"
 
 #: webmail/viewsets.py:678
-#, fuzzy
-#| msgid "The IP address where spamd can be reached"
 msgid "The calendar server could not be reached"
-msgstr "L'adresse IP à laquelle spamd peut etre joint"
+msgstr "Le serveur de calendriers est injoignable"
 
 #: webmail/viewsets.py:687
-#, fuzzy
-#| msgid "Choose a provider"
 msgid "No action provided"
-msgstr "Choisir un fournisseur"
+msgstr "Aucune action fournie"
 
 #: webmail/viewsets.py:701
 #, python-format
 msgid "Your answer could not be sent: %s"
-msgstr ""
+msgstr "Votre réponse n'a pas pu être envoyée : %s"
 
 #: webmail/viewsets.py:813
 #, python-format
