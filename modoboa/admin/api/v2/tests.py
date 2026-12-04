@@ -363,16 +363,38 @@ class DomainViewSetTestCase(ModoAPITestCase):
             models.Domain.objects.filter(pk__in=[own_domain.pk, other.pk]).count(), 2
         )
 
-    def test_bulk_delete_keep_folder(self):
-        domain = models.Domain.objects.get(name="test2.com")
-        url = reverse("v2:domain-bulk-delete")
-        with mock.patch("modoboa.admin.models.domain.Domain.delete") as delete_mock:
-            resp = self.client.post(
-                url, {"ids": [domain.pk], "keep_folder": True}, format="json"
+    @mock.patch("modoboa.admin.models.Mailbox.mail_home")
+    def test_delete_keep_folder(self, mail_home_mock):
+        """keep_folder must preserve mailbox directories, removed otherwise."""
+        # mail_home shells out to doveadm, not available everywhere
+        mail_home_mock.__get__ = mock.Mock(return_value="/tmp/mailbox")
+        self.set_global_parameter("handle_mailboxes", True)
+        for name, keep_folder in (("test.com", True), ("test2.com", False)):
+            domain = models.Domain.objects.get(name=name)
+            models.MailboxOperation.objects.all().delete()
+            url = reverse("v2:domain-delete", args=[domain.pk])
+            resp = self.client.post(url, {"keep_folder": keep_folder}, format="json")
+            self.assertEqual(resp.status_code, 204)
+            self.assertEqual(
+                models.MailboxOperation.objects.filter(type="delete").exists(),
+                not keep_folder,
             )
+
+    @mock.patch("modoboa.admin.models.Mailbox.mail_home")
+    def test_bulk_delete_keep_folder(self, mail_home_mock):
+        """keep_folder must preserve mailbox directories on bulk delete."""
+        mail_home_mock.__get__ = mock.Mock(return_value="/tmp/mailbox")
+        self.set_global_parameter("handle_mailboxes", True)
+        self.set_global_parameter("auto_account_removal", True)
+        domain = models.Domain.objects.get(name="test2.com")
+        models.MailboxOperation.objects.all().delete()
+        url = reverse("v2:domain-bulk-delete")
+        resp = self.client.post(
+            url, {"ids": [domain.pk], "keep_folder": True}, format="json"
+        )
         self.assertEqual(resp.status_code, 204)
-        delete_mock.assert_called_once()
-        self.assertTrue(delete_mock.call_args[0][1])
+        self.assertFalse(models.Domain.objects.filter(pk=domain.pk).exists())
+        self.assertFalse(models.MailboxOperation.objects.filter(type="delete").exists())
 
     def test_administrators(self):
         domain = models.Domain.objects.get(name="test.com")
@@ -795,6 +817,21 @@ class AccountViewSetTestCase(ModoAPITestCase):
         resp = self.client.post(url, {}, format="json")
         self.assertEqual(resp.status_code, 204)
         self.assertTrue(models.MailboxOperation.objects.filter(type="delete").exists())
+
+    @mock.patch("modoboa.admin.models.Mailbox.mail_home")
+    def test_bulk_delete_keepdir(self, mail_home_mock):
+        """keepdir=true must preserve mailbox directories on bulk delete."""
+        mail_home_mock.__get__ = mock.Mock(return_value="/tmp/mailbox")
+        self.set_global_parameter("handle_mailboxes", True)
+        account = core_models.User.objects.get(username="user@test.com")
+        models.MailboxOperation.objects.all().delete()
+        url = reverse("v2:account-bulk-delete")
+        resp = self.client.post(
+            url, {"ids": [account.pk], "keepdir": True}, format="json"
+        )
+        self.assertEqual(resp.status_code, 204)
+        self.assertFalse(core_models.User.objects.filter(pk=account.pk).exists())
+        self.assertFalse(models.MailboxOperation.objects.filter(type="delete").exists())
 
     def test_delete_default_superadmin(self):
         """Delete default superadmin."""
