@@ -20,6 +20,7 @@ from modoboa.lib.exceptions import (
     NotFound,
     ModoboaException,
     AliasExists,
+    PermDeniedException,
 )
 from modoboa.parameters import tools as param_tools
 from .. import signals
@@ -297,6 +298,8 @@ class Alias(AdminObject):
                 alias = Alias.objects.filter(
                     address=self.address, internal=False
                 ).first()
+                if not user.can_access(alias):
+                    raise PermDeniedException(_("Permission denied.")) from None
                 alias.add_recipients([raddress.strip() for raddress in row[3:]])
                 alias.save()
                 return
