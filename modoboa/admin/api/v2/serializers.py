@@ -669,13 +669,14 @@ class WritableAccountSerializer(v1_serializers.WritableAccountSerializer):
         )
         user = self.context["request"].user
         for alias in value:
-            if alias in existing_aliases:
-                alias_obj = models.Alias.objects.filter(
-                    address=alias, internal=False
-                ).first()
-                if alias_obj and not user.can_access(alias_obj):
+            alias_obj = models.Alias.objects.filter(
+                address=alias, internal=False
+            ).first()
+            if alias_obj and not user.can_access(alias_obj):
+                if alias in existing_aliases:
                     # Managed by another administrator: left untouched by update()
                     continue
+                raise serializers.ValidationError(_("Permission denied."))
             localpart, domain = models.validate_alias_address(
                 alias,
                 user,

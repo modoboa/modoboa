@@ -1357,6 +1357,55 @@ class AccountViewSetTestCase(ModoAPITestCase):
         )
         self.assertFalse(models.Alias.objects.filter(address="owned@test.com").exists())
 
+    def test_aliases_cant_add_mailbox_to_inaccessible_alias(self):
+        """A domain admin can't add a mailbox to an alias it can't access."""
+        # Limits would otherwise reject the request for an unrelated reason
+        self.set_global_parameter("enable_admin_limits", False, app="limits")
+        self.set_global_parameter("enable_domain_limits", False, app="limits")
+        reseller = core_factories.UserFactory(
+            username="reseller", groups=("Resellers",)
+        )
+        domain = models.Domain.objects.get(name="test.com")
+        domain.add_admin(reseller)
+        # Created by the reseller: not granted to the domain admins
+        models.Alias.objects.create(
+            creator=reseller,
+            domain=domain,
+            address="team@test.com",
+            recipients=["user@test2.com"],
+        )
+        admin = core_models.User.objects.get(username="admin@test.com")
+        self.authenticate_user(admin)
+
+        account = core_models.User.objects.get(username="user@test.com")
+        url = reverse("v2:account-detail", args=[account.pk])
+        resp = self.client.patch(url, {"aliases": ["team@test.com"]}, format="json")
+        self.assertEqual(resp.status_code, 400)
+
+        data = {
+            "username": "newuser@test.com",
+            "password": "Toto12345",
+            "role": "SimpleUsers",
+            "mailbox": {"use_domain_quota": True},
+            "aliases": ["team@test.com"],
+        }
+        resp = self.client.post(reverse("v2:account-list"), data, format="json")
+        self.assertEqual(resp.status_code, 400)
+        self.assertFalse(
+            core_models.User.objects.filter(username="newuser@test.com").exists()
+        )
+
+        f = ContentFile(b"alias;team@test.com;true;user@test.com", name="ids.csv")
+        resp = self.client.post(
+            reverse("v2:identities-import-from-csv"),
+            {"sourcefile": f, "continue_if_exists": True},
+        )
+        self.assertFalse(resp.json()["status"])
+        self.assertEqual(
+            list(models.Alias.objects.get(address="team@test.com").recipients),
+            ["user@test2.com"],
+        )
+
     def test_update_admin(self):
         account = core_models.User.objects.get(username="admin")
         url = reverse("v2:account-detail", args=[account.pk])
