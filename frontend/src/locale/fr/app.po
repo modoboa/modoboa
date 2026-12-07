@@ -2872,114 +2872,108 @@ msgstr "Continuer"
 
 #: src/components/webmail/CalendarInvitationCard.vue:15
 msgid "Loading the invitation..."
-msgstr ""
+msgstr "Chargement de l'invitation..."
 
 #: src/components/webmail/CalendarInvitationCard.vue:36
 msgid "Organized by %{ name }"
-msgstr ""
+msgstr "Organisé par %{ name }"
 
 #: src/components/webmail/CalendarInvitationCard.vue:51
 msgid ""
 "This message does not come from the organizer of the event in your calendar."
-msgstr ""
+msgstr "Ce message ne provient pas de l'organisateur de l'évènement présent dans votre calendrier."
 
 #: src/components/webmail/CalendarInvitationCard.vue:79
-#, fuzzy
 msgid "Calendar to add the event to"
-msgstr "Impossible de charger les évènements de : %{names}"
+msgstr "Calendrier dans lequel ajouter l'évènement"
 
 #: src/components/webmail/CalendarInvitationCard.vue:128
 msgid "Accepted"
-msgstr ""
+msgstr "Accepté"
 
 #: src/components/webmail/CalendarInvitationCard.vue:133
 #: src/components/webmail/CalendarInvitationCard.vue:262
 msgid "Maybe"
-msgstr ""
+msgstr "Peut-être"
 
 #: src/components/webmail/CalendarInvitationCard.vue:138
 msgid "Declined"
-msgstr ""
+msgstr "Refusé"
 
 #: src/components/webmail/CalendarInvitationCard.vue:143
 msgid "Awaiting your answer"
-msgstr ""
+msgstr "En attente de votre réponse"
 
 #: src/components/webmail/CalendarInvitationCard.vue:179
 msgid "Recurring event"
-msgstr ""
+msgstr "Évènement récurrent"
 
 #: src/components/webmail/CalendarInvitationCard.vue:197
-#, fuzzy
 msgid "Cancelled"
-msgstr "Annuler"
+msgstr "Annulé"
 
 #: src/components/webmail/CalendarInvitationCard.vue:213
 msgid "This event is not in your calendars yet."
-msgstr ""
+msgstr "Cet évènement n'est pas encore dans vos calendriers."
 
 #: src/components/webmail/CalendarInvitationCard.vue:215
 msgid "This message updates the event of your calendar \"%{ name }\"."
-msgstr ""
+msgstr "Ce message met à jour l'évènement de votre calendrier \"%{ name }\"."
 
 #: src/components/webmail/CalendarInvitationCard.vue:220
 msgid "This event is in your calendar \"%{ name }\"."
-msgstr ""
+msgstr "Cet évènement est dans votre calendrier \"%{ name }\"."
 
 #: src/components/webmail/CalendarInvitationCard.vue:222
 msgid "This message is older than the event of your calendar \"%{ name }\"."
-msgstr ""
+msgstr "Ce message est plus ancien que l'évènement de votre calendrier \"%{ name }\"."
 
 #: src/components/webmail/CalendarInvitationCard.vue:227
 msgid ""
 "This event has been cancelled. It is still in your calendar \"%{ name }\"."
-msgstr ""
+msgstr "Cet évènement a été annulé. Il est toujours dans votre calendrier \"%{ name }\"."
 
 #: src/components/webmail/CalendarInvitationCard.vue:232
 msgid "This event has been cancelled."
-msgstr ""
+msgstr "Cet évènement a été annulé."
 
 #: src/components/webmail/CalendarInvitationCard.vue:254
-#, fuzzy
 msgid "Accept"
-msgstr "Accès"
+msgstr "Accepter"
 
 #: src/components/webmail/CalendarInvitationCard.vue:270
 msgid "Decline"
-msgstr ""
+msgstr "Refuser"
 
 #: src/components/webmail/CalendarInvitationCard.vue:281
 msgid "Add without answering"
-msgstr ""
+msgstr "Ajouter sans répondre"
 
 #: src/components/webmail/CalendarInvitationCard.vue:282
-#, fuzzy
 msgid "Add to calendar"
-msgstr "Modifier le calendrier"
+msgstr "Ajouter au calendrier"
 
 #: src/components/webmail/CalendarInvitationCard.vue:290
-#, fuzzy
 msgid "Update without answering"
-msgstr "Mise à jour des paramètres"
+msgstr "Mettre à jour sans répondre"
 
 #: src/components/webmail/CalendarInvitationCard.vue:291
-#, fuzzy
 msgid "Update the event"
-msgstr "Supprimer l'évènement"
+msgstr "Mettre à jour l'évènement"
 
 #: src/components/webmail/CalendarInvitationCard.vue:297
 msgid "Remove from my calendar"
-msgstr ""
+msgstr "Retirer de mon calendrier"
 
 #: src/components/webmail/CalendarInvitationCard.vue:308
 msgid "Event removed from your calendar"
-msgstr ""
+msgstr "Évènement retiré de votre calendrier"
 
 #: src/components/webmail/CalendarInvitationCard.vue:309
 #: src/components/webmail/CalendarInvitationCard.vue:310
 #: src/components/webmail/CalendarInvitationCard.vue:311
 msgid "Your answer has been sent"
-msgstr ""
+msgstr "Votre réponse a été envoyée"
 
 #: src/components/webmail/ComposeEmailForm.vue:37
 msgid "Schedule sending"
