@@ -170,3 +170,21 @@ class ProfileTestCase(LDAPTestCaseMixin, ModoAPITestCase):
         )
         self.assertEqual(response.status_code, 200)
         self.authenticate(username, "Toto1234", False)
+
+
+@skipIf(NO_LDAP, "No ldap module installed")
+class LDAPBackendTestCase(ModoTestCase):
+    """Tests that do not need an LDAP directory."""
+
+    def test_simple_user_without_email_attribute(self):
+        from types import SimpleNamespace
+
+        from django_auth_ldap.backend import _LDAPUser
+
+        from modoboa.lib.authbackends import LDAPBackend
+
+        ldap_user = SimpleNamespace(attrs={}, group_names=[])
+        with self.assertLogs("modoboa.auth", "WARNING"):
+            with self.assertRaises(_LDAPUser.AuthenticationFailed):
+                LDAPBackend().get_or_build_user("nomail", ldap_user)
+        self.assertFalse(models.User.objects.filter(username="nomail").exists())

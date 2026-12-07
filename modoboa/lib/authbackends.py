@@ -1,5 +1,6 @@
 """Custom authentication backends."""
 
+import logging
 import smtplib
 
 from django.conf import settings
@@ -7,6 +8,8 @@ from django.conf import settings
 from modoboa.core.models import User, populate_callback
 from modoboa.lib.email_utils import split_mailbox
 from modoboa.parameters import tools as param_tools
+
+logger = logging.getLogger("modoboa.auth")
 
 
 class SMTPBackend:
@@ -95,7 +98,14 @@ try:
                     if group == "SimpleUsers":
                         # Only DomainAdmins can have a username which
                         # is not an email address
-                        return None
+                        logger.warning(
+                            "LDAP user %s has no mail or userPrincipalName "
+                            "attribute, login refused",
+                            username,
+                        )
+                        raise _LDAPUser.AuthenticationFailed(
+                            "no mail or userPrincipalName attribute"
+                        )
                 else:
                     username = email
             user, created = User.objects.get_or_create(
