@@ -1,3 +1,6 @@
+import importlib
+import os
+
 from django.db.utils import ProgrammingError, OperationalError
 from django.core.checks import register, Info, Warning, Error
 from django.conf import settings
@@ -47,6 +50,14 @@ W004 = Warning(
         "See the upgrade documentation."
     ),
     id="modoboa.core.W004",
+)
+W005 = Warning(
+    _("Files holding secrets are readable by any user of the server."),
+    hint=_(
+        "Remove the permissions of other users on .env and settings.py: "
+        "chmod o-rwx <file>"
+    ),
+    id="modoboa.core.W005",
 )
 
 E001 = Error(
@@ -99,6 +110,19 @@ def check_rsa_private_key_exists(app_configs, **kwargs):
     if generate_rsa_private_key(settings.BASE_DIR):
         msgs.append(Info("An RSA private key has been generated for OIDC."))
     return msgs
+
+
+@register(deploy=True)
+def check_secret_files_permissions(app_configs, **kwargs):
+    """Ensure other users can't read the secrets of the instance."""
+    paths = [
+        os.path.join(settings.BASE_DIR, ".env"),
+        importlib.import_module(settings.SETTINGS_MODULE).__file__,
+    ]
+    for path in paths:
+        if os.path.exists(path) and os.stat(path).st_mode & 0o007:
+            return [W005]
+    return []
 
 
 @register()
