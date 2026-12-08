@@ -141,7 +141,7 @@ If you need to rebuild you virtualenv, you can check this [part of the documenta
 
 The section below containt specific migration steps to upgrade Modoboa instance.
 
-## Version 2.13.2
+## Version 2.14.0
 
 ### Accounts of renamed domains
 
