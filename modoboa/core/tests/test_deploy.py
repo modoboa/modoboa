@@ -9,9 +9,7 @@ from django.conf import settings
 
 if not settings.configured:
     settings.configure(
-        TEMPLATES=[
-            {"BACKEND": "django.template.backends.django.DjangoTemplates"}
-        ]
+        TEMPLATES=[{"BACKEND": "django.template.backends.django.DjangoTemplates"}]
     )
     django.setup()
 
@@ -30,10 +28,11 @@ def _load_deploy_module():
     if mod_name in sys.modules:
         return sys.modules[mod_name]
     stubs = {
-        "modoboa.core.utils": {"generate_rsa_private_key": lambda *a, **k: None},
-        "modoboa.lib.api_client": {
-            "ModoAPIClient": type("ModoAPIClient", (), {})
+        "modoboa.core.utils": {
+            "generate_rsa_private_key": lambda *a, **k: None,
+            "write_secret_file": lambda *a, **k: None,
         },
+        "modoboa.lib.api_client": {"ModoAPIClient": type("ModoAPIClient", (), {})},
         "modoboa.lib.sysutils": {"exec_cmd": lambda *a, **k: ""},
     }
     for name, attrs in stubs.items():
@@ -90,14 +89,10 @@ class DeployDBOptionsTestCase(SimpleTestCase):
         self.assertNotIn("&#x27;", rendered)
         entry = parse_rendered_options(rendered)
         options = entry["default"]["OPTIONS"]
-        self.assertEqual(
-            options["ssl"], {"ca": "/ca.pem"}
-        )
+        self.assertEqual(options["ssl"], {"ca": "/ca.pem"})
         self.assertEqual(options["ssl-cert"], "/c.pem")
         # historical default must still be there
-        self.assertEqual(
-            options["init_command"], "SET foreign_key_checks = 0;"
-        )
+        self.assertEqual(options["init_command"], "SET foreign_key_checks = 0;")
 
     def test_mysql_keeps_default_init_command(self):
         """Plain mysql dburl still gets the historical init_command."""

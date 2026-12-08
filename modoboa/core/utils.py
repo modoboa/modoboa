@@ -60,6 +60,18 @@ def check_for_updates():
     return update_avail, extensions
 
 
+def write_secret_file(path: str, content: bytes) -> None:
+    """Write a file holding secrets, never readable by other users.
+
+    The group keeps read access: some workers run under other users.
+    """
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o640)
+    # The mode above only applies when the file is created
+    os.fchmod(fd, os.fstat(fd).st_mode & 0o770)
+    with os.fdopen(fd, "wb") as fp:
+        fp.write(content)
+
+
 def generate_rsa_private_key(storage_path: str) -> bool:
     """Generate RSA private key for OIDC support.
 
@@ -95,8 +107,7 @@ def generate_rsa_private_key(storage_path: str) -> bool:
                 if not line.startswith(b"OIDC_RSA_PRIVATE_KEY=")
             ]
     lines.append(b'OIDC_RSA_PRIVATE_KEY="' + content + b'"')
-    with open(env_path, "wb") as fp:
-        fp.write(b"\n".join(lines) + b"\n")
+    write_secret_file(env_path, b"\n".join(lines) + b"\n")
     return True
 
 

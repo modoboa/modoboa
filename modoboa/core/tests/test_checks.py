@@ -62,6 +62,43 @@ class CheckSessionCookieSecureTest(SimpleModoTestCase):
                 )
             )
 
+    def test_rsa_private_key_not_readable_by_others(self):
+        for mode in [None, 0o644]:
+            env_path = f"{self.workdir}/.env"
+            if mode:
+                with open(env_path, "w") as fp:
+                    fp.write("FOO=bar\n")
+                os.chmod(env_path, mode)
+            with (
+                override_settings(BASE_DIR=self.workdir),
+                mock.patch.dict(os.environ, clear=False),
+            ):
+                os.environ.pop("OIDC_RSA_PRIVATE_KEY", None)
+                checks.check_rsa_private_key_exists(None)
+            self.assertEqual(os.stat(env_path).st_mode & 0o007, 0)
+            os.unlink(env_path)
+
+    def test_secret_files_permissions(self):
+        settings_path = f"{self.workdir}/fake_settings.py"
+        open(settings_path, "w").close()
+        env_path = f"{self.workdir}/.env"
+        open(env_path, "w").close()
+        module = mock.Mock(__file__=settings_path)
+        for env_mode, settings_mode, expected in [
+            (0o640, 0o640, []),
+            (0o644, 0o640, [checks.W005]),
+            (0o640, 0o604, [checks.W005]),
+        ]:
+            os.chmod(env_path, env_mode)
+            os.chmod(settings_path, settings_mode)
+            with (
+                override_settings(BASE_DIR=self.workdir),
+                mock.patch.object(
+                    checks.importlib, "import_module", return_value=module
+                ),
+            ):
+                self.assertEqual(checks.check_secret_files_permissions(None), expected)
+
     def test_dovecot_oauth_app_exists(self):
         get_application_model().objects.filter(name="Dovecot").delete()
         msgs = checks.check_dovecot_oauth_app()

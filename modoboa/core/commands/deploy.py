@@ -17,7 +17,7 @@ from django.utils.encoding import smart_str
 from django.utils.safestring import mark_safe
 
 from modoboa.core.commands import Command
-from modoboa.core.utils import generate_rsa_private_key
+from modoboa.core.utils import generate_rsa_private_key, write_secret_file
 from modoboa.lib.api_client import ModoAPIClient
 from modoboa.lib.sysutils import exec_cmd
 
@@ -289,8 +289,7 @@ class DeployCommand(Command):
                 "server_domain": parsed_args.domain,
             },
         )
-        with open(f"{path}/settings.py", "w") as fp:
-            fp.write(tpl)
+        write_secret_file(f"{path}/settings.py", tpl.encode())
         generate_rsa_private_key(parsed_args.name)
 
         shutil.copyfile(f"{self._templates_dir}/urls.py.tpl", f"{path}/urls.py")
