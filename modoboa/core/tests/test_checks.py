@@ -2,6 +2,7 @@ import os
 import shutil
 import tempfile
 import uuid
+from unittest import mock
 
 from django.core.management import call_command
 from django.test.utils import override_settings
@@ -38,6 +39,28 @@ class CheckSessionCookieSecureTest(SimpleModoTestCase):
             os.environ["OIDC_RSA_PRIVATE_KEY"] = "KEY"
             msgs = checks.check_rsa_private_key_exists(None)
             self.assertEqual(len(msgs), 0)
+
+    def test_rsa_private_key_replaced_in_existing_env(self):
+        """An empty or removed key is generated, other variables are kept."""
+        for line in ["", "OIDC_RSA_PRIVATE_KEY=\n"]:
+            with open(f"{self.workdir}/.env", "w") as fp:
+                fp.write(f"FOO=bar\n{line}OTHER=baz")
+            with (
+                override_settings(BASE_DIR=self.workdir),
+                mock.patch.dict(os.environ, clear=False),
+            ):
+                os.environ.pop("OIDC_RSA_PRIVATE_KEY", None)
+                msgs = checks.check_rsa_private_key_exists(None)
+            self.assertEqual(len(msgs), 1)
+            with open(f"{self.workdir}/.env") as fp:
+                lines = fp.read().splitlines()
+            self.assertEqual(lines[:2], ["FOO=bar", "OTHER=baz"])
+            self.assertEqual(len(lines), 3)
+            self.assertTrue(
+                lines[2].startswith(
+                    'OIDC_RSA_PRIVATE_KEY="-----BEGIN RSA PRIVATE KEY-----'
+                )
+            )
 
     def test_dovecot_oauth_app_exists(self):
         get_application_model().objects.filter(name="Dovecot").delete()
