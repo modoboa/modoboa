@@ -71,7 +71,7 @@ def generate_rsa_private_key(storage_path: str) -> bool:
     env = environ.Env(OIDC_RSA_PRIVATE_KEY=(str, "NONE"))
     environ.Env.read_env(env_path)
 
-    if env("OIDC_RSA_PRIVATE_KEY") != "NONE":
+    if env("OIDC_RSA_PRIVATE_KEY") not in ("NONE", ""):
         return False
 
     private_key = rsa.generate_private_key(
@@ -85,8 +85,18 @@ def generate_rsa_private_key(storage_path: str) -> bool:
     )
     content = bytes(pem)
     content = content.replace(b"\n", b"\\n")
+    lines = []
+    if os.path.exists(env_path):
+        # Other variables of the file must survive
+        with open(env_path, "rb") as fp:
+            lines = [
+                line
+                for line in fp.read().splitlines()
+                if not line.startswith(b"OIDC_RSA_PRIVATE_KEY=")
+            ]
+    lines.append(b'OIDC_RSA_PRIVATE_KEY="' + content + b'"')
     with open(env_path, "wb") as fp:
-        fp.write(b'OIDC_RSA_PRIVATE_KEY="' + content + b'"\n')
+        fp.write(b"\n".join(lines) + b"\n")
     return True
 
 

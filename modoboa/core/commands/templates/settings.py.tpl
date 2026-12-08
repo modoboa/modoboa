@@ -225,7 +225,9 @@ OAUTH2_PROVIDER = {
     'OIDC_ENABLED': True,
     'OIDC_RP_INITIATED_LOGOUT_ENABLED': True,
     'OIDC_RP_INITIATED_LOGOUT_ALWAYS_PROMPT': False,
-    'OIDC_RSA_PRIVATE_KEY': env.str('OIDC_RSA_PRIVATE_KEY', multiline=True),
+    # When missing, `manage.py check --deploy` generates it
+    'OIDC_RSA_PRIVATE_KEY': env.str(
+        'OIDC_RSA_PRIVATE_KEY', default='', multiline=True),
     'SCOPES': {
         'openid': 'OpenID Connect scope',
         'read': 'Read scope',
