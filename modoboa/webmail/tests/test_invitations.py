@@ -86,11 +86,18 @@ class FakeCalDAVServer:
         class FakeCalendar:
             url = mock.Mock(geturl=lambda: base)
 
-            def event_by_uid(self, uid):
-                for url, data in server.events.items():
-                    if url.startswith(base + "/") and f"UID:{uid}" in data:
-                        return mock.Mock(url=url, data=data)
-                raise caldav_error.NotFoundError(uid)
+            def event_by_url(self, url):
+                if url not in server.events:
+                    raise caldav_error.NotFoundError(url)
+                return mock.Mock(url=url, data=server.events[url])
+
+            def search(self, uid, event, post_filter):
+                # Like Radicale: substring match on the UID
+                return [
+                    mock.Mock(url=url, data=data, id=data.split("UID:")[1].split()[0])
+                    for url, data in server.events.items()
+                    if url.startswith(base + "/") and uid in data
+                ]
 
         return FakeCalendar()
 
@@ -143,8 +150,8 @@ class InvitationTestCase(WebmailTestCase):
         self.assertEqual(len(self.server.events), 1)
         return icalendar.Calendar.from_ical(list(self.server.events.values())[0])
 
-    def store(self, ics):
-        url = f"http://localhost/{quote(self.calendar.encoded_path)}/{UID}.ics"
+    def store(self, ics, name=UID):
+        url = f"http://localhost/{quote(self.calendar.encoded_path)}/{name}.ics"
         self.server.events[url] = ics.replace("METHOD:REQUEST\r\n", "")
 
     def test_new_invitation(self):
@@ -209,6 +216,17 @@ class InvitationTestCase(WebmailTestCase):
         response = self.post("save", calendar=self.calendar.pk)
         self.assertEqual(response.status_code, 200)
         self.assertEqual(len(mail.outbox), 0)
+
+    def test_find_event_stored_under_another_name(self):
+        """Events saved by other clients are found by a UID search."""
+        # Another event whose UID contains the one looked for
+        self.store(build_ics().replace(f"UID:{UID}", f"UID:x{UID}"), name="other")
+        self.receive(build_ics())
+        self.assertEqual(self.get().json()["state"], "new")
+        self.store(build_ics(partstat="ACCEPTED"), name="foreign")
+        data = self.get().json()
+        self.assertEqual(data["state"], "up_to_date")
+        self.assertEqual(data["partstat"], "ACCEPTED")
 
     def test_update(self):
         self.store(build_ics(partstat="ACCEPTED"))

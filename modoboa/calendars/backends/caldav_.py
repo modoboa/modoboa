@@ -202,7 +202,7 @@ class Caldav_Backend(CalendarBackend):
 
     def _event_url(self, uid):
         """Return the URL of an event in the current calendar."""
-        return f"{self.remote_cal.url.geturl()}/{uid}.ics"
+        return f"{self.remote_cal.url.geturl()}/{quote(uid, safe='@')}.ics"
 
     def _serialize_event(self, vevent):
         """Convert a vevent to a dictionary."""
@@ -405,10 +405,18 @@ class Caldav_Backend(CalendarBackend):
 
     def find_event(self, uid):
         """Return the event with this UID, whatever its resource name, or None."""
+        # Events saved by Modoboa or caldav are named after their UID: one GET
         try:
-            return self.remote_cal.event_by_uid(uid)
+            return self.remote_cal.event_by_url(self._event_url(uid))
         except caldav_error.NotFoundError:
-            return None
+            pass
+        # Not event_by_uid(): when nothing matches, it downloads the whole
+        # calendar, and it expands the matching series from 1970 to 2038.
+        for event in self.remote_cal.search(uid=uid, event=True, post_filter=False):
+            # The server matches a substring
+            if event.id == uid:
+                return event
+        return None
 
     def put_event(self, uid, data, url=None):
         """Store iCalendar data as is.
@@ -417,7 +425,7 @@ class Caldav_Backend(CalendarBackend):
         organizer's one.
         """
         if url is None:
-            url = f"{self.remote_cal.url.geturl()}/{quote(uid, safe='@')}.ics"
+            url = self._event_url(uid)
         response = self.client.put(
             str(url), data, {"Content-Type": 'text/calendar; charset="utf-8"'}
         )
