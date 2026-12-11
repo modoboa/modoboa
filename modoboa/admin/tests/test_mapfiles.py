@@ -37,11 +37,16 @@ class MapFilesTestCase(MapFilesTestCaseMixin, TestCase):
             self.assertEqual(mapcontent["dbname"], "testdb")
 
         # Now force overwrite, credentials should be different
+        os.chmod(os.path.join(self.workdir, "sql-domains.cf"), 0o644)
         call_command(
             "generate_postfix_maps", "--destdir", self.workdir, "--force-overwrite"
         )
         dbsettings = settings.DATABASES["default"]
         for f in self.MAP_FILES:
+            # Existing files created with a looser mode are fixed too
+            self.assertEqual(
+                os.stat(os.path.join(self.workdir, f)).st_mode & 0o777, 0o640
+            )
             mapcontent = parse_map_file(os.path.join(self.workdir, f))
             if dbsettings["ENGINE"] == "django.db.backends.sqlite3":
                 self.assertEqual(mapcontent["dbpath"], dbsettings["NAME"])
