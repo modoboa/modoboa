@@ -163,6 +163,33 @@ If you synchronize accounts to an LDAP directory, the renamed accounts
 are created again under their new DN, and their former entry is left
 untouched: remove or disable it yourself.
 
+### Permissions of postfix map files
+
+The map files written by `generate_postfix_maps` contain the password
+of the database. Previous versions left them readable by every local
+user (`0644`). They are now written with mode `0640` and the `postfix`
+group, so only root and postfix can read them.
+
+Existing files are not changed until you regenerate them. As root, run
+the command on the directory used for installation (`/etc/postfix` by
+default), then reload postfix:
+
+``` shell
+$ python manage.py generate_postfix_maps --destdir <directory>
+$ sudo systemctl reload postfix
+```
+
+The command does not rewrite the map files you modified by hand. Fix
+their permissions yourself:
+
+``` shell
+$ sudo chown root:postfix <directory>/sql-*.cf
+$ sudo chmod 640 <directory>/sql-*.cf
+```
+
+Keep the `postfix` group readable: the default configuration queries
+these maps through `proxy:`, whose process does not run as root.
+
 ## Version 2.13.0
 
 ### Client address detection

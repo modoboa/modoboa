@@ -1,6 +1,7 @@
 """Management command to generate/update postfix map files."""
 
 import copy
+import grp
 import hashlib
 import os
 import sys
@@ -71,6 +72,20 @@ class Command(BaseCommand):
             checksum = hashlib.md5(fp.read()).hexdigest()
         return checksum == self.__checksums[fname]["checksum"]
 
+    def __set_postfix_group(self, fd, path):
+        """Let postfix (proxymap runs unprivileged) read the map file."""
+        try:
+            gid = grp.getgrnam("postfix").gr_gid
+        except KeyError:
+            return
+        try:
+            os.fchown(fd, -1, gid)
+        except PermissionError:
+            print(
+                f"Warning: cannot set group 'postfix' on '{path}', "
+                "make sure postfix can read it."
+            )
+
     def get_template(self, dbtype):
         """Return map file template."""
         tplcontent = MAP_FILE_TEMPLATE
@@ -105,7 +120,7 @@ query = {{ query|safe }}
         else:
             dbtype = "mysql"
             dbport = db_settings.get("PORT", "3306")
-        
+
         if dbport:
             dbhost += f":{dbport}"
 
@@ -149,6 +164,9 @@ query = {{ query|safe }}
         )
         fullpath = os.path.join(destdir, mapobject.filename)
         with open(fullpath, "w") as fp:
+            # Maps contain DB credentials: restrict access before writing
+            os.fchmod(fp.fileno(), 0o640)
+            self.__set_postfix_group(fp.fileno(), fullpath)
             fp.write(content)
         return hashlib.md5(force_bytes(content)).hexdigest()
 

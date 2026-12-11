@@ -29,6 +29,7 @@ class MapFilesTestCaseMixin:
         for mapfile in self.MAP_FILES:
             path = f"{self.workdir}/{mapfile}"
             self.assertTrue(os.path.exists(path))
+            self.assertEqual(os.stat(path).st_mode & 0o777, 0o640)
             with open(path) as fpo:
                 content = fpo.read()
             if engine != "sqlite":
