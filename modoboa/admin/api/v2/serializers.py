@@ -500,6 +500,16 @@ class AccountBadgeSerializer(serializers.Serializer):
     title = serializers.CharField(required=False)
 
 
+class MailLoginSerializer(serializers.ModelSerializer):
+    """Last IMAP/POP3 login from an address."""
+
+    last_access = lib_fields.TimestampField()
+
+    class Meta:
+        model = core_models.MailLogin
+        fields = ("service", "remote_ip", "last_access")
+
+
 class AccountSerializer(v1_serializers.AccountSerializer):
     """Add support for user resources."""
 
@@ -509,6 +519,8 @@ class AccountSerializer(v1_serializers.AccountSerializer):
     possible_actions = serializers.SerializerMethodField()
     badges = serializers.SerializerMethodField()
     locked_fields = serializers.SerializerMethodField()
+    # Annotated by AccountViewSet.get_queryset()
+    last_mail_login = lib_fields.TimestampField()
 
     class Meta(v1_serializers.AccountSerializer.Meta):
         fields = v1_serializers.AccountSerializer.Meta.fields + (
@@ -516,6 +528,7 @@ class AccountSerializer(v1_serializers.AccountSerializer):
             "possible_actions",
             "badges",
             "locked_fields",
+            "last_mail_login",
         )
 
     def __init__(self, *args, **kwargs):
@@ -623,6 +636,21 @@ class WritableResourceSerializer(serializers.ModelSerializer):
     class Meta:
         fields = ("name", "max_value")
         model = limits_models.UserObjectLimit
+
+
+class AccountDetailSerializer(AccountSerializer):
+    """Add the IMAP/POP3 logins, one query too many for lists."""
+
+    mail_logins = serializers.SerializerMethodField()
+
+    class Meta(AccountSerializer.Meta):
+        fields = AccountSerializer.Meta.fields + ("mail_logins",)
+
+    def get_mail_logins(self, account) -> list[MailLoginSerializer]:
+        qset = core_models.MailLogin.objects.filter(username=account.username).order_by(
+            "-last_access"
+        )
+        return MailLoginSerializer(qset, many=True).data
 
 
 class WritableAccountSerializer(v1_serializers.WritableAccountSerializer):

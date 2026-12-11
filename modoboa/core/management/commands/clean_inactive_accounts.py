@@ -1,8 +1,11 @@
 """Inactive accounts cleanup tool."""
 
+from datetime import UTC, datetime
+
 from dateutil.relativedelta import relativedelta
 
 from django.core.management.base import BaseCommand
+from django.db.models import OuterRef, Q, Subquery
 from django.utils import timezone
 
 from modoboa.parameters import tools as param_tools
@@ -41,10 +44,19 @@ class Command(BaseCommand):
     def _log_inactive_accounts(self, qset):
         """Log inactive accounts found."""
         print("The following inactive accounts have been found:", file=self.stdout)
-        for account in qset.values("username", "last_login"):
+        last_mail_access = (
+            models.MailLogin.objects.filter(username=OuterRef("username"))
+            .order_by("-last_access")
+            .values("last_access")[:1]
+        )
+        qset = qset.annotate(last_mail_access=Subquery(last_mail_access))
+        for account in qset.values("username", "last_login", "last_mail_access"):
+            last_mail_login = account["last_mail_access"]
+            if last_mail_login is not None:
+                last_mail_login = datetime.fromtimestamp(last_mail_login, tz=UTC)
             print(
-                "> {}\n    (last login: {})".format(
-                    account["username"], account["last_login"]
+                "> {}\n    (last login: {}, last mail login: {})".format(
+                    account["username"], account["last_login"], last_mail_login
                 ),
                 file=self.stdout,
             )
@@ -58,12 +70,16 @@ class Command(BaseCommand):
         inactive_account_threshold = param_tools.get_global_parameter(
             "inactive_account_threshold"
         )
+        limit = timezone.now() - relativedelta(days=inactive_account_threshold)
+        mail_logins = models.MailLogin.objects.values("username")
+        recent_mail_logins = mail_logins.filter(last_access__gte=int(limit.timestamp()))
+        # Accounts that never logged in, on the web or by IMAP/POP3, are kept
         qset = models.User.objects.filter(
+            Q(last_login__lt=limit)
+            | Q(last_login__isnull=True, username__in=mail_logins),
             is_active=True,
             is_superuser=False,
-            last_login__lt=timezone.now()
-            - relativedelta(days=inactive_account_threshold),
-        )
+        ).exclude(username__in=recent_mail_logins)
         if not qset.exists():
             return
         if options["verbose"]:

@@ -496,6 +496,33 @@ class UserFidoKey(models.Model):
     credential_data = models.TextField()
 
 
+class MailLogin(models.Model):
+    """Last IMAP/POP3 login of an account, per service and remote address.
+
+    Written by Dovecot's last_login plugin (dict-sql), not by Modoboa:
+    it upserts on the pattern fields and only updates ``last_access``,
+    which is why the address is part of the unique key. ``username`` is
+    not a foreign key since Dovecot only knows the login.
+    """
+
+    username = models.CharField(max_length=254)
+    service = models.CharField(max_length=16)
+    remote_ip = models.CharField(max_length=46, blank=True)
+    # Unix timestamp in seconds (the plugin's default precision)
+    last_access = models.BigIntegerField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["username", "service", "remote_ip"],
+                name="core_maillogin_unique",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.username} ({self.service}, {self.remote_ip})"
+
+
 def populate_callback(user, group="SimpleUsers"):
     """Populate callback
 

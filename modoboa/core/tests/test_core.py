@@ -229,6 +229,64 @@ class ManagementCommandsTestCase(SimpleModoTestCase):
         with self.assertRaises(models.User.DoesNotExist):
             account.refresh_from_db()
 
+    def test_clean_inactive_accounts_mail_logins(self):
+        """IMAP/POP3 logins count as activity."""
+        management.call_command("load_initial_data")
+        old = timezone.now() - relativedelta(days=45)
+
+        def account(name, last_login=None, mail_login=None):
+            user = factories.UserFactory(
+                username=name, groups=("SimpleUsers",), last_login=last_login
+            )
+            if mail_login:
+                models.MailLogin.objects.create(
+                    username=name,
+                    service="imap",
+                    remote_ip="10.0.0.1",
+                    last_access=int(mail_login.timestamp()),
+                )
+            return user
+
+        imap_user = account("imap@domain.test", old, timezone.now())
+        stale = account("stale@domain.test", None, old)
+        never = account("never@domain.test")
+        imap_only = account("imaponly@domain.test", None, timezone.now())
+
+        out = StringIO()
+        management.call_command(
+            "clean_inactive_accounts", "--verbose", "--dry-run", stdout=out
+        )
+        self.assertIn("last mail login: 20", out.getvalue())
+        management.call_command("clean_inactive_accounts", "--silent")
+        for user, active in (
+            (imap_user, True),
+            (stale, False),
+            (never, True),
+            (imap_only, True),
+        ):
+            user.refresh_from_db()
+            self.assertEqual(user.is_active, active, user.username)
+
+    def test_mail_logins_follow_account(self):
+        """Mail logins follow renames and go with the account."""
+        management.call_command("load_initial_data")
+        user = factories.UserFactory(username="old@domain.test")
+        models.MailLogin.objects.create(
+            username="old@domain.test", service="imap", last_access=1
+        )
+        # Left by a former account with the same name
+        models.MailLogin.objects.create(
+            username="new@domain.test", service="imap", last_access=2
+        )
+        user.username = "new@domain.test"
+        user.save()
+        self.assertEqual(
+            list(models.MailLogin.objects.values_list("username", "last_access")),
+            [("new@domain.test", 1)],
+        )
+        user.delete()
+        self.assertFalse(models.MailLogin.objects.exists())
+
     def test_add_allowed_hosts(self):
         with self.assertRaises(management.CommandError):
             management.call_command(

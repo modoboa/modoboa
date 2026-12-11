@@ -9,9 +9,25 @@
         <v-col cols="6">{{ $date(account.date_joined) }}</v-col>
       </v-row>
       <v-row>
-        <v-col cols="6">{{ $gettext('Last login date') }}</v-col>
+        <v-col cols="6">{{ $gettext('Last web login') }}</v-col>
         <v-col v-if="account.last_login" cols="6">
           {{ $date(account.last_login) }}
+        </v-col>
+        <v-col v-else cols="6">{{ $gettext('Never logged-in') }}</v-col>
+      </v-row>
+      <v-row>
+        <v-col cols="6">{{ $gettext('Last mail logins') }}</v-col>
+        <v-col v-if="account.mail_logins?.length" cols="6">
+          <div
+            v-for="login in account.mail_logins"
+            :key="login.service + login.remote_ip"
+          >
+            {{ $date(login.last_access) }} ({{
+              [login.service.toUpperCase(), login.remote_ip]
+                .filter(Boolean)
+                .join(', ')
+            }})
+          </div>
         </v-col>
         <v-col v-else cols="6">{{ $gettext('Never logged-in') }}</v-col>
       </v-row>
