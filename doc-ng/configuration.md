@@ -368,12 +368,14 @@ For example, you could setup a cron job to run this script every night:
 # 0 0 * * * <virtualenv path/bin/python> <modoboa_site>/manage.py clearsessions
 ```
 
-### Cleaning inactive accounts {#inactive_accounts}
+### Cleaning inactive accounts {#inactive-accounts}
 
-Thanks to `lastlogin`{.interpreted-text role="ref"}, it is now possible
-to monitor inactive accounts. An account is considered inactive if no
-login has been recorded for the last 30 days (this value can be changed
-through the admin panel).
+It is possible to monitor inactive accounts. An account is considered
+inactive if no login has been recorded for the last 30 days (this value
+can be changed through the admin panel), neither to the web interface
+nor from a mail client (see [last-login
+tracking](installation/dovecot.md#last-login)). Accounts that never
+logged in are kept.
 
 A management command is available to disable or delete inactive
 accounts.

@@ -141,27 +141,59 @@ If you need to rebuild you virtualenv, you can check this [part of the documenta
 
 The section below containt specific migration steps to upgrade Modoboa instance.
 
-## Version 2.14.0
+## Version 2.14.1
 
-### Accounts of renamed domains
+### Last IMAP/POP3 logins recorded by Dovecot
 
-Renaming a domain now renames the accounts of its mailboxes too
-(username and email address). Previous versions left them with the old
-domain name: these accounts kept logging in with their old address and
-could not be edited anymore. The `repair` command fixes them:
+Dovecot can now record the last IMAP and POP3 logins of each account
+itself, per protocol and client address, with its `last_login` plugin.
+They are shown in the accounts list (*Last mail login* column), on the
+account page, and to users in a *Mail clients* tab of their recent
+logins. They also count as activity for `clean_inactive_accounts`.
 
-``` shell
-$ python manage.py modo repair --dry-run  # list the accounts to rename
-$ python manage.py modo repair
-```
+This replaces the post-login script, which updated the last login of
+the account (`core_user.last_login`) on each IMAP or POP3 login: this
+date is now the last login to the web interface only, and is shown as
+such.
 
-An account is not renamed if its new address is already used by
-another account: rename or delete one of them, then run the command
-again. Once renamed, users must log in with their new address.
+If you upgrade with the installer, you have nothing to do: once
+Modoboa is upgraded, it configures the plugin, and removes the
+post-login script and the database credentials it used.
 
-If you synchronize accounts to an LDAP directory, the renamed accounts
-are created again under their new DN, and their former entry is left
-untouched: remove or disable it yourself.
+Otherwise, after upgrading Modoboa and applying the migrations (they
+create the `core_maillogin` table):
+
+1. Configure the plugin as explained in
+   [last-login tracking](dovecot.md#last-login).
+2. Remove the `postlogin` service from `conf.d/10-master.conf`, and the
+   `postlogin` argument from the `executable` setting of the `imap` and
+   `pop3` services:
+
+   ```txt
+   service imap {
+       executable = imap
+   }
+
+   service pop3 {
+       executable = pop3
+   }
+   ```
+
+3. Reload Dovecot:
+
+   ``` shell
+   $ sudo systemctl reload dovecot
+   ```
+
+4. Remove the post-login script (`/usr/local/bin/postlogin.sh`), and
+   the file holding the database password it used if you created one
+   for it (`.pgpass` or `.my.cnf` in the home directory of the
+   `modoboa` user, for example).
+
+Until Dovecot is configured, the post-login script keeps recording IMAP
+and POP3 logins as web logins. Do not remove it before: these logins
+would not be recorded at all, and `clean_inactive_accounts` would see
+accounts only used from a mail client as inactive.
 
 ### Permissions of postfix map files
 
@@ -189,6 +221,28 @@ $ sudo chmod 640 <directory>/sql-*.cf
 
 Keep the `postfix` group readable: the default configuration queries
 these maps through `proxy:`, whose process does not run as root.
+
+## Version 2.14.0
+
+### Accounts of renamed domains
+
+Renaming a domain now renames the accounts of its mailboxes too
+(username and email address). Previous versions left them with the old
+domain name: these accounts kept logging in with their old address and
+could not be edited anymore. The `repair` command fixes them:
+
+``` shell
+$ python manage.py modo repair --dry-run  # list the accounts to rename
+$ python manage.py modo repair
+```
+
+An account is not renamed if its new address is already used by
+another account: rename or delete one of them, then run the command
+again. Once renamed, users must log in with their new address.
+
+If you synchronize accounts to an LDAP directory, the renamed accounts
+are created again under their new DN, and their former entry is left
+untouched: remove or disable it yourself.
 
 ## Version 2.13.0
 
