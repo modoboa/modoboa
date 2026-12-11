@@ -547,8 +547,9 @@ class AccountSerializer(v1_serializers.AccountSerializer):
                 bytes=instance.quota_bytes or 0,
             )
         data = super().to_representation(instance)
+        # Not self.__class__: receivers expect it for details too
         responses = admin_signals.extra_account_serializer_data.send(
-            sender=self.__class__, account=instance
+            sender=AccountSerializer, account=instance
         )
         for _receiver, extra in responses:
             if extra:
@@ -557,7 +558,7 @@ class AccountSerializer(v1_serializers.AccountSerializer):
 
     def get_possible_actions(self, identity) -> list[IdPossibleActionsSerializer]:
         actions = admin_signals.extra_account_identities_actions.send(
-            self.__class__, account=identity
+            AccountSerializer, account=identity
         )
         cleaned_actions = []
         for action in actions:
