@@ -603,6 +603,14 @@ class AccountViewSetTestCase(ModoAPITestCase):
             ],
         )
         self.assertNotIn("mail_logins", results[0])
+        # Never logged in: last in both directions, whatever the database
+        resp = self.client.get(
+            reverse("v2:account-list"), {"ordering": "last_mail_login"}
+        )
+        self.assertEqual(
+            [a["username"] for a in resp.json()["results"][:2]],
+            ["admin@test.com", "user@test.com"],
+        )
 
         account = core_models.User.objects.get(username="user@test.com")
         resp = self.client.get(reverse("v2:account-detail", args=[account.pk]))

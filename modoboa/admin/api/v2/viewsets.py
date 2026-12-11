@@ -362,11 +362,34 @@ class AccountFilterSet(dj_filters.FilterSet):
         return queryset.none()
 
 
+class NullsLastOrderingFilter(filters.OrderingFilter):
+    """Accounts without a date (never logged in) come last.
+
+    PostgreSQL puts NULL first in descending order, SQLite and MySQL in
+    ascending order.
+    """
+
+    def filter_queryset(self, request, queryset, view):
+        ordering = self.get_ordering(request, queryset, view)
+        if not ordering:
+            return queryset
+        return queryset.order_by(
+            *[
+                (
+                    F(field[1:]).desc(nulls_last=True)
+                    if field.startswith("-")
+                    else F(field).asc(nulls_last=True)
+                )
+                for field in ordering
+            ]
+        )
+
+
 class AccountViewSet(v1_viewsets.AccountViewSet):
     """ViewSet for User/Mailbox."""
 
     filter_backends = (
-        filters.OrderingFilter,
+        NullsLastOrderingFilter,
         filters.SearchFilter,
         dj_filters.DjangoFilterBackend,
     )
