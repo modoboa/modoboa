@@ -153,6 +153,14 @@
           {{ $gettext('Never logged-in') }}
         </template>
       </template>
+      <template #[`item.last_mail_login`]="{ item }">
+        <template v-if="item.last_mail_login">
+          {{ $date(item.last_mail_login) }}
+        </template>
+        <template v-else>
+          {{ $gettext('Never logged-in') }}
+        </template>
+      </template>
       <template #[`item.role`]="{ item }">
         <v-chip color="default" size="small">
           {{ item.role }}
@@ -275,7 +283,12 @@ import ListToolbar from '@/components/tools/ListToolbar.vue'
 import ConfirmDialog from '@/components/tools/ConfirmDialog.vue'
 import ChooseColumnsForm from '@/components/tools/ChooseColumnsForm.vue'
 import { useRouter } from 'vue-router'
-import { useAuthStore, useBusStore, useDomainsStore, useGlobalStore } from '@/stores'
+import {
+  useAuthStore,
+  useBusStore,
+  useDomainsStore,
+  useGlobalStore,
+} from '@/stores'
 import { useStoredRef } from '@/composables/storage'
 import accountsApi from '@/api/accounts'
 import aliasesApi from '@/api/aliases'
@@ -362,8 +375,12 @@ const availableAccountsColumns = {
     key: 'date_joined',
   },
   last_login: {
-    title: $gettext('Last login'),
+    title: $gettext('Last web login'),
     key: 'last_login',
+  },
+  last_mail_login: {
+    title: $gettext('Last mail login'),
+    key: 'last_mail_login',
   },
 }
 

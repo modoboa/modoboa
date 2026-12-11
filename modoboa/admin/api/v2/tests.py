@@ -578,6 +578,59 @@ class AccountViewSetTestCase(ModoAPITestCase):
         self.assertEqual(resp.status_code, 200)
         self.assertEqual(resp.json()["mailbox"]["quota_used"], 5 * 1048576)
 
+    def test_mail_logins(self):
+        for username, service, remote_ip, last_access in (
+            ("user@test.com", "imap", "10.0.0.1", 1700000000),
+            ("user@test.com", "pop3", "", 1700000100),
+            ("admin@test.com", "imap", "10.0.0.2", 1600000000),
+        ):
+            core_models.MailLogin.objects.create(
+                username=username,
+                service=service,
+                remote_ip=remote_ip,
+                last_access=last_access,
+            )
+        resp = self.client.get(
+            reverse("v2:account-list"), {"ordering": "-last_mail_login"}
+        )
+        self.assertEqual(resp.status_code, 200)
+        results = resp.json()["results"]
+        self.assertEqual(
+            [(a["username"], a["last_mail_login"]) for a in results[:2]],
+            [
+                ("user@test.com", "2023-11-14T22:15:00Z"),
+                ("admin@test.com", "2020-09-13T12:26:40Z"),
+            ],
+        )
+        self.assertNotIn("mail_logins", results[0])
+        # Never logged in: last in both directions, whatever the database
+        resp = self.client.get(
+            reverse("v2:account-list"), {"ordering": "last_mail_login"}
+        )
+        self.assertEqual(
+            [a["username"] for a in resp.json()["results"][:2]],
+            ["admin@test.com", "user@test.com"],
+        )
+
+        account = core_models.User.objects.get(username="user@test.com")
+        resp = self.client.get(reverse("v2:account-detail", args=[account.pk]))
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(
+            resp.json()["mail_logins"],
+            [
+                {
+                    "service": "pop3",
+                    "remote_ip": "",
+                    "last_access": "2023-11-14T22:15:00Z",
+                },
+                {
+                    "service": "imap",
+                    "remote_ip": "10.0.0.1",
+                    "last_access": "2023-11-14T22:13:20Z",
+                },
+            ],
+        )
+
     def test_retrieve_own_resources_as_domain_admin(self):
         """The dashboard relies on admins reading their own limits."""
         admin = core_models.User.objects.get(username="admin@test.com")

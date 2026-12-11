@@ -4,8 +4,9 @@ import datetime
 import logging
 
 from django.core.management import call_command
+from django.db.models import Exists, OuterRef
 
-from modoboa.core.models import Log
+from modoboa.core.models import Log, MailLogin
 from modoboa.maillog.models import Maillog
 from modoboa.parameters import tools as param_tools
 
@@ -22,6 +23,16 @@ def clean_logs():
     # keep=1: the current state of each object stays available to compare
     # later changes against.
     call_command("deleterevisions", days=log_maximum_age, keep=1, verbosity=0)
+    # Old addresses go, but the latest login of each service stays:
+    # clean_inactive_accounts relies on it.
+    newer = MailLogin.objects.filter(
+        username=OuterRef("username"),
+        service=OuterRef("service"),
+        last_access__gt=OuterRef("last_access"),
+    )
+    MailLogin.objects.filter(
+        Exists(newer), last_access__lt=int(limit.timestamp())
+    ).delete()
 
     message_history_maximum_age = param_tools.get_global_parameter(
         "message_history_maximum_age"

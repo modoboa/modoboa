@@ -120,4 +120,7 @@ export default {
   getLoginHistory() {
     return repository.get(`/${resource}/login_history/`)
   },
+  getMailLogins() {
+    return repository.get(`/${resource}/mail_logins/`)
+  },
 }

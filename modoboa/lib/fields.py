@@ -1,5 +1,7 @@
 """Custom form fields."""
 
+from datetime import UTC, datetime
+
 from django.utils.translation import gettext_lazy
 
 from rest_framework import serializers
@@ -31,3 +33,14 @@ class DRFEmailFieldUTF8AndEmptyUser(serializers.CharField):
             message=self.error_messages["invalid"]
         )
         self.validators.append(validator)
+
+
+class TimestampField(serializers.DateTimeField):
+    """Read-only date stored as a Unix timestamp in seconds."""
+
+    def __init__(self, **kwargs):
+        kwargs["read_only"] = True
+        super().__init__(**kwargs)
+
+    def to_representation(self, value):
+        return super().to_representation(datetime.fromtimestamp(value, tz=UTC))

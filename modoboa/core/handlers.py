@@ -55,6 +55,23 @@ def revoke_tokens_of_disabled_account(sender, instance, **kwargs):
         instance.revoke_oauth2_tokens()
 
 
+@receiver(signals.post_save, sender=models.User)
+def rename_mail_logins(sender, instance, created, **kwargs):
+    """Mail logins are keyed by username: follow renames."""
+    if created or instance.old_username == instance.username:
+        return
+    models.MailLogin.objects.filter(username=instance.username).delete()
+    models.MailLogin.objects.filter(username=instance.old_username).update(
+        username=instance.username
+    )
+
+
+@receiver(signals.post_delete, sender=models.User)
+def delete_mail_logins(sender, instance, **kwargs):
+    """A new account with the same name must not inherit them."""
+    models.MailLogin.objects.filter(username=instance.username).delete()
+
+
 @receiver(reversion.post_revision_commit)
 def post_revision_commit(sender, **kwargs):
     """Custom post-revision hook.

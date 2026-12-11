@@ -79,6 +79,17 @@ class AccountViewSet(core_v1_viewsets.AccountViewSet):
             serializers.LoginHistorySerializer(logs, many=True).data
         )
 
+    @extend_schema(responses=admin_v2_serializers.MailLoginSerializer(many=True))
+    @action(methods=["get"], detail=False, url_path="mail_logins")
+    def mail_logins(self, request):
+        """Return the latest IMAP/POP3 logins of the current account."""
+        logins = models.MailLogin.objects.filter(
+            username=request.user.username
+        ).order_by("-last_access")
+        return response.Response(
+            admin_v2_serializers.MailLoginSerializer(logins, many=True).data
+        )
+
     @extend_schema(
         responses=admin_v2_serializers.AccountMeSerializer,
         request=admin_v2_serializers.AccountMeUpdateSerializer,

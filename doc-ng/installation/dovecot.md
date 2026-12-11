@@ -772,61 +772,73 @@ Restart Dovecot.
 
 Now, you can go to the `postfix` section to finish the installation.
 
-## Last-login tracking
+## Last-login tracking {#last-login}
 
-To update the `last_login` attribute of an account after a succesful
-IMAP or POP3 login, you can configure a [post-login
-script](https://wiki.dovecot.org/PostLoginScripting).
+Modoboa shows the last IMAP and POP3 logins of each account, per
+protocol and client address, next to its last login to the web
+interface. They also count as activity for the [inactive accounts
+cleanup](../configuration.md#inactive-accounts). Dovecot records them in
+the `core_maillogin` table, created by Modoboa, with its
+[last_login plugin](https://doc.dovecot.org/2.4.2/core/plugins/last_login.html)
+and a SQL dictionary.
 
-Open `conf.d/10-master.conf` add the following configuration 
-(`imap` and `pop3` services are already defined,
-you just need to update them):
+::: warning
+Mail processes must have access to the socket of the `dict` service:
+see [Quota](#quota).
+:::
+
+The following examples are for Dovecot 2.3: the
+[installer](https://github.com/modoboa/modoboa-installer) provides a
+configuration for both 2.3 and 2.4 (`conf.d/15-last-login.conf` and
+`conf.d/30-dict-server-<engine>.conf`).
+
+Create `conf.d/15-last-login.conf` (it must be loaded before
+`20-imap.conf`):
 
 ```txt
-service imap {
-    executable = imap postlogin
+dict {
+  last_login = <driver>:/etc/dovecot/dovecot-dict-sql.conf.ext
 }
 
-service pop3 {
-    executable = pop3 postlogin
+# Not for LMTP or doveadm: deliveries are not logins
+protocol imap {
+  mail_plugins = $mail_plugins last_login
+}
+protocol pop3 {
+  mail_plugins = $mail_plugins last_login
 }
 
-service postlogin {
-    executable = script-login /usr/local/bin/postlogin.sh
-    user = modoboa
-    unix_listener postlogin {
-    }
+plugin {
+  last_login_dict = proxy::last_login
+  last_login_key = last-login/%s/%r/%u
 }
 ```
 
-Then, you must create a script named
-`/usr/local/bin/postlogin.sh` . 
+Then, add the following map to `dovecot-dict-sql.conf.ext`:
 
-According to your database engine, the content will differ.
+```txt
+map {
+  pattern = shared/last-login/$service/$remote_ip/$user
+  table = core_maillogin
+  value_field = last_access
+  value_type = uint
 
-::: code-group
-
-``` bash [PostgreSQL]
-#!/bin/sh
-
-psql -c "UPDATE core_user SET last_login=now() WHERE username='$USER'" > /dev/null
-
-exec "$@"
+  fields {
+    service = $service
+    remote_ip = $remote_ip
+    username = $user
+  }
+}
 ```
 
-``` bash [MySQL]
-#!/bin/sh
+Keep the client address before the user in the key: a SQL dictionary
+does not match an empty last field, and sessions opened locally have no
+address. Keep the default precision too (`last_login_precision`):
+Modoboa expects a timestamp in seconds.
 
-DBNAME=XXX
-DBUSER=XXX
-DBPASSWORD=XXX
-
-echo "UPDATE core_user SET last_login=now() WHERE username='$USER'" | mysql -u $DBUSER -p$DBPASSWORD $DBNAME
-
-exec "$@"
-```
-
-:::
+Old addresses are removed by the `clean_logs` job, after the number of
+days set by the *Maximum log record age* parameter. The latest login of
+each protocol is always kept.
 
 ## self signed certificate
 

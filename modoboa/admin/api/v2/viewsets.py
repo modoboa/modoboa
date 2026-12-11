@@ -362,11 +362,34 @@ class AccountFilterSet(dj_filters.FilterSet):
         return queryset.none()
 
 
+class NullsLastOrderingFilter(filters.OrderingFilter):
+    """Accounts without a date (never logged in) come last.
+
+    PostgreSQL puts NULL first in descending order, SQLite and MySQL in
+    ascending order.
+    """
+
+    def filter_queryset(self, request, queryset, view):
+        ordering = self.get_ordering(request, queryset, view)
+        if not ordering:
+            return queryset
+        return queryset.order_by(
+            *[
+                (
+                    F(field[1:]).desc(nulls_last=True)
+                    if field.startswith("-")
+                    else F(field).asc(nulls_last=True)
+                )
+                for field in ordering
+            ]
+        )
+
+
 class AccountViewSet(v1_viewsets.AccountViewSet):
     """ViewSet for User/Mailbox."""
 
     filter_backends = (
-        filters.OrderingFilter,
+        NullsLastOrderingFilter,
         filters.SearchFilter,
         dj_filters.DjangoFilterBackend,
     )
@@ -377,6 +400,8 @@ class AccountViewSet(v1_viewsets.AccountViewSet):
         "last_name",
         "is_active",
         "quota_usage",
+        "last_login",
+        "last_mail_login",
     ]
     pagination_class = pagination.CustomPageNumberPagination
     filterset_class = AccountFilterSet
@@ -388,8 +413,10 @@ class AccountViewSet(v1_viewsets.AccountViewSet):
             return serializers.DeleteAccountSerializer
         if self.action == "bulk_delete":
             return serializers.AccountBulkDeleteSerializer
-        if self.action in ["list", "retrieve"]:
+        if self.action == "list":
             return serializers.AccountSerializer
+        if self.action == "retrieve":
+            return serializers.AccountDetailSerializer
         return super().get_serializer_class()
 
     def get_queryset(self):
@@ -420,6 +447,13 @@ class AccountViewSet(v1_viewsets.AccountViewSet):
             .select_related("mailbox", "mailbox__domain")
             .prefetch_related("userobjectlimit_set")
             .annotate(quota_bytes=quota_bytes)
+            .annotate(
+                last_mail_login=Subquery(
+                    core_models.MailLogin.objects.filter(username=OuterRef("username"))
+                    .order_by("-last_access")
+                    .values("last_access")[:1]
+                )
+            )
             .annotate(
                 quota_usage=Case(
                     When(mailbox__quota=0, then=Value(0.0)),

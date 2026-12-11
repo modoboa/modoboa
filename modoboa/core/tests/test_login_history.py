@@ -58,7 +58,28 @@ class LoginHistoryTestCase(ModoAPITestCase):
             self.log("core.login.succeeded", actor=self.user)
         self.assertEqual(len(self.get_history()), LOGIN_HISTORY_SIZE)
 
+    def test_mail_logins(self):
+        for username, remote_ip, last_access in (
+            ("user@test.com", "10.0.0.1", 1700000000),
+            ("user@test.com", "10.0.0.2", 1700000100),
+            ("user@test2.com", "10.0.0.3", 1700000200),
+        ):
+            models.MailLogin.objects.create(
+                username=username,
+                service="imap",
+                remote_ip=remote_ip,
+                last_access=last_access,
+            )
+        resp = self.client.get(reverse("v2:account-mail-logins"))
+        self.assertEqual(resp.status_code, 200)
+        # Only the current account's, latest first
+        self.assertEqual(
+            [entry["remote_ip"] for entry in resp.json()], ["10.0.0.2", "10.0.0.1"]
+        )
+
     def test_requires_authentication(self):
         self.client.credentials()
         resp = self.client.get(reverse("v2:account-login-history"))
+        self.assertEqual(resp.status_code, 401)
+        resp = self.client.get(reverse("v2:account-mail-logins"))
         self.assertEqual(resp.status_code, 401)
