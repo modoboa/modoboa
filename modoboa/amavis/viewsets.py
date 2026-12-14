@@ -161,6 +161,9 @@ class QuarantineViewSet(viewsets.GenericViewSet):
         except (TypeError, ValueError):
             page_size = request.user.parameters.get_value("messages_per_page")
         total = connector.messages_count(request)
+        if page_size < 1:
+            # -1 means "All" in the frontend table
+            page_size = max(total, 1)
         paginator = Paginator(total, page_size)
         page_num = int(request.GET.get("page", 1))
         page = paginator.getpage(page_num)
