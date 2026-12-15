@@ -47,7 +47,7 @@ dependencies = [
 	"asgiref",
 	"dnspython==2.9.2",
 	"feedparser==6.0.14",
-	"fido2==2.2.1",
+	"fido2==2.3.0",
 	"progressbar33==2.4",
 	"python-dateutil",
 	"cryptography",
