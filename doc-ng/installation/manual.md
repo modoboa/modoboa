@@ -4,7 +4,7 @@ description: This guide describe all steps to install modoboa
 head:
   - - meta
     - name: 'keywords'
-      content: 'modoboa, installation, postfix, dovecot, opendkim, amavis, radicale, nginx' 
+      content: 'modoboa, installation, postfix, dovecot, rspamd, opendkim, amavis, radicale, nginx'
 ---
 
 # Manual installation
@@ -17,6 +17,7 @@ here are the steps you must follow:
 * [Web Server](webserver)
 * [Dovecot](dovecot) 
 * [Postfix](postfix)
-* [OpenDKIM](opendkim)
+* [Rspamd](rspamd) for filtering and DKIM signing. If you choose Rspamd, skip OpenDKIM and Amavis.
+* [OpenDKIM](opendkim) for signing without Rspamd
 * [Radicale](radicale)
-* [Amavis](amavis)
+* [Amavis](amavis) for filtering without Rspamd
