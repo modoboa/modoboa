@@ -41,6 +41,9 @@ def allocate_resources_from_user(limit, user, value):
     also be limited, the resource he gives is taken from its own
     pool.
     """
+    if value < -1:
+        # A negative value would be added to the pool instead of taken from it
+        raise BadLimitValue(_("Invalid limit value"))
     ol = user.userobjectlimit_set.get(name=limit.name)
     if value == -1 and ol.max_value != -1:
         raise BadLimitValue(_("You're not allowed to define unlimited values"))
