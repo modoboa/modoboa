@@ -78,6 +78,18 @@ class QuarantineViewSetTestCase(TestDataMixin, ModoAPITestCase):
         content = resp.json()
         self.assertEqual(content["count"], 1)
 
+    def test_list_all(self):
+        """page_size=-1 ("All" in the frontend) returns every message."""
+        factories.create_spam("user@test.com")
+        factories.create_spam("user@test.com")
+        url = reverse("v2:amavis-quarantine-list")
+        resp = self.client.get(f"{url}?page=1&page_size=-1")
+        self.assertEqual(resp.status_code, 200)
+        content = resp.json()
+        self.assertEqual(content["count"], 3)
+        self.assertEqual(len(content["results"]), 3)
+        self.assertIsNone(content["next_page"])
+
     def test_list_simpleuser_scope(self):
         """A simple user must only see messages sent to its own addresses."""
         self.set_global_parameter("recipient_delimiter", "+")
