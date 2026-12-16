@@ -75,6 +75,7 @@ export default defineConfig({
             { text: 'WebServer', link: '/installation/webserver' },
             { text: 'Dovecot', link: '/installation/dovecot' },
             { text: 'Postfix', link: '/installation/postfix' },
+            { text: 'Rspamd', link: '/installation/rspamd' },
             { text: 'OpenDKIM', link: '/installation/opendkim' },
             { text: 'Radicale', link: '/installation/radicale' },
             { text: 'Amavis', link: '/installation/amavis' },
