@@ -145,7 +145,8 @@ export default defineConfig({
       lazyLoading: true,
     },
   },
-  cleanUrls: true,
+  // Read the Docs does not resolve /page to /page.html: keep .html links
+  cleanUrls: false,
   outDir: './dist',
   lastUpdated: true,
   transformPageData(pageData) {
@@ -168,7 +169,9 @@ export default defineConfig({
     const canonicalUrl =
       baseUrl +
       '/' +
-      pageData.relativePath.replace(/\.md$/, '').replace(/^index$/, '')
+      pageData.relativePath
+        .replace(/\.md$/, '.html')
+        .replace(/^index\.html$/, '')
 
     let updtDate = new Date()
     // If no commit for a page (dev in progress), lastUpdated == NaN
