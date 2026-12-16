@@ -2378,12 +2378,16 @@ msgstr ""
 #: core/checks.py:55
 msgid "Files holding secrets are readable by any user of the server."
 msgstr ""
+"Les fichiers contenant des secrets sont lisibles par tous les utilisateurs "
+"du serveur."
 
 #: core/checks.py:57
 msgid ""
 "Remove the permissions of other users on .env and settings.py: chmod o-rwx "
 "<file>"
 msgstr ""
+"Retirez les permissions des autres utilisateurs sur .env et settings.py : "
+"chmod o-rwx <fichier>"
 
 #: core/checks.py:65
 msgid ""

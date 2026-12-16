@@ -463,12 +463,11 @@ msgstr "Transfert mise à jour"
 
 #: src/components/account/LoginHistory.vue:3
 msgid "Web interface"
-msgstr ""
+msgstr "Interface web"
 
 #: src/components/account/LoginHistory.vue:5
-#, fuzzy
 msgid "Mail clients"
-msgstr "Message envoyé"
+msgstr "Clients de messagerie"
 
 #: src/components/account/LoginHistory.vue:14
 msgid ""
@@ -484,14 +483,14 @@ msgid "No login recorded yet"
 msgstr "Aucune connexion enregistrée pour le moment"
 
 #: src/components/account/LoginHistory.vue:56
-#, fuzzy
 msgid ""
 "The latest successful IMAP and POP3 sign-in from each address. Failed "
 "attempts are not listed. If you do not recognize one of them, change your "
 "password."
 msgstr ""
-"Les dernières connexions et tentatives échouées sur votre compte. Si vous ne "
-"reconnaissez pas l'une d'entre elles, changez votre mot de passe."
+"La dernière connexion IMAP et POP3 réussie depuis chaque adresse. Les "
+"tentatives échouées ne sont pas listées. Si vous ne reconnaissez pas l'une "
+"d'entre elles, changez votre mot de passe."
 
 #: src/components/account/LoginHistory.vue:97
 #: src/components/account/LoginHistory.vue:102
@@ -513,7 +512,7 @@ msgstr "Adresse IP"
 
 #: src/components/account/LoginHistory.vue:103
 msgid "Protocol"
-msgstr ""
+msgstr "Protocole"
 
 #: src/components/account/ProfileForm.vue:5
 msgid "General settings"
@@ -1716,9 +1715,8 @@ msgstr "Adresse d'expédition supprimée"
 
 #: src/components/admin/identities/AccountSummary.vue:12
 #: src/components/admin/identities/IdentityList.vue:378
-#, fuzzy
 msgid "Last web login"
-msgstr "Dernière connexion"
+msgstr "Dernière connexion web"
 
 #: src/components/admin/identities/AccountSummary.vue:16
 #: src/components/admin/identities/AccountSummary.vue:32
@@ -1728,9 +1726,8 @@ msgid "Never logged-in"
 msgstr "Jamais connecté"
 
 #: src/components/admin/identities/AccountSummary.vue:19
-#, fuzzy
 msgid "Last mail logins"
-msgstr "Dernière connexion"
+msgstr "Dernières connexions messagerie"
 
 #: src/components/admin/identities/AccountSummary.vue:35
 msgid "Full name"
@@ -1992,9 +1989,8 @@ msgid "WebAutn enabled"
 msgstr "WebAuthn activé"
 
 #: src/components/admin/identities/IdentityList.vue:382
-#, fuzzy
 msgid "Last mail login"
-msgstr "Dernière connexion"
+msgstr "Dernière connexion messagerie"
 
 #: src/components/admin/identities/IdentityList.vue:660
 msgid "Are you sure you want to delete this identity ?"
