@@ -65,9 +65,9 @@ msgstr "API token skapat"
 #: src/components/admin/domains/DNSDetail.vue:268
 #: src/components/admin/domains/DomainList.vue:311
 #: src/components/admin/domains/DomainList.vue:338
-#: src/components/admin/identities/IdentityList.vue:642
-#: src/components/admin/identities/IdentityList.vue:682
-#: src/components/admin/identities/IdentityList.vue:711
+#: src/components/admin/identities/IdentityList.vue:659
+#: src/components/admin/identities/IdentityList.vue:699
+#: src/components/admin/identities/IdentityList.vue:728
 #: src/components/tools/CreationForm.vue:135
 #: src/layouts/webmail/WebmailLayout.vue:316
 #: src/views/calendars/CalendarView.vue:511
@@ -110,13 +110,13 @@ msgstr "API token raderat"
 #: src/components/admin/domains/form_steps/DomainGeneralForm.vue:20
 #: src/components/admin/identities/AccountCreationForm.vue:112
 #: src/components/admin/identities/AccountEditForm.vue:49
-#: src/components/admin/identities/AccountSummary.vue:41
+#: src/components/admin/identities/AccountSummary.vue:57
 #: src/components/admin/identities/AliasEditForm.vue:21
 #: src/components/admin/identities/AliasSummary.vue:16
 #: src/components/admin/identities/form_steps/AccountGeneralForm.vue:48
 #: src/components/admin/identities/form_steps/AliasGeneralForm.vue:53
-#: src/components/admin/identities/IdentityList.vue:293
-#: src/components/admin/identities/IdentityList.vue:332
+#: src/components/admin/identities/IdentityList.vue:306
+#: src/components/admin/identities/IdentityList.vue:345
 msgid "Enabled"
 msgstr "Aktiverad"
 
@@ -247,7 +247,7 @@ msgstr "namn"
 #: src/components/admin/domains/DomainCreationForm.vue:223
 #: src/components/admin/domains/DomainList.vue:219
 #: src/components/admin/domains/form_steps/DomainOptionsForm.vue:11
-#: src/components/admin/identities/IdentityList.vue:323
+#: src/components/admin/identities/IdentityList.vue:336
 #: src/components/admin/imap_migration/ProviderCreationForm.vue:53
 #: src/components/admin/imap_migration/ProvidersList.vue:96
 #: src/components/calendars/CalendarForm.vue:15
@@ -278,7 +278,7 @@ msgstr "Använd antal"
 #: src/components/admin/domains/DomainList.vue:34
 #: src/components/admin/domains/DomainList.vue:246
 #: src/components/admin/identities/IdentityList.vue:77
-#: src/components/admin/identities/IdentityList.vue:433
+#: src/components/admin/identities/IdentityList.vue:450
 #: src/components/admin/imap_migration/MigrationsList.vue:69
 #: src/components/admin/imap_migration/ProvidersList.vue:102
 #: src/components/contacts/ContactList.vue:220
@@ -298,9 +298,9 @@ msgstr "Vill du verkligen ta bort den här WebAuthn-enheten?"
 #: src/components/admin/domains/DNSDetail.vue:270
 #: src/components/admin/domains/DomainList.vue:317
 #: src/components/admin/domains/DomainList.vue:342
-#: src/components/admin/identities/IdentityList.vue:647
-#: src/components/admin/identities/IdentityList.vue:687
-#: src/components/admin/identities/IdentityList.vue:716
+#: src/components/admin/identities/IdentityList.vue:664
+#: src/components/admin/identities/IdentityList.vue:704
+#: src/components/admin/identities/IdentityList.vue:733
 #: src/components/tools/CreationForm.vue:142
 #: src/layouts/webmail/WebmailLayout.vue:321
 msgid "No"
@@ -310,9 +310,9 @@ msgstr "Nej"
 #: src/components/admin/domains/DNSDetail.vue:271
 #: src/components/admin/domains/DomainList.vue:318
 #: src/components/admin/domains/DomainList.vue:343
-#: src/components/admin/identities/IdentityList.vue:646
-#: src/components/admin/identities/IdentityList.vue:686
-#: src/components/admin/identities/IdentityList.vue:715
+#: src/components/admin/identities/IdentityList.vue:663
+#: src/components/admin/identities/IdentityList.vue:703
+#: src/components/admin/identities/IdentityList.vue:732
 #: src/components/tools/CreationForm.vue:141
 #: src/layouts/webmail/WebmailLayout.vue:320
 msgid "Yes"
@@ -455,17 +455,35 @@ msgstr "Vidarebefordra meddelanden och lagra kopior i din lokala brevlåda"
 msgid "Forward updated"
 msgstr "Vidarebefordring uppdaterad"
 
-#: src/components/account/LoginHistory.vue:6
+#: src/components/account/LoginHistory.vue:3
+msgid "Web interface"
+msgstr ""
+
+#: src/components/account/LoginHistory.vue:5
+#, fuzzy
+msgid "Mail clients"
+msgstr "Brevlådealias:"
+
+#: src/components/account/LoginHistory.vue:14
 msgid ""
 "The latest sign-ins and failed attempts on your account. If you do not "
 "recognize one of them, change your password."
 msgstr ""
 
-#: src/components/account/LoginHistory.vue:15
+#: src/components/account/LoginHistory.vue:23
+#: src/components/account/LoginHistory.vue:65
 msgid "No login recorded yet"
 msgstr ""
 
-#: src/components/account/LoginHistory.vue:54
+#: src/components/account/LoginHistory.vue:56
+msgid ""
+"The latest successful IMAP and POP3 sign-in from each address. Failed "
+"attempts are not listed. If you do not recognize one of them, change your "
+"password."
+msgstr ""
+
+#: src/components/account/LoginHistory.vue:97
+#: src/components/account/LoginHistory.vue:102
 #: src/components/admin/logs/AuditTrailList.vue:145
 #: src/components/admin/logs/MessageList.vue:38
 #: src/components/quarantine/QuarantineList.vue:238
@@ -473,14 +491,19 @@ msgstr ""
 msgid "Date"
 msgstr "Datum"
 
-#: src/components/account/LoginHistory.vue:55
+#: src/components/account/LoginHistory.vue:98
 msgid "Result"
 msgstr ""
 
-#: src/components/account/LoginHistory.vue:56
+#: src/components/account/LoginHistory.vue:99
+#: src/components/account/LoginHistory.vue:104
 #, fuzzy
 msgid "IP address"
 msgstr "Fullständig adress"
+
+#: src/components/account/LoginHistory.vue:103
+msgid "Protocol"
+msgstr ""
 
 #: src/components/account/ProfileForm.vue:5
 msgid "General settings"
@@ -489,7 +512,7 @@ msgstr "Allmänna inställningar"
 #: src/components/account/ProfileForm.vue:9
 #: src/components/admin/identities/AccountCreationForm.vue:101
 #: src/components/admin/identities/form_steps/AccountGeneralForm.vue:18
-#: src/components/admin/identities/IdentityList.vue:325
+#: src/components/admin/identities/IdentityList.vue:338
 #: src/components/contacts/ContactForm.vue:12
 #: src/components/contacts/ContactList.vue:217
 msgid "First name"
@@ -504,9 +527,9 @@ msgid "Last name"
 msgstr "Efternamn"
 
 #: src/components/account/ProfileForm.vue:22
-#: src/components/admin/identities/AccountSummary.vue:27
+#: src/components/admin/identities/AccountSummary.vue:43
 #: src/components/admin/identities/form_steps/AccountProfileForm.vue:3
-#: src/components/admin/identities/IdentityList.vue:339
+#: src/components/admin/identities/IdentityList.vue:352
 msgid "Language"
 msgstr "Språk"
 
@@ -524,17 +547,17 @@ msgstr "där"
 
 #: src/components/account/ProfileForm.vue:47
 #: src/components/account/ProfileForm.vue:50
-#: src/components/admin/identities/AccountSummary.vue:37
+#: src/components/admin/identities/AccountSummary.vue:53
 #: src/components/admin/identities/form_steps/AccountProfileForm.vue:13
-#: src/components/admin/identities/IdentityList.vue:341
+#: src/components/admin/identities/IdentityList.vue:354
 #: src/components/contacts/PhoneNumberField.vue:5
 msgid "Phone number"
 msgstr "Telefonnummer"
 
 #: src/components/account/ProfileForm.vue:54
-#: src/components/admin/identities/AccountSummary.vue:33
+#: src/components/admin/identities/AccountSummary.vue:49
 #: src/components/admin/identities/form_steps/AccountProfileForm.vue:19
-#: src/components/admin/identities/IdentityList.vue:345
+#: src/components/admin/identities/IdentityList.vue:358
 msgid "Secondary email"
 msgstr "Sekundär e-post"
 
@@ -713,9 +736,9 @@ msgstr "Meddelande"
 #: src/components/admin/domains/DomainAliasForm.vue:41
 #: src/components/admin/domains/DomainList.vue:367
 #: src/components/admin/domains/DomainList.vue:412
-#: src/components/admin/identities/IdentityList.vue:602
-#: src/components/admin/identities/IdentityList.vue:614
-#: src/components/admin/identities/IdentityList.vue:627
+#: src/components/admin/identities/IdentityList.vue:619
+#: src/components/admin/identities/IdentityList.vue:631
+#: src/components/admin/identities/IdentityList.vue:644
 #: src/components/admin/imap_migration/MigrationsList.vue:109
 #: src/components/admin/imap_migration/ProvidersList.vue:128
 #: src/components/calendars/EventForm.vue:182
@@ -1000,7 +1023,7 @@ msgstr "Ej genererad"
 #: src/components/admin/identities/AccountSenderAddresses.vue:73
 #: src/components/admin/identities/AliasCreationForm.vue:60
 #: src/components/admin/identities/AliasEditForm.vue:16
-#: src/components/admin/identities/IdentityList.vue:292
+#: src/components/admin/identities/IdentityList.vue:305
 #: src/components/admin/imap_migration/ProviderCreationForm.vue:54
 #: src/components/admin/imap_migration/ProvidersList.vue:97
 #: src/components/contacts/ContactForm.vue:85
@@ -1191,9 +1214,9 @@ msgstr "Aktivera DKIM signering"
 #: src/components/admin/domains/DomainSummary.vue:16
 #: src/components/admin/domains/form_steps/DomainLimitationsForm.vue:5
 #: src/components/admin/identities/AccountCreationForm.vue:129
-#: src/components/admin/identities/AccountSummary.vue:52
+#: src/components/admin/identities/AccountSummary.vue:68
 #: src/components/admin/identities/form_steps/AccountMailboxForm.vue:3
-#: src/components/admin/identities/IdentityList.vue:334
+#: src/components/admin/identities/IdentityList.vue:347
 msgid "Quota"
 msgstr "Kvota"
 
@@ -1340,9 +1363,9 @@ msgstr "Relä"
 #: src/components/admin/domains/DomainSummary.vue:18
 #: src/components/admin/domains/DomainSummary.vue:42
 #: src/components/admin/domains/DomainSummary.vue:73
-#: src/components/admin/identities/AccountSummary.vue:55
-#: src/components/admin/identities/IdentityList.vue:177
-#: src/components/admin/identities/IdentityList.vue:206
+#: src/components/admin/identities/AccountSummary.vue:71
+#: src/components/admin/identities/IdentityList.vue:185
+#: src/components/admin/identities/IdentityList.vue:214
 #: src/components/tools/ResourcesView.vue:9
 msgid "Unlimited"
 msgstr "Obegränsat"
@@ -1378,8 +1401,8 @@ msgid "Domains deleted"
 msgstr "Domän raderad"
 
 #: src/components/admin/domains/DomainList.vue:407
-#: src/components/admin/identities/IdentityList.vue:597
-#: src/components/admin/identities/IdentityList.vue:609
+#: src/components/admin/identities/IdentityList.vue:614
+#: src/components/admin/identities/IdentityList.vue:626
 #: src/components/admin/imap_migration/ProvidersList.vue:134
 #: src/components/contacts/ContactList.vue:230
 #: src/components/webmail/MailboxShareDialog.vue:70
@@ -1495,8 +1518,8 @@ msgstr "Allmänn information"
 #: src/components/admin/domains/DomainSummary.vue:8
 #: src/components/admin/identities/AccountSummary.vue:8
 #: src/components/admin/identities/AliasSummary.vue:8
-#: src/components/admin/identities/IdentityList.vue:307
-#: src/components/admin/identities/IdentityList.vue:361
+#: src/components/admin/identities/IdentityList.vue:320
+#: src/components/admin/identities/IdentityList.vue:374
 msgid "Creation date"
 msgstr "Datum skapad"
 
@@ -1505,19 +1528,19 @@ msgid "Last modification date"
 msgstr "Senaste ändrad datum"
 
 #: src/components/admin/domains/DomainSummary.vue:47
-#: src/components/admin/identities/AccountSummary.vue:80
+#: src/components/admin/identities/AccountSummary.vue:96
 msgid "Daily sending limit"
 msgstr "Daglig sändningsgräns"
 
 #: src/components/admin/domains/DomainSummary.vue:55
-#: src/components/admin/identities/AccountSummary.vue:83
-#: src/components/admin/identities/IdentityList.vue:202
+#: src/components/admin/identities/AccountSummary.vue:99
+#: src/components/admin/identities/IdentityList.vue:210
 #, fuzzy
 msgid "Sending forbidden"
 msgstr "Sändningsgräns"
 
 #: src/components/admin/domains/DomainSummary.vue:68
-#: src/components/admin/identities/AccountSummary.vue:98
+#: src/components/admin/identities/AccountSummary.vue:114
 msgid "messages"
 msgstr "meddelanden"
 
@@ -1587,8 +1610,8 @@ msgstr "Nytt konto"
 #: src/components/admin/identities/AccountCreationForm.vue:94
 #: src/components/admin/identities/AccountCreationForm.vue:165
 #: src/components/admin/identities/AccountEditForm.vue:13
-#: src/components/admin/identities/AccountSummary.vue:23
-#: src/components/admin/identities/IdentityList.vue:333
+#: src/components/admin/identities/AccountSummary.vue:39
+#: src/components/admin/identities/IdentityList.vue:346
 msgid "Role"
 msgstr "Roll"
 
@@ -1701,15 +1724,24 @@ msgid "Sender address deleted"
 msgstr "Avsändaradress raderad"
 
 #: src/components/admin/identities/AccountSummary.vue:12
-msgid "Last login date"
+#: src/components/admin/identities/IdentityList.vue:378
+#, fuzzy
+msgid "Last web login"
 msgstr "Senaste inloggning"
 
 #: src/components/admin/identities/AccountSummary.vue:16
+#: src/components/admin/identities/AccountSummary.vue:32
 #: src/components/admin/identities/IdentityList.vue:153
+#: src/components/admin/identities/IdentityList.vue:161
 msgid "Never logged-in"
 msgstr "Aldrig inloggad"
 
 #: src/components/admin/identities/AccountSummary.vue:19
+#, fuzzy
+msgid "Last mail logins"
+msgstr "Senaste inloggning"
+
+#: src/components/admin/identities/AccountSummary.vue:35
 msgid "Full name"
 msgstr "Komplett namn"
 
@@ -1725,14 +1757,14 @@ msgstr "Slumpmässig adress"
 #: src/components/admin/identities/AliasCreationForm.vue:66
 #: src/components/admin/identities/AliasSummary.vue:26
 #: src/components/admin/identities/form_steps/AliasGeneralForm.vue:56
-#: src/components/admin/identities/IdentityList.vue:299
+#: src/components/admin/identities/IdentityList.vue:312
 msgid "Expire at"
 msgstr "Utgår kl"
 
 #: src/components/admin/identities/AliasCreationForm.vue:72
 #: src/components/admin/identities/AliasSummary.vue:30
 #: src/components/admin/identities/form_steps/AliasGeneralForm.vue:58
-#: src/components/admin/identities/IdentityList.vue:303
+#: src/components/admin/identities/IdentityList.vue:316
 #: src/components/calendars/EventForm.vue:161
 #: src/views/admin/InformationView.vue:231
 msgid "Description"
@@ -1743,7 +1775,7 @@ msgstr "Beskrivning"
 #: src/components/admin/identities/AliasCreationForm.vue:97
 #: src/components/admin/identities/AliasEditForm.vue:41
 #: src/components/admin/identities/AliasRecipientsSummary.vue:4
-#: src/components/admin/identities/IdentityList.vue:295
+#: src/components/admin/identities/IdentityList.vue:308
 #: src/components/webmail/EmailList.vue:266
 msgid "Recipients"
 msgstr "Mottagare"
@@ -1925,79 +1957,79 @@ msgstr "Lägg till minst en mottagare."
 msgid "Customize displayed columns"
 msgstr ""
 
-#: src/components/admin/identities/IdentityList.vue:181
-#: src/components/admin/identities/IdentityList.vue:210
+#: src/components/admin/identities/IdentityList.vue:189
+#: src/components/admin/identities/IdentityList.vue:218
 #, fuzzy
 msgid "No mailbox"
 msgstr "Redigera brevlåda"
 
-#: src/components/admin/identities/IdentityList.vue:218
+#: src/components/admin/identities/IdentityList.vue:226
 msgid "Deleting..."
 msgstr ""
 
-#: src/components/admin/identities/IdentityList.vue:255
+#: src/components/admin/identities/IdentityList.vue:263
 msgid "Do not delete account folder"
 msgstr "Ta inte bort kontomappen"
 
-#: src/components/admin/identities/IdentityList.vue:311
+#: src/components/admin/identities/IdentityList.vue:324
 #, fuzzy
 msgid "Last modification"
 msgstr "Senaste ändrad datum"
 
-#: src/components/admin/identities/IdentityList.vue:329
+#: src/components/admin/identities/IdentityList.vue:342
 #, fuzzy
 msgid "Last Name"
 msgstr "Efternamn"
 
-#: src/components/admin/identities/IdentityList.vue:336
+#: src/components/admin/identities/IdentityList.vue:349
 #, fuzzy
 msgid "Message limit"
 msgstr "Begränsning för meddelandesändning"
 
-#: src/components/admin/identities/IdentityList.vue:349
+#: src/components/admin/identities/IdentityList.vue:362
 #, fuzzy
 msgid "TFA enabled"
 msgstr "Filter aktiverat"
 
-#: src/components/admin/identities/IdentityList.vue:353
+#: src/components/admin/identities/IdentityList.vue:366
 #, fuzzy
 msgid "TOTP enabled"
 msgstr "Aktiverad"
 
-#: src/components/admin/identities/IdentityList.vue:357
+#: src/components/admin/identities/IdentityList.vue:370
 #, fuzzy
 msgid "WebAutn enabled"
 msgstr "Filter aktiverat"
 
-#: src/components/admin/identities/IdentityList.vue:365
+#: src/components/admin/identities/IdentityList.vue:382
 #, fuzzy
-msgid "Last login"
+msgid "Last mail login"
 msgstr "Senaste inloggning"
 
-#: src/components/admin/identities/IdentityList.vue:643
+#: src/components/admin/identities/IdentityList.vue:660
 msgid "Are you sure you want to delete this identity ?"
 msgstr "Är du säker på att du vill ta bort den här identiteten?"
 
-#: src/components/admin/identities/IdentityList.vue:659
+#: src/components/admin/identities/IdentityList.vue:676
 #, fuzzy
 msgid "Account deleted"
 msgstr "Konto skapat"
 
-#: src/components/admin/identities/IdentityList.vue:683
+#: src/components/admin/identities/IdentityList.vue:700
 #, fuzzy
 msgid "Are you sure you want to delete the selected accounts?"
 msgstr "Är du säker på att du vill ta bort detta alias?"
 
-#: src/components/admin/identities/IdentityList.vue:702
+#: src/components/admin/identities/IdentityList.vue:719
 #, fuzzy
 msgid "Accounts deleted"
 msgstr "Konto skapat"
 
-#: src/components/admin/identities/IdentityList.vue:712
+#: src/components/admin/identities/IdentityList.vue:729
 msgid "Are you sure you want to delete this alias?"
 msgstr "Är du säker på att du vill ta bort detta alias?"
 
-#: src/components/admin/identities/IdentityList.vue:727
+#: src/components/admin/identities/IdentityList.vue:744
 #, fuzzy
 msgid "Alias deleted"
 msgstr "Larm raderade"
@@ -4165,6 +4197,9 @@ msgstr "Meddelande markerat som skräp"
 msgid "Conversation marked as not junk"
 msgstr "Meddelandet markerat som inte skräp"
 
+#~ msgid "Last login date"
+#~ msgstr "Senaste inloggning"
+
 #~ msgid "MB"
 #~ msgstr "MB"
 
@@ -4255,9 +4290,6 @@ msgstr "Meddelandet markerat som inte skräp"
 
 #~ msgid "Invalid password"
 #~ msgstr "Ogiltigt lösenord"
-
-#~ msgid "Mailbox aliases:"
-#~ msgstr "Brevlådealias:"
 
 #~ msgid "Mailbox:"
 #~ msgstr "Brevlåda:"

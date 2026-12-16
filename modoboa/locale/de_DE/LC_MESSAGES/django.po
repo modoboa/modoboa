@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Modoboa\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 16:28+0100\n"
+"POT-Creation-Date: 2026-12-16 09:35+0100\n"
 "PO-Revision-Date: 2011-07-01 08:15+0000\n"
 "Last-Translator: bdaniel93, 2023\n"
 "Language-Team: German (Germany) (http://www.transifex.com/tonio/modoboa/"
@@ -52,8 +52,9 @@ msgstr ""
 
 #: admin/api/v1/serializers.py:174 admin/api/v1/serializers.py:431
 #: admin/api/v1/serializers.py:479 admin/api/v2/serializers.py:402
-#: admin/api/v2/serializers.py:735 admin/api/v2/serializers.py:788
-#: admin/models/alias.py:45 calendars/serializers.py:218
+#: admin/api/v2/serializers.py:708 admin/api/v2/serializers.py:765
+#: admin/api/v2/serializers.py:818 admin/models/alias.py:46
+#: admin/models/alias.py:302 calendars/serializers.py:218
 #, fuzzy
 #| msgid "Permission denied"
 msgid "Permission denied."
@@ -73,7 +74,7 @@ msgid ""
 msgstr "Geben Sie eine gültige E-Mail-Adresse ein."
 
 #: admin/api/v1/serializers.py:267 admin/api/v2/serializers.py:118
-#: admin/api/v2/serializers.py:615 amavis/serializers.py:39
+#: admin/api/v2/serializers.py:629 amavis/serializers.py:39
 #: core/api/v2/serializers.py:230 core/api/v2/serializers.py:232
 #: core/api/v2/serializers.py:241 transport/backends.py:40
 msgid "This field is required"
@@ -102,7 +103,7 @@ msgstr "Geben Sie eine gültige E-Mail-Adresse ein."
 msgid "This field can't be changed for this account."
 msgstr ""
 
-#: admin/api/v1/serializers.py:398 admin/api/v2/serializers.py:695
+#: admin/api/v1/serializers.py:398 admin/api/v2/serializers.py:725
 msgid "Not allowed for this role."
 msgstr ""
 
@@ -111,14 +112,14 @@ msgid "Must be equal to mailbox full_address"
 msgstr ""
 
 #: admin/api/v1/serializers.py:422 admin/api/v1/serializers.py:465
-#: admin/api/v2/serializers.py:769 calendars/serializers.py:316
+#: admin/api/v2/serializers.py:799 calendars/serializers.py:316
 #: calendars/serializers.py:385 pdfcredentials/api/v2/serializers.py:91
 #, fuzzy
 #| msgid "This field is required"
 msgid "This field is required."
 msgstr "Dieses Feld ist erforderlich"
 
-#: admin/api/v1/serializers.py:476 admin/api/v2/serializers.py:785
+#: admin/api/v1/serializers.py:476 admin/api/v2/serializers.py:815
 msgid "Local domain {} does not exist"
 msgstr ""
 
@@ -126,7 +127,7 @@ msgstr ""
 msgid "A list of recipient"
 msgstr ""
 
-#: admin/api/v1/serializers.py:592 admin/api/v2/viewsets.py:585
+#: admin/api/v1/serializers.py:592 admin/api/v2/viewsets.py:619
 #, fuzzy
 #| msgid "Enter a valid email address."
 msgid "This alias already exists"
@@ -186,19 +187,19 @@ msgstr ""
 msgid "Define at least one authorized network / address"
 msgstr ""
 
-#: admin/api/v2/serializers.py:728
+#: admin/api/v2/serializers.py:758
 msgid "An account with a mailbox must use an email address as username."
 msgstr ""
 
-#: admin/api/v2/serializers.py:752
+#: admin/api/v2/serializers.py:782
 msgid "The left part of an email address can't be more than 64 characters."
 msgstr ""
 
-#: admin/api/v2/serializers.py:774
+#: admin/api/v2/serializers.py:804
 msgid "A mailbox is required to create aliases."
 msgstr ""
 
-#: admin/api/v2/serializers.py:1019
+#: admin/api/v2/serializers.py:1049
 #, fuzzy
 #| msgid "Unknown tag {}"
 msgid "Unknown status"
@@ -218,7 +219,7 @@ msgstr "Sie können Ihr eigenes Konto nicht löschen"
 msgid "DKIM signing is not enabled for this domain"
 msgstr ""
 
-#: admin/api/v2/viewsets.py:499 core/handlers.py:131
+#: admin/api/v2/viewsets.py:533 core/handlers.py:148
 msgid "You can't delete your own account"
 msgstr "Sie können Ihr eigenes Konto nicht löschen"
 
@@ -474,7 +475,7 @@ msgstr ""
 msgid "A list of domains that aliases can target (comma separated)."
 msgstr ""
 
-#: admin/app_settings.py:356 core/api/v2/viewsets.py:216
+#: admin/app_settings.py:356 core/api/v2/viewsets.py:227
 #, fuzzy
 #| msgid "Administrator groups"
 msgid "Administration"
@@ -672,60 +673,60 @@ msgstr ""
 msgid "Failed to generate DKIM public key"
 msgstr "Aktivieren Sie die Kommunikation mit der öffentlichen API von Modoboa"
 
-#: admin/models/alias.py:43
+#: admin/models/alias.py:44
 msgid "Domain not found."
 msgstr ""
 
-#: admin/models/alias.py:117 admin/models/mailbox.py:123
+#: admin/models/alias.py:118 admin/models/mailbox.py:123
 #, fuzzy
 #| msgid "From address"
 msgid "address"
 msgstr "Absender-Adresse"
 
-#: admin/models/alias.py:119
+#: admin/models/alias.py:120
 #, fuzzy
 #| msgid "Enter a valid email address."
 msgid "The alias address."
 msgstr "Geben Sie eine gültige E-Mail-Adresse ein."
 
-#: admin/models/alias.py:123 admin/models/domain.py:76
+#: admin/models/alias.py:124 admin/models/domain.py:76
 #: admin/models/domain_alias.py:45 autoreply/models.py:26
 msgid "enabled"
 msgstr ""
 
-#: admin/models/alias.py:124 admin/models/domain_alias.py:46
+#: admin/models/alias.py:125 admin/models/domain_alias.py:46
 msgid "Check to activate this alias"
 msgstr ""
 
-#: admin/models/alias.py:128
+#: admin/models/alias.py:129
 msgid "Description"
 msgstr "Beschreibung"
 
-#: admin/models/alias.py:129
+#: admin/models/alias.py:130
 msgid "Expire at"
 msgstr ""
 
-#: admin/models/alias.py:170
+#: admin/models/alias.py:171
 msgid "alias"
 msgstr ""
 
-#: admin/models/alias.py:203
+#: admin/models/alias.py:204
 #, fuzzy
 #| msgid "Invalid code"
 msgid "Invalid address"
 msgstr "Ungültiger Code"
 
-#: admin/models/alias.py:206
+#: admin/models/alias.py:207
 #, fuzzy
 #| msgid "Enter a valid domain name"
 msgid "Target domain not allowed"
 msgstr "Geben Sie einen gültigen Domänennamen ein"
 
-#: admin/models/alias.py:224
+#: admin/models/alias.py:225
 msgid "Local recipient {}@{} not found"
 msgstr ""
 
-#: admin/models/alias.py:286
+#: admin/models/alias.py:287
 #, fuzzy
 #| msgid "Invalid line"
 msgid "Invalid line: {}"
@@ -1279,13 +1280,13 @@ msgstr "Gesendete Nachrichten"
 msgid "Please visit %(listingurl)s for a full listing."
 msgstr ""
 
-#: amavis/viewsets.py:195
+#: amavis/viewsets.py:198
 #, fuzzy
 #| msgid "Invalid code"
 msgid "Invalid request"
 msgstr "Ungültiger Code"
 
-#: amavis/viewsets.py:329
+#: amavis/viewsets.py:332
 msgid "You are not allowed to use this database"
 msgstr ""
 
@@ -1436,7 +1437,7 @@ msgid "Hours outside working hours are greyed out"
 msgstr ""
 
 #: calendars/app_settings.py:123 calendars/app_settings.py:130
-#: core/api/v2/viewsets.py:247
+#: core/api/v2/viewsets.py:258
 msgid "Calendars"
 msgstr ""
 
@@ -1605,7 +1606,7 @@ msgstr "LDAP-Synchronisationseinstellungen"
 msgid "Interval in seconds between 2 synchronization requests"
 msgstr ""
 
-#: contacts/app_settings.py:51 core/api/v2/viewsets.py:237
+#: contacts/app_settings.py:51 core/api/v2/viewsets.py:248
 msgid "Contacts"
 msgstr ""
 
@@ -1688,31 +1689,31 @@ msgstr "Ungültige Anzahl Runden"
 msgid "This code is invalid"
 msgstr "Dieser Code ist ungültig"
 
-#: core/api/v2/viewsets.py:218
+#: core/api/v2/viewsets.py:229
 #, fuzzy
 #| msgid "Administrator groups"
 msgid "Administration console"
 msgstr "Administratorgruppen"
 
-#: core/api/v2/viewsets.py:226 dmarc/models.py:11
+#: core/api/v2/viewsets.py:237 dmarc/models.py:11
 msgid "Quarantine"
 msgstr ""
 
-#: core/api/v2/viewsets.py:228
+#: core/api/v2/viewsets.py:239
 msgid "Amavis quarantine"
 msgstr ""
 
-#: core/api/v2/viewsets.py:239
+#: core/api/v2/viewsets.py:250
 #, fuzzy
 #| msgid "From address"
 msgid "Address book"
 msgstr "Absender-Adresse"
 
-#: core/api/v2/viewsets.py:249
+#: core/api/v2/viewsets.py:260
 msgid "Calendar"
 msgstr ""
 
-#: core/api/v2/viewsets.py:257 core/api/v2/viewsets.py:259
+#: core/api/v2/viewsets.py:268 core/api/v2/viewsets.py:270
 #: webmail/app_settings.py:348 webmail/app_settings.py:355
 msgid "Webmail"
 msgstr ""
@@ -2371,7 +2372,7 @@ msgstr "Einträge pro Seite"
 msgid "Number of displayed items per page"
 msgstr "Anzahl der angezeigten Einträge pro Seite"
 
-#: core/checks.py:18
+#: core/checks.py:21
 msgid ""
 "You have USE_TZ set to False, this may result in issues during transitions "
 "between summer/winter time (ie the same local time occuring twice due to "
@@ -2381,63 +2382,73 @@ msgstr ""
 "zwischen Sommer- und Winterzeit führen (z. B. das Auftauchen derselben "
 "lokalen Zeit zweimal aufgrund der Zeitumstellung)."
 
-#: core/checks.py:22
+#: core/checks.py:25
 msgid "Set `USE_TZ = True` in settings.py"
 msgstr "Setze 'USE_TZ = True' in settings.py"
 
-#: core/checks.py:26
+#: core/checks.py:29
 msgid "The password scheme you are using is deprecated."
 msgstr ""
 
-#: core/checks.py:27
+#: core/checks.py:30
 #, fuzzy
 #| msgid "Update password scheme at login"
 msgid "Upgrade your password scheme to a stronger one"
 msgstr "Passwort-Schema beim Login updaten"
 
-#: core/checks.py:32
+#: core/checks.py:35
 msgid ""
 "Client addresses are read from a header clients can forge, which defeats "
 "rate limits and fail2ban."
 msgstr ""
 
-#: core/checks.py:36
+#: core/checks.py:39
 msgid ""
 "In settings.py, replace XForwardedForMiddleware with "
 "modoboa.lib.middleware.TrustedProxyMiddleware and set NUM_PROXIES in "
 "REST_FRAMEWORK. See the upgrade documentation."
 msgstr ""
 
-#: core/checks.py:43
+#: core/checks.py:46
 msgid "OAuth2 tokens of disabled accounts are still accepted."
 msgstr ""
 
-#: core/checks.py:45
+#: core/checks.py:48
 msgid ""
 "In settings.py, set 'OAUTH2_VALIDATOR_CLASS' to "
 "'modoboa.core.oauth2_validators.OAuth2Validator' in OAUTH2_PROVIDER. See the "
 "upgrade documentation."
 msgstr ""
 
-#: core/checks.py:54
+#: core/checks.py:55
+msgid "Files holding secrets are readable by any user of the server."
+msgstr ""
+
+#: core/checks.py:57
+msgid ""
+"Remove the permissions of other users on .env and settings.py: chmod o-rwx "
+"<file>"
+msgstr ""
+
+#: core/checks.py:65
 msgid ""
 "Oauth2 application for dovecot has not been found. Webmail and some other "
 "features won't be available."
 msgstr ""
 
-#: core/checks.py:58
+#: core/checks.py:69
 msgid ""
 "Visit : https://modoboa.readthedocs.io/en/latest/manual_installation/"
 "dovecot.html#dovecot-oauth2"
 msgstr ""
 
-#: core/checks.py:65
+#: core/checks.py:76
 msgid ""
 "Oauth2 application for radicale has not been found. Calendar and some other "
 "features won't be available."
 msgstr ""
 
-#: core/checks.py:69
+#: core/checks.py:80
 msgid ""
 "Visit :  https://modoboa.readthedocs.io/en/latest/manual_installation/"
 "radicale.html#radicale-oauth2"
@@ -2487,11 +2498,11 @@ msgstr "Bestätigungscode"
 msgid "Invalid code"
 msgstr "Ungültiger Code"
 
-#: core/handlers.py:162
+#: core/handlers.py:179
 msgid "One or more updates are available"
 msgstr "Ein oder mehrere Updates sind verfügbar"
 
-#: core/handlers.py:175
+#: core/handlers.py:192
 #, python-format
 msgid "You are still using a deprecated password scheme (%s)"
 msgstr ""
@@ -3080,7 +3091,7 @@ msgstr "Zugriff verweigert: %s"
 msgid "Permission denied"
 msgstr "Zugriff verweigert"
 
-#: lib/fields.py:13 lib/fields.py:26
+#: lib/fields.py:15 lib/fields.py:28
 msgid "Enter a valid email address."
 msgstr "Geben Sie eine gültige E-Mail-Adresse ein."
 
