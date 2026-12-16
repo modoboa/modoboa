@@ -7,6 +7,7 @@ from modoboa.admin.models import Alias, Domain, DomainAlias
 from modoboa.core.factories import UserFactory
 from modoboa.core.models import User
 from modoboa.lib import tests as lib_tests
+from modoboa.lib.permissions import grant_access_to_object
 from .. import utils
 
 
@@ -534,3 +535,52 @@ class ResellerTestCase(ResourceTestCase):
         self.assertEqual(response.json()["error"], "Not enough resources")
         self._check_limit("mailboxes", 1, 2)
         self._check_limit("mailbox_aliases", 0, 2)
+
+    def test_cannot_update_own_resources(self):
+        """A reseller can't change the resources of its own account."""
+        reseller = User.objects.create(username="reseller2@test.com")
+        reseller.role = "Resellers"  # gives access to its own account
+        grant_access_to_object(
+            User.objects.get(username="admin"), reseller, is_owner=True
+        )
+        self.authenticate_user(reseller)
+        response = self.client.patch(
+            reverse("v2:account-detail", args=[reseller.pk]),
+            {"resources": [{"name": "domains", "max_value": -1}]},
+            format="json",
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(reseller.userobjectlimit_set.get(name="domains").max_value, 2)
+
+    def test_cannot_update_resources_of_foreign_account(self):
+        """The resources of an account owned by someone else are taken
+        from that owner's pool: the reseller can't change them."""
+        account = UserFactory(username="da@test.com", groups=("DomainAdmins",))
+        grant_access_to_object(
+            User.objects.get(username="admin"), account, is_owner=True
+        )
+        grant_access_to_object(self.user, account)
+        response = self.client.patch(
+            reverse("v2:account-detail", args=[account.pk]),
+            {"resources": [{"name": "mailboxes", "max_value": 100}]},
+            format="json",
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_negative_resource_values(self):
+        """Values below -1 (0 for quota) must not grow the reseller's pool."""
+        self._create_domain("domain.tld")
+        self._create_account("admin1@domain.tld", role="DomainAdmins")
+        user = User.objects.get(username="admin1@domain.tld")
+        url = reverse("v2:account-detail", args=[user.pk])
+        for resource in (
+            {"name": "mailboxes", "max_value": -1000},
+            {"name": "quota", "max_value": -1},
+            {"name": "unknown", "max_value": 1},
+        ):
+            response = self.client.patch(url, {"resources": [resource]}, format="json")
+            self.assertEqual(response.status_code, 400)
+        self._check_limit("mailboxes", 1, 2)
+        self.assertEqual(
+            self.user.userobjectlimit_set.get(name="quota").max_value, 1000
+        )
