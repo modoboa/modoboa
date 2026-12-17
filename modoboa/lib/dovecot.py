@@ -221,8 +221,9 @@ class DoveadmHTTPBackend:
     def get_user_home(self, address: str) -> str:
         data = self._run_command("user", {"userMask": [address]})
         # Response is a list of userdb field dicts, possibly keyed by
-        # user name depending on the Dovecot version.
-        for entry in data:
+        # user name depending on the Dovecot version. Dovecot 2.4 returns
+        # a single dict keyed by user name.
+        for entry in [data] if isinstance(data, dict) else data:
             if not isinstance(entry, dict):
                 continue
             if "home" in entry:
