@@ -18,7 +18,7 @@ api)
     # Number of processes, read by gunicorn
     export WEB_CONCURRENCY="${WEB_CONCURRENCY:-4}"
     exec gunicorn --bind 0.0.0.0:8000 --timeout 120 --max-requests 5000 \
-        --worker-tmp-dir /dev/shm instance.wsgi
+        --worker-tmp-dir /dev/shm --no-control-socket instance.wsgi
     ;;
 worker)
     shift
