@@ -145,7 +145,9 @@ async def notify_limit_reached(ltype, name):
         msg["To"] = recipient.email
         msg["Subject"] = subject
         msg.set_content(content)
-        await aiosmtplib.send(msg)
+        await aiosmtplib.send(
+            msg, hostname=settings.EMAIL_HOST, port=settings.EMAIL_PORT
+        )
 
 
 # Atomically check that every counter can afford the message
@@ -270,7 +272,7 @@ async def new_connection(reader, writer):
     """Handle a new connection and make sure it is closed afterwards."""
     try:
         await asyncio.wait_for(handle_connection(reader, writer), timeout=5)
-    except asyncio.TimeoutError:
+    except TimeoutError:
         logger.warning("Timeout received while handling connection")
     except Exception:
         logger.exception("Error while handling connection")
