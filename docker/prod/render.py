@@ -19,6 +19,7 @@ content = command._render_template(
         "lang": "en",
         "timezone": "UTC",
         "devmode": False,
+        "extensions": ["modoboa.rspamd"],
         "minute": random.randint(1, 59),
         "hour_start": hour,
         "hour_end": hour + 12,

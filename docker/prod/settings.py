@@ -57,6 +57,10 @@ DOVEADM_API_KEY = env.str("DOVEADM_API_KEY")
 # The doveadm API can't list them
 DOVECOT_SUPPORTED_SCHEMES = "BLF-CRYPT SHA512-CRYPT SHA256-CRYPT"
 
+# Messages sent by Modoboa itself: password reset, alerts...
+EMAIL_HOST = env.str("EMAIL_HOST", default="postfix")
+EMAIL_PORT = env.int("EMAIL_PORT", default=25)
+
 PID_FILE_STORAGE_PATH = "/tmp"
 
 # No syslog in a container, and errors must show up in its logs
