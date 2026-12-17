@@ -217,6 +217,20 @@ class DoveadmHTTPBackendTestCase(SimpleTestCase):
         self.assertEqual(backend.get_user_home("user@domain"), "/srv/vmail/domain/user")
 
     @mock.patch("modoboa.lib.dovecot.requests.post")
+    def test_get_user_home_dovecot_24(self, post_mock):
+        post_mock.return_value = http_response(
+            [
+                [
+                    "doveadmResponse",
+                    {"user@domain": {"uid": "", "home": "/srv/vmail/domain/user"}},
+                    "c1",
+                ]
+            ]
+        )
+        backend = dovecot.DoveadmHTTPBackend()
+        self.assertEqual(backend.get_user_home("user@domain"), "/srv/vmail/domain/user")
+
+    @mock.patch("modoboa.lib.dovecot.requests.post")
     def test_get_user_home_not_found(self, post_mock):
         post_mock.return_value = http_response([["doveadmResponse", [], "c1"]])
         backend = dovecot.DoveadmHTTPBackend()
