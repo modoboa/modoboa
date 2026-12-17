@@ -348,3 +348,57 @@ jobs:
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           skip-existing: true
+
+  # The image holds the same wheel and dependencies as the PyPI release
+  image:
+    if: github.event_name == 'release' || github.ref == 'refs/heads/master'
+    needs: [build, coverage]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: constraints
+          path: dist/
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - uses: docker/setup-buildx-action@v4
+      - name: Build image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/prod/Dockerfile
+          build-contexts: dist=dist
+          load: true
+          tags: modoboa:test
+      - name: Test image
+        run: docker/prod/test.sh modoboa:test
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: Compute tags
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ghcr.io/modoboa/modoboa
+          # A release also gets the latest tag, master only the edge one
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=edge,branch=master
+      - name: Publish image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/prod/Dockerfile
+          build-contexts: dist=dist
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
