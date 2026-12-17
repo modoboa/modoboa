@@ -2,7 +2,7 @@
 
 import asyncio
 from aiosmtplib import send
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, Mock, patch
 from multiprocessing import Process
 import os
 import socket
@@ -12,7 +12,7 @@ import time
 
 from django import db
 from django.core.management import call_command
-from django.test import TransactionTestCase
+from django.test import SimpleTestCase, TransactionTestCase
 
 from modoboa.admin import constants as admin_constants
 from modoboa.admin import factories as admin_factories
@@ -29,6 +29,28 @@ FAILURE_RESPONSE = b"action=defer_if_permit Daily limit reached, retry later\n\n
 
 def start_policy_daemon(*args):
     call_command("policy_daemon", *args)
+
+
+class NotificationTestCase(SimpleTestCase):
+    def test_smtp_server(self):
+        """Notifications go through the SMTP server of the settings."""
+        config = Mock()
+        config.parameters.get_value.return_value = "noreply@test.com"
+        recipient = Mock(language="en", email="admin@test.com")
+        with (
+            patch.object(policyd_core, "get_local_config", return_value=config),
+            patch.object(
+                policyd_core, "get_notification_recipients", return_value=[recipient]
+            ),
+            patch.object(policyd_core, "create_alarm"),
+            patch.object(policyd_core.aiosmtplib, "send", AsyncMock()) as send_mock,
+            self.settings(EMAIL_HOST="smtp.test", EMAIL_PORT=2525),
+        ):
+            asyncio.run(policyd_core.notify_limit_reached("account", "user@test.com"))
+        send_mock.assert_awaited_once()
+        self.assertEqual(
+            send_mock.await_args.kwargs, {"hostname": "smtp.test", "port": 2525}
+        )
 
 
 class RedisTestCaseMixin:
