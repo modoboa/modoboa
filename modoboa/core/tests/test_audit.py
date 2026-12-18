@@ -22,7 +22,6 @@ from modoboa.lib.tests import ModoAPITestCase, ModoTestCase
 
 
 class AuthAuditTestCase(ModoTestCase):
-
     def test_login_succeeded(self):
         self.client.logout()
         self.client.post(
@@ -44,9 +43,20 @@ class AuthAuditTestCase(ModoTestCase):
         self.assertEqual(log.actor_name, username[:254])
         self.assertEqual(log.ip_address, "127.0.0.1")
 
+    def test_login_failed_message(self):
+        """A line break in the user name can't start a forged log line."""
+        self.client.logout()
+        with self.assertLogs("modoboa.auth", "WARNING") as logs:
+            self.client.post(
+                reverse("core:login"), {"username": "x'\nforged", "password": "bad"}
+            )
+        self.assertEqual(
+            logs.records[0].getMessage(),
+            "Failed connection attempt from '127.0.0.1' as user 'x&#x27;\\nforged'",
+        )
+
 
 class AdminAuditTestCase(ModoAPITestCase):
-
     @classmethod
     def setUpTestData(cls):  # NOQA:N802
         super().setUpTestData()
@@ -113,7 +123,6 @@ class AdminAuditTestCase(ModoAPITestCase):
 
 
 class AuditCatalogTestCase(ModoAPITestCase):
-
     @classmethod
     def setUpTestData(cls):  # NOQA:N802
         super().setUpTestData()
@@ -147,7 +156,6 @@ class AuditCatalogTestCase(ModoAPITestCase):
 
 
 class AuditSignalTestCase(ModoTestCase):
-
     def test_signal_sent_for_audit_entries_only(self):
         received = []
 
@@ -298,7 +306,6 @@ class CoverageAuditTestCase(ModoAPITestCase):
 
 
 class AuditFiltersTestCase(ModoAPITestCase):
-
     def setUp(self):
         super().setUp()
         logger = logging.getLogger("modoboa.admin")
@@ -476,7 +483,6 @@ class DomainAdminAuditTestCase(ModoAPITestCase):
 
 
 class AuditExportTestCase(ModoAPITestCase):
-
     @classmethod
     def setUpTestData(cls):  # NOQA:N802
         super().setUpTestData()
