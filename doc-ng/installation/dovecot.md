@@ -627,6 +627,89 @@ $ exit
 
 Replace `[modoboa database]` by the appropriate value.
 
+### Mailbox quota warning emails
+
+Optionally, Dovecot can deliver a warning directly to the affected mailbox,
+regardless of the recipient's IMAP client. A warning fires only when usage
+crosses a threshold upward. Enabling warnings does not notify users who
+are already above a threshold.
+
+This example uses Dovecot 2.3 syntax. For Dovecot 2.4, see the
+[quota plugin documentation](https://doc.dovecot.org/2.4.2/core/plugins/quota.html).
+
+Add the warning rules to the existing `plugin` block in
+`conf.d/90-quota.conf` and define the service outside it. Replace `vmail`
+in both places with the user that owns the mailboxes.
+
+```txt
+plugin {
+    quota = dict:User quota::proxy::quota
+    quota_warning = storage=95%% quota-warning 95 %u
+    quota_warning2 = storage=90%% quota-warning 90 %u
+    quota_warning3 = storage=80%% quota-warning 80 %u
+}
+
+service quota-warning {
+    executable = script /usr/local/bin/quota-warning.sh
+    user = vmail
+    unix_listener quota-warning {
+        mode = 0600
+        user = vmail
+    }
+}
+```
+
+Dovecot runs only the first matching rule. Keep the highest threshold
+first so a single delivery that crosses several thresholds sends only the
+most urgent warning. You can remove unwanted rules. Keep the remaining
+names consecutive, starting with `quota_warning`, then `quota_warning2`.
+
+Create `/usr/local/bin/quota-warning.sh`. Dovecot passes the threshold
+as the first argument and the mailbox address (`%u`) as the second.
+Replace the sender address and customize the message as needed.
+
+```shell
+#!/bin/sh
+threshold=$1
+mailbox=$2
+
+exec /usr/lib/dovecot/dovecot-lda -d "$mailbox" \
+    -o 'plugin/quota=dict:User quota:noenforcing:proxy::quota' <<EOF
+From: postmaster@example.org
+To: $mailbox
+Subject: Your mailbox is at least $threshold% full
+Content-Type: text/plain; charset=UTF-8
+
+You have used at least $threshold% of your mailbox quota.
+Please delete unneeded messages and empty the Trash to free up space.
+EOF
+```
+
+Check the path to `dovecot-lda` on your system. The `noenforcing` option
+keeps the SQL dictionary in use while disabling quota enforcement for
+this delivery only, so the warning does not trigger another warning.
+
+As root, make the script executable, validate the configuration and
+reload Dovecot if validation succeeds.
+
+```shell
+chown root:root /usr/local/bin/quota-warning.sh
+chmod 0755 /usr/local/bin/quota-warning.sh
+doveconf -n && systemctl reload dovecot
+```
+
+#### Test the warnings
+
+On a disposable installation, set a test mailbox quota to 10 MiB. Check
+usage with `doveadm quota get -u user@example.org`, substituting the test
+address. Deliver messages to reach 79%, 81%, 91% and 96% in turn. Expect
+no warning at 79%, then one email each for 80%, 90% and 95%. Check that
+neither the warnings themselves nor further deliveries within the same
+range produce extra warnings.
+
+Delete messages and expunge them to bring usage below 80%. A single
+delivery that raises usage to 96% should produce just one new 95% warning.
+
 ### Forcing recalculation
 
 For existing installations, *Dovecot* (\> 2) offers a command to
