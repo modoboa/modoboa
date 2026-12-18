@@ -156,7 +156,9 @@ class LoginView(ThrottleViewMixin, LoginViewMixin, auth_views.LoginView):
             throttle.record_failure(self.request)
         # FIXME: should we return a 401 as before ?
         self.logger.warning(
-            "Failed connection attempt from '{addr}' as user '{user}'".format(
+            # repr() escapes line breaks, which would start forged log lines.
+            # escape() leaves no quote in the name: repr() always adds ''.
+            "Failed connection attempt from '{addr}' as user {user!r}".format(
                 addr=self.request.META["REMOTE_ADDR"],
                 user=escape(form.cleaned_data["username"]),
             ),
