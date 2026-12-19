@@ -41,6 +41,10 @@ class CreateDomainAdminSerializer(serializers.Serializer):
     with_mailbox = serializers.BooleanField(default=False)
     with_aliases = serializers.BooleanField(default=False)
 
+    def validate_username(self, value):
+        """Lower case username, like for the other accounts."""
+        return value.lower()
+
 
 class DomainResourceSerializer(serializers.ModelSerializer):
     """Serializer for domain resource."""
@@ -164,11 +168,7 @@ class DomainSerializer(v1_serializers.DomainSerializer):
         )
         # 1. Create a domain administrator
         username = "{}@{}".format(domain_admin["username"], domain.name)
-        try:
-            da = core_models.User.objects.get(username=username)
-        except core_models.User.DoesNotExist:
-            pass
-        else:
+        if core_models.User.objects.filter(username__iexact=username).exists():
             raise lib_exceptions.Conflict(_("User '%s' already exists") % username)
         core_signals.can_create_object.send(
             self.__class__, context=user, klass=models.Mailbox
@@ -725,6 +725,8 @@ class WritableAccountSerializer(v1_serializers.WritableAccountSerializer):
         )
         user = self.context["request"].user
         for alias in value:
+            # Stored addresses are lower case: compare the same form
+            alias = alias.lower()
             alias_obj = models.Alias.objects.filter(
                 address=alias, internal=False
             ).first()
