@@ -4,15 +4,19 @@ import re
 
 from django.core.exceptions import ValidationError
 from django.core.validators import EmailValidator, RegexValidator, URLValidator
+from django.utils.deconstruct import deconstructible
 from django.utils.translation import gettext_lazy
 
 
+@deconstructible
 class HostnameValidator:
     """Validator for fqdn."""
 
     message = gettext_lazy("Enter a valid domain name")
     code = "invalid"
-    regex = re.compile(URLValidator.host_re)
+    # DNS names are case-insensitive (RFC 4343): "Example.COM" must validate
+    # like "example.com".
+    regex = re.compile(URLValidator.host_re, re.IGNORECASE)
 
     def __init__(self, message=None, code=None):
         """Constructor."""
