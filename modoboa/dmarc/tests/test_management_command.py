@@ -13,7 +13,7 @@ from modoboa.admin import factories as admin_factories
 from modoboa.lib.tests import ModoTestCase
 
 from . import mixins
-from .. import models
+from .. import lib, models
 
 
 class ManagementCommandTestCase(mixins.CallCommandMixin, ModoTestCase):
@@ -144,6 +144,100 @@ class ManagementCommandTestCase(mixins.CallCommandMixin, ModoTestCase):
         spf_result2 = results2.get(type="spf")
         self.assertEqual(spf_result2.domain, "ngyn.org")
         self.assertEqual(spf_result2.result, "pass")
+
+
+def _report_xml(
+    report_id: str, policy: str = "", reason: str = "", namespace: str = ""
+) -> bytes:
+    return f"""<?xml version="1.0" encoding="UTF-8" ?>
+<feedback{namespace}>
+  <report_metadata>
+    <org_name>testprovider.com</org_name>
+    <email>noreply-dmarc@testprovider.com</email>
+    <report_id>{report_id}</report_id>
+    <date_range>
+      <begin>1622592000</begin>
+      <end>1622678399</end>
+    </date_range>
+  </report_metadata>
+  <policy_published>
+    <domain>ngyn.org</domain>
+    <p>none</p>
+    {policy}
+  </policy_published>
+  <record>
+    <row>
+      <source_ip>203.0.113.50</source_ip>
+      <count>3</count>
+      <policy_evaluated>
+        <disposition>none</disposition>
+        <dkim>fail</dkim>
+        <spf>pass</spf>
+        {reason}
+      </policy_evaluated>
+    </row>
+    <identifiers>
+      <header_from>ngyn.org</header_from>
+    </identifiers>
+    <auth_results>
+      <spf>
+        <domain>ngyn.org</domain>
+        <result>pass</result>
+      </spf>
+    </auth_results>
+  </record>
+</feedback>""".encode()
+
+
+class OptionalElementsTestCase(ModoTestCase):
+    """Elements the DMARC RFCs make optional must not be required."""
+
+    @classmethod
+    def setUpTestData(cls):
+        super().setUpTestData()
+        cls.domain = admin_factories.DomainFactory(name="ngyn.org")
+
+    def test_missing_alignment_modes(self):
+        """RFC 7489: adkim and aspf are optional (Fastmail leaves them out)."""
+        lib.import_report(_report_xml("no-modes", "<sp>none</sp><pct>50</pct>"))
+        report = models.Report.objects.get(report_id="no-modes")
+        self.assertEqual(report.policy_adkim, "r")
+        self.assertEqual(report.policy_aspf, "r")
+        self.assertEqual(report.policy_sp, "none")
+        self.assertEqual(report.policy_pct, 50)
+        self.assertEqual(report.record_set.get().count, 3)
+
+    def test_rfc9990_report(self):
+        """RFC 9990: the report has a namespace and there is no pct anymore."""
+        lib.import_report(
+            _report_xml(
+                "rfc9990",
+                "<adkim>s</adkim><aspf>s</aspf><testing>n</testing>",
+                namespace=' xmlns="urn:ietf:params:xml:ns:dmarc-2.0"',
+            )
+        )
+        report = models.Report.objects.get(report_id="rfc9990")
+        self.assertEqual(report.policy_adkim, "s")
+        self.assertEqual(report.policy_aspf, "s")
+        self.assertEqual(report.policy_sp, "unstated")
+        self.assertEqual(report.policy_pct, 100)
+        record = report.record_set.get()
+        self.assertEqual(record.source_ip, "203.0.113.50")
+        self.assertEqual(record.count, 3)
+        self.assertEqual(record.result_set.get().result, "pass")
+
+    def test_reason_without_comment(self):
+        """The comment of a policy override reason is optional."""
+        lib.import_report(
+            _report_xml(
+                "no-comment",
+                "<adkim>r</adkim><aspf>r</aspf><sp>none</sp><pct>100</pct>",
+                reason="<reason><type>forwarded</type></reason>",
+            )
+        )
+        record = models.Record.objects.get(report__report_id="no-comment")
+        self.assertEqual(record.reason_type, "forwarded")
+        self.assertEqual(record.reason_comment, "")
 
 
 def _report_email(xml: bytes) -> bytes:

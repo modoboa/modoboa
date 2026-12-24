@@ -86,8 +86,7 @@ def import_record(xml_node, report):
         record.reason_type = smart_str(reason.find("type").text)[:14]
         if record.reason_type not in constants.ALLOWED_REASON_TYPES:
             record.reason_type = "other"
-        comment = reason.find("comment").text or ""
-        record.reason_comment = comment
+        record.reason_comment = reason.findtext("comment") or ""
 
     identifiers = xml_node.find("identifiers")
     header_from = identifiers.find("header_from").text.split(".")
@@ -120,10 +119,23 @@ def import_record(xml_node, report):
         )
 
 
+def strip_namespace(root):
+    """Remove the namespace of the report from the name of its elements.
+
+    RFC 9990 reports declare one, most of the older ones do not.
+    """
+    if not root.tag.startswith("{"):
+        return
+    namespace = root.tag[: root.tag.index("}") + 1]
+    for node in root.iter():
+        node.tag = node.tag.removeprefix(namespace)
+
+
 @transaction.atomic
 def import_report(content):
     """Import an aggregated report."""
     root = fromstring(content, forbid_dtd=True)
+    strip_namespace(root)
     metadata = root.find("report_metadata")
     print(
         "Importing report {} received from {}".format(
@@ -153,14 +165,11 @@ def import_report(content):
 
     policy_published = root.find("policy_published")
     for attr in ["domain", "adkim", "aspf", "p", "sp", "pct"]:
-        node = policy_published.find(attr)
-        if node is None or not node.text:
-            if attr == "sp":
-                node = fromstring("<sp>unstated</sp>", forbid_dtd=True)
-            else:
-                print(f"Report skipped because of malformed data (empty {attr})")
-                return
-        setattr(report, f"policy_{attr}", node.text)
+        value = policy_published.findtext(attr) or constants.POLICY_DEFAULTS.get(attr)
+        if not value:
+            print(f"Report skipped because of malformed data (empty {attr})")
+            return
+        setattr(report, f"policy_{attr}", value)
     report.save()
     for record in root.findall("record"):
         import_record(record, report)
