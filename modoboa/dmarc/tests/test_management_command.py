@@ -3,6 +3,8 @@
 import io
 import os
 import sys
+import zipfile
+from email.mime.application import MIMEApplication
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from unittest import mock
@@ -238,6 +240,46 @@ class OptionalElementsTestCase(ModoTestCase):
         record = models.Record.objects.get(report__report_id="no-comment")
         self.assertEqual(record.reason_type, "forwarded")
         self.assertEqual(record.reason_comment, "")
+
+
+class ZipReportTestCase(ModoTestCase):
+    """Zipped reports must be imported whatever their size is."""
+
+    @classmethod
+    def setUpTestData(cls):
+        super().setUpTestData()
+        cls.domain = admin_factories.DomainFactory(name="ngyn.org")
+
+    def _import(self, xml: bytes) -> int:
+        """Import a zipped report and return the size of the archive."""
+        archive = io.BytesIO()
+        with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zfile:
+            zfile.writestr("google.com!ngyn.org!1622592000!1622678399.xml", xml)
+        msg = MIMEMultipart()
+        msg.attach(MIMEApplication(archive.getvalue(), "zip"))
+        self.assertFalse(lib.import_report_from_email(msg.as_bytes()))
+        return len(archive.getvalue())
+
+    def test_small_report(self):
+        size = self._import(_report_xml("small", "<pct>100</pct>"))
+        self.assertLess(size, lib.HEADER_SIZE)
+        report = models.Report.objects.get(report_id="small")
+        self.assertEqual(report.record_set.count(), 1)
+
+    def test_large_report(self):
+        xml = _report_xml("large", "<pct>100</pct>")
+        start = xml.index(b"  <record>")
+        end = xml.index(b"</feedback>")
+        records = [
+            xml[start:end].replace(
+                b"203.0.113.50", b"10.%d.%d.%d" % (i, i * 7 % 256, i)
+            )
+            for i in range(250)
+        ]
+        size = self._import(xml[:start] + b"".join(records) + xml[end:])
+        self.assertGreater(size, lib.HEADER_SIZE)
+        report = models.Report.objects.get(report_id="large")
+        self.assertEqual(report.record_set.count(), 250)
 
 
 def _report_email(xml: bytes) -> bytes:
