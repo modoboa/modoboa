@@ -59,6 +59,11 @@ class Domain(mixins.MessageLimitMixin, AdminObject):
         max_length=253,
         unique=True,
         help_text=gettext_lazy("The domain name"),
+        # Enforce the same hostname constraints as the API and CSV import
+        # paths: a name like "foobar" would otherwise be accepted here while
+        # account creation rejects "user@foobar" as an invalid email
+        # address (see #804).
+        validators=[validators.validate_hostname],
     )
     quota = models.PositiveIntegerField(
         default=0,
