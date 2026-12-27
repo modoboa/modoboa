@@ -5,7 +5,7 @@ import logging
 from django.urls import reverse
 
 from modoboa.admin import factories as admin_factories
-from modoboa.core import models
+from modoboa.core import factories as core_factories, models
 from modoboa.core.api.v2.viewsets import LOGIN_HISTORY_SIZE
 from modoboa.core.loggers import audit
 from modoboa.lib.tests import ModoAPITestCase
@@ -52,6 +52,22 @@ class LoginHistoryTestCase(ModoAPITestCase):
         )
         self.assertEqual(history[0]["ip_address"], "10.0.0.1")
         self.assertEqual(history[0]["action_label"], "Login failed")
+
+    def test_history_of_deleted_account_is_not_inherited(self):
+        """A new account must not see the logins of a former namesake."""
+        username = self.user.username
+        self.log("core.login.succeeded", actor=self.user)
+        self.log("core.login.tfa_failed", actor=self.user)
+        self.log("core.login.failed", actor_name=username)
+        self.user.delete()
+        self.authenticate_user(
+            core_factories.UserFactory(username=username, groups=("SimpleUsers",))
+        )
+        self.assertEqual(self.get_history(), [])
+        # Audit entries are kept
+        self.assertEqual(models.Log.objects.filter(actor_name=username).count(), 3)
+        self.log("core.login.failed", actor_name=username)
+        self.assertEqual(len(self.get_history()), 1)
 
     def test_history_is_limited(self):
         for _ in range(LOGIN_HISTORY_SIZE + 5):
