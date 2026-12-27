@@ -1,5 +1,6 @@
 """Management command tests."""
 
+import gzip
 import io
 import os
 import sys
@@ -242,23 +243,30 @@ class OptionalElementsTestCase(ModoTestCase):
         self.assertEqual(record.reason_comment, "")
 
 
-class ZipReportTestCase(ModoTestCase):
-    """Zipped reports must be imported whatever their size is."""
+class CompressedReportTestCase(ModoTestCase):
+    """Compressed reports must be imported whatever their size is."""
 
     @classmethod
     def setUpTestData(cls):
         super().setUpTestData()
         cls.domain = admin_factories.DomainFactory(name="ngyn.org")
 
-    def _import(self, xml: bytes) -> int:
-        """Import a zipped report and return the size of the archive."""
+    def _import(self, xml: bytes, subtype: str = "zip") -> int:
+        """Import a compressed report and return the size of the archive."""
+        if subtype == "gzip":
+            data = gzip.compress(xml)
+        else:
+            data = self._zip(xml)
+        msg = MIMEMultipart()
+        msg.attach(MIMEApplication(data, subtype))
+        self.assertFalse(lib.import_report_from_email(msg.as_bytes()))
+        return len(data)
+
+    def _zip(self, xml: bytes) -> bytes:
         archive = io.BytesIO()
         with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zfile:
             zfile.writestr("google.com!ngyn.org!1622592000!1622678399.xml", xml)
-        msg = MIMEMultipart()
-        msg.attach(MIMEApplication(archive.getvalue(), "zip"))
-        self.assertFalse(lib.import_report_from_email(msg.as_bytes()))
-        return len(archive.getvalue())
+        return archive.getvalue()
 
     def test_small_report(self):
         size = self._import(_report_xml("small", "<pct>100</pct>"))
@@ -266,20 +274,26 @@ class ZipReportTestCase(ModoTestCase):
         report = models.Report.objects.get(report_id="small")
         self.assertEqual(report.record_set.count(), 1)
 
-    def test_large_report(self):
+    def _check_large_report(self, subtype: str):
         xml = _report_xml("large", "<pct>100</pct>")
         start = xml.index(b"  <record>")
         end = xml.index(b"</feedback>")
         records = [
             xml[start:end].replace(
-                b"203.0.113.50", b"10.%d.%d.%d" % (i, i * 7 % 256, i)
+                b"203.0.113.50", b"10.%d.%d.%d" % (i, i * 7 % 256, i * i % 251)
             )
             for i in range(250)
         ]
-        size = self._import(xml[:start] + b"".join(records) + xml[end:])
+        size = self._import(xml[:start] + b"".join(records) + xml[end:], subtype)
         self.assertGreater(size, lib.HEADER_SIZE)
         report = models.Report.objects.get(report_id="large")
         self.assertEqual(report.record_set.count(), 250)
+
+    def test_large_zip_report(self):
+        self._check_large_report("zip")
+
+    def test_large_gzip_report(self):
+        self._check_large_report("gzip")
 
 
 def _report_email(xml: bytes) -> bytes:
