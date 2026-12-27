@@ -212,8 +212,9 @@ def import_archive(archive, content_type=None):
 def read_header(archive):
     """Read the first bytes of an attachment (file pointer) to find its type.
 
-    Zip archives are opened here because libmagic can not be trusted with them:
-    some versions never look inside, others only if they get the whole archive.
+    Archives are opened here because libmagic can not be trusted with them:
+    some versions never look inside zip files, others only recognize zip or gzip
+    content if they get the whole archive.
     """
     header = archive.read(HEADER_SIZE)
     archive.seek(0)
@@ -221,6 +222,10 @@ def read_header(archive):
         with zipfile.ZipFile(archive, "r") as zfile:
             with zfile.open(zfile.infolist()[0], "r") as member:
                 header = member.read(HEADER_SIZE)
+        archive.seek(0)
+    elif header.startswith(b"\x1f\x8b"):
+        with gzip.GzipFile(mode="r", fileobj=archive) as zfile:
+            header = zfile.read(HEADER_SIZE)
         archive.seek(0)
     return header
 
