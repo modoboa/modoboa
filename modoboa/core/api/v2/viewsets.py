@@ -70,9 +70,16 @@ class AccountViewSet(core_v1_viewsets.AccountViewSet):
         logs = (
             models.Log.objects.filter(action__in=LOGIN_ACTIONS)
             # Failed attempts have no authenticated actor: match the
-            # username typed in the login form
+            # username typed in the login form. Older entries belong to a
+            # deleted account which had the same username.
             .filter(
-                Q(actor=user) | Q(actor__isnull=True, actor_name=user.username)
+                Q(actor=user)
+                | Q(
+                    actor__isnull=True,
+                    action="core.login.failed",
+                    actor_name=user.username,
+                    date_created__gte=user.date_joined,
+                )
             ).order_by("-date_created", "-pk")[:LOGIN_HISTORY_SIZE]
         )
         return response.Response(
