@@ -664,6 +664,17 @@ first so a single delivery that crosses several thresholds sends only the
 most urgent warning. You can remove unwanted rules. Keep the remaining
 names consecutive, starting with `quota_warning`, then `quota_warning2`.
 
+With PostgreSQL, also add `maxconns=1` to the `connect` line of
+`dovecot-dict-sql.conf.ext`:
+
+```txt
+connect = host=<db host> dbname=<db name> user=<db user> password=<password> maxconns=1
+```
+
+Otherwise, Dovecot 2.3 may read the usage through another connection
+before its update is finished: warnings are then late, duplicated or
+missing.
+
 Create `/usr/local/bin/quota-warning.sh`. Dovecot passes the threshold
 as the first argument and the mailbox address (`%u`) as the second.
 Replace the sender address and customize the message as needed.
