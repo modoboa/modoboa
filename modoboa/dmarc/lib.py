@@ -43,6 +43,9 @@ FILE_TYPES = [
     "text/xml",
 ]
 
+# Number of bytes given to libmagic to find the type of a report
+HEADER_SIZE = 2048
+
 # Size bounds to protect the importer against decompression bombs
 # (CWE-409/CWE-400). Defaults live in the project settings so they can be
 # tuned per deployment; DMARC aggregate reports are small in practice, so
@@ -206,6 +209,22 @@ def import_archive(archive, content_type=None):
                     import_report(_read_bounded(member, MAX_DECOMPRESSED_SIZE))
 
 
+def read_header(archive):
+    """Read the first bytes of an attachment (file pointer) to find its type.
+
+    Zip archives are opened here because libmagic can not be trusted with them:
+    some versions never look inside, others only if they get the whole archive.
+    """
+    header = archive.read(HEADER_SIZE)
+    archive.seek(0)
+    if header.startswith(b"PK\x03\x04"):
+        with zipfile.ZipFile(archive, "r") as zfile:
+            with zfile.open(zfile.infolist()[0], "r") as member:
+                header = member.read(HEADER_SIZE)
+        archive.seek(0)
+    return header
+
+
 def import_report_from_email(content):
     """Import a report from an email."""
     if isinstance(content, str):
@@ -228,9 +247,8 @@ def import_report_from_email(content):
             # Try to get the actual file type of the buffer
             # required to make sure we are dealing with an XML file
             file_type = magic.Magic(uncompress=True, mime=True).from_buffer(
-                fpo.read(2048)
+                read_header(fpo)
             )
-            fpo.seek(0)
             if file_type in FILE_TYPES:
                 import_archive(fpo, content_type=part.get_content_type())
         except Exception as exc:
