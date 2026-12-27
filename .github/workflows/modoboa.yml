@@ -45,7 +45,9 @@ jobs:
       - name: Set up uv
         uses: astral-sh/setup-uv@v10.2.0
       - name: Compile constraints
-        run: uv pip compile pyproject.toml --universal --extra postgresql --extra mysql --extra ldap -o constraints.txt
+        # Oldest supported version: by default, uv ignores the Python
+        # versions older than the one of the runner
+        run: uv pip compile pyproject.toml --universal --python-version 3.11 --extra postgresql --extra mysql --extra ldap -o constraints.txt
       - uses: actions/upload-artifact@v7
         with:
           name: constraints
