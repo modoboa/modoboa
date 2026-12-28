@@ -24,11 +24,13 @@ class ResourcesViewSet(
     def get_queryset(self):
         """Filter queryset based on current user."""
         user = self.request.user
-        ids = list(
-            user.objectaccess_set.filter(
-                content_type=ContentType.objects.get_for_model(user)
-            ).values_list("object_id", flat=True)
+        accesses = user.objectaccess_set.filter(
+            content_type=ContentType.objects.get_for_model(user)
         )
-        if not user.is_superuser and user.pk in ids:
-            ids.remove(user.pk)
-        return core_models.User.objects.filter(pk__in=ids)
+        if not user.is_superuser:
+            # Resources come from the owner's pool: only the owner may
+            # see or change them
+            accesses = accesses.filter(is_owner=True).exclude(object_id=user.pk)
+        return core_models.User.objects.filter(
+            pk__in=accesses.values_list("object_id", flat=True)
+        )

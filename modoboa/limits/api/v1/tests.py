@@ -324,3 +324,23 @@ class ResourcesAPITestCase(lib_tests.ModoAPITestCase):
         resources.update({"domains": 1003})
         response = self.client.put(url, resources)
         self.assertEqual(response.status_code, 424)
+
+    def test_foreign_account_resources(self):
+        """Having access to an account is not enough: only its owner can
+        see or change its resources."""
+        colleague = core_factories.UserFactory(
+            username="admin2@test.com", groups=("DomainAdmins",)
+        )
+        permissions.grant_access_to_object(self.user, colleague)
+        self.assertTrue(self.user.can_access(colleague))
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {self.da_token.key}")
+        for version in ("v1", "v2"):
+            url = reverse(f"{version}:resources-detail", args=[colleague.pk])
+            response = self.client.get(url)
+            self.assertEqual(response.status_code, 404)
+            response = self.client.patch(url, {"mailboxes": 0}, format="json")
+            self.assertEqual(response.status_code, 404)
+        for account in (self.user, colleague):
+            self.assertEqual(
+                account.userobjectlimit_set.get(name="mailboxes").max_value, 2
+            )
