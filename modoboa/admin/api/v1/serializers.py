@@ -620,8 +620,17 @@ class SenderAddressSerializer(serializers.ModelSerializer):
 
     def validate_address(self, value):
         """Check domain."""
-        local_part, domain = email_utils.split_mailbox(value.lower())
-        domain = admin_models.Domain.objects.filter(name=domain).first()
+        local_part, domname = email_utils.split_mailbox(value.lower())
+        # A domain alias belongs to its target domain's administrators
+        domain_alias = (
+            admin_models.DomainAlias.objects.filter(name=domname)
+            .select_related("target")
+            .first()
+        )
+        if domain_alias:
+            domain = domain_alias.target
+        else:
+            domain = admin_models.Domain.objects.filter(name=domname).first()
         user = self.context["request"].user
         if domain and not user.can_access(domain):
             raise serializers.ValidationError(

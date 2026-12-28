@@ -1146,6 +1146,17 @@ class SenderAddressAPITestCase(ModoAPITestCase):
             response.json()["address"][0], "You don't have access to this domain."
         )
 
+        # Same for the aliases of a domain the admin can't access
+        factories.DomainAliasFactory(name="test2alias.com", target__name="test2.com")
+        for address in ["user@test2alias.com", "@test2alias.com"]:
+            data = {"address": address, "mailbox": mbox.pk}
+            response = self.client.post(url, data)
+            self.assertEqual(response.status_code, 400, address)
+        factories.DomainAliasFactory(name="testalias.com", target__name="test.com")
+        data = {"address": "@testalias.com", "mailbox": mbox.pk}
+        response = self.client.post(url, data)
+        self.assertEqual(response.status_code, 201)
+
         mbox = models.Mailbox.objects.get(address="admin", domain__name="test2.com")
         data = {"address": "toto@titi.com", "mailbox": mbox.pk}
         response = self.client.post(url, data)
