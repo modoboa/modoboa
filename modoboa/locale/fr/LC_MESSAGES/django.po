@@ -186,13 +186,11 @@ msgstr "Définissez au moins un réseau / une adresse autorisé"
 #: admin/api/v2/serializers.py:649
 #, python-format
 msgid "Ensure this value is greater than or equal to %s."
-msgstr ""
+msgstr "Assurez-vous que cette valeur est supérieure ou égale à %s."
 
 #: admin/api/v2/serializers.py:714
-#, fuzzy
-#| msgid "You can't delete your own account"
 msgid "You can't change the resources of this account."
-msgstr "Vous ne pouvez pas supprimer votre propre compte"
+msgstr "Vous ne pouvez pas modifier les ressources de ce compte."
 
 #: admin/api/v2/serializers.py:787
 msgid "An account with a mailbox must use an email address as username."
@@ -3247,10 +3245,8 @@ msgid "Not enough resources"
 msgstr "Pas assez de ressources"
 
 #: limits/lib.py:46
-#, fuzzy
-#| msgid "Invalid value"
 msgid "Invalid limit value"
-msgstr "Mauvaise valeur"
+msgstr "Valeur de limite invalide"
 
 #: limits/lib.py:49 limits/models.py:46
 msgid "You're not allowed to define unlimited values"
