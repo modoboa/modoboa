@@ -134,6 +134,20 @@ class DomainViewSetTestCase(ModoAPITestCase):
             models.Alias.objects.filter(address="postmaster@domain.tld").exists()
         )
 
+    def test_create_domain_admin_username_lower_case(self):
+        url = reverse("v2:domain-list")
+        data = {"name": "domain.tld", "domain_admin": {"username": "Boss"}}
+        resp = self.client.post(url, data, format="json")
+        self.assertEqual(resp.status_code, 201)
+        self.assertTrue(
+            core_models.User.objects.filter(username="boss@domain.tld").exists()
+        )
+
+        core_factories.UserFactory(username="Boss@domain2.tld", is_superuser=True)
+        data = {"name": "domain2.tld", "domain_admin": {"username": "boss"}}
+        resp = self.client.post(url, data, format="json")
+        self.assertEqual(resp.status_code, 409)
+
     def test_create_rejects_invalid_name(self):
         """Reject domain names with path traversal or other invalid chars."""
         url = reverse("v2:domain-list")
@@ -1432,21 +1446,24 @@ class AccountViewSetTestCase(ModoAPITestCase):
 
         account = core_models.User.objects.get(username="user@test.com")
         url = reverse("v2:account-detail", args=[account.pk])
-        resp = self.client.patch(url, {"aliases": ["team@test.com"]}, format="json")
-        self.assertEqual(resp.status_code, 400)
+        # A case variation must not escape the check
+        addresses = ["team@test.com", "Team@test.com", "TEAM@TEST.COM"]
+        for address in addresses:
+            resp = self.client.patch(url, {"aliases": [address]}, format="json")
+            self.assertEqual(resp.status_code, 400, address)
 
-        data = {
-            "username": "newuser@test.com",
-            "password": "Toto12345",
-            "role": "SimpleUsers",
-            "mailbox": {"use_domain_quota": True},
-            "aliases": ["team@test.com"],
-        }
-        resp = self.client.post(reverse("v2:account-list"), data, format="json")
-        self.assertEqual(resp.status_code, 400)
-        self.assertFalse(
-            core_models.User.objects.filter(username="newuser@test.com").exists()
-        )
+            data = {
+                "username": "newuser@test.com",
+                "password": "Toto12345",
+                "role": "SimpleUsers",
+                "mailbox": {"use_domain_quota": True},
+                "aliases": [address],
+            }
+            resp = self.client.post(reverse("v2:account-list"), data, format="json")
+            self.assertEqual(resp.status_code, 400, address)
+            self.assertFalse(
+                core_models.User.objects.filter(username="newuser@test.com").exists()
+            )
 
         f = ContentFile(b"alias;team@test.com;true;user@test.com", name="ids.csv")
         resp = self.client.post(
@@ -1718,6 +1735,12 @@ class AliasViewSetTestCase(ModoAPITestCase):
         data = {"address": "alias2@test.com"}
         resp = self.client.post(url, data, format="json")
         self.assertEqual(resp.status_code, 204)
+
+    def test_create_existing_address_other_case(self):
+        values = {"address": "Alias@test.com", "recipients": ["user@test.com"]}
+        resp = self.client.post(reverse("v2:alias-list"), values, format="json")
+        self.assertEqual(resp.status_code, 400)
+        self.assertEqual(resp.json()["address"][0], "This alias already exists")
 
     def test_list_filter_by_domain(self):
         url = reverse("v2:alias-list")

@@ -38,7 +38,8 @@ def validate_alias_address(
     check_limits: bool = True,
 ) -> tuple[str, Domain]:
     """Check if the given alias address can be created by creator."""
-    local_part, domain = split_mailbox(address.lower())
+    address = address.lower()
+    local_part, domain = split_mailbox(address)
     domain = Domain.objects.filter(name=domain).first()
     if domain is None:
         raise ValidationError(_("Domain not found."))
