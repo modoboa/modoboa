@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Modoboa\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 09:35+0100\n"
+"POT-Creation-Date: 2026-12-28 15:29+0100\n"
 "PO-Revision-Date: 2017-10-12 19:37+0000\n"
 "Last-Translator: Kostas Moumouris <moumouriskostas@gmail.com>\n"
 "Language-Team: Greek (Greece) (http://www.transifex.com/tonio/modoboa/"
@@ -57,9 +57,9 @@ msgstr "Δεν μπορεί να είναι μεγαλύτερο από το dom
 
 #: admin/api/v1/serializers.py:174 admin/api/v1/serializers.py:431
 #: admin/api/v1/serializers.py:479 admin/api/v2/serializers.py:402
-#: admin/api/v2/serializers.py:708 admin/api/v2/serializers.py:765
-#: admin/api/v2/serializers.py:818 admin/models/alias.py:46
-#: admin/models/alias.py:302 calendars/serializers.py:218
+#: admin/api/v2/serializers.py:737 admin/api/v2/serializers.py:794
+#: admin/api/v2/serializers.py:847 admin/models/alias.py:47
+#: admin/models/alias.py:303 calendars/serializers.py:218
 msgid "Permission denied."
 msgstr "Η άδεια απορρίφθηκε."
 
@@ -74,7 +74,7 @@ msgid ""
 "domain with this name already exists, rename or delete this domain alias"
 msgstr "Υπάρχει είδη αυτό το ψευδώνυμο"
 
-#: admin/api/v1/serializers.py:267 admin/api/v2/serializers.py:118
+#: admin/api/v1/serializers.py:267 admin/api/v2/serializers.py:122
 #: admin/api/v2/serializers.py:629 amavis/serializers.py:39
 #: core/api/v2/serializers.py:230 core/api/v2/serializers.py:232
 #: core/api/v2/serializers.py:241 transport/backends.py:40
@@ -104,7 +104,7 @@ msgstr "Ο χρήστης '%s' υπάρχει ήδη"
 msgid "This field can't be changed for this account."
 msgstr ""
 
-#: admin/api/v1/serializers.py:398 admin/api/v2/serializers.py:725
+#: admin/api/v1/serializers.py:398 admin/api/v2/serializers.py:754
 msgid "Not allowed for this role."
 msgstr "Δεν επιτρέπεται για αυτόν τον ρόλο."
 
@@ -113,12 +113,12 @@ msgid "Must be equal to mailbox full_address"
 msgstr "Πρέπει να είναι ίσο με την full_address του γραμματοκιβωτίου"
 
 #: admin/api/v1/serializers.py:422 admin/api/v1/serializers.py:465
-#: admin/api/v2/serializers.py:799 calendars/serializers.py:316
+#: admin/api/v2/serializers.py:828 calendars/serializers.py:316
 #: calendars/serializers.py:385 pdfcredentials/api/v2/serializers.py:91
 msgid "This field is required."
 msgstr "Αυτό το πεδίο απαιτείτε."
 
-#: admin/api/v1/serializers.py:476 admin/api/v2/serializers.py:815
+#: admin/api/v1/serializers.py:476 admin/api/v2/serializers.py:844
 msgid "Local domain {} does not exist"
 msgstr "Το τοπικός domain {} δεν υπάρχει"
 
@@ -132,13 +132,13 @@ msgstr "Λίστα παραληπτών"
 msgid "This alias already exists"
 msgstr "Ο χρήστης '%s' υπάρχει ήδη"
 
-#: admin/api/v1/serializers.py:628
+#: admin/api/v1/serializers.py:637
 #, fuzzy
 #| msgid "You don't have access to this domain"
 msgid "You don't have access to this domain."
 msgstr "Δεν έχετε πρόσβαση σε αυτό το domain"
 
-#: admin/api/v1/serializers.py:637
+#: admin/api/v1/serializers.py:646
 #, fuzzy
 #| msgid "You don't have access to this domain"
 msgid "You don't have access to this mailbox."
@@ -148,15 +148,15 @@ msgstr "Δεν έχετε πρόσβαση σε αυτό το domain"
 msgid "Here is your new Modoboa password: {}"
 msgstr ""
 
-#: admin/api/v2/serializers.py:110
+#: admin/api/v2/serializers.py:114
 msgid "DKIM keys storage directory not configured"
 msgstr ""
 
-#: admin/api/v2/serializers.py:122
+#: admin/api/v2/serializers.py:126
 msgid "This field is valid when type is relaydomain"
 msgstr ""
 
-#: admin/api/v2/serializers.py:129
+#: admin/api/v2/serializers.py:133
 msgid "You can't define an unlimited quota."
 msgstr "Δεν μπορείτε  να ορίσετε ένα απεριόριστο quota."
 
@@ -192,21 +192,32 @@ msgstr ""
 msgid "Define at least one authorized network / address"
 msgstr "Ορίστε τουλάχιστον μια εξουσιοδοτημένη διεύθυνση / δίκτυο"
 
-#: admin/api/v2/serializers.py:758
+#: admin/api/v2/serializers.py:649
+#, python-format
+msgid "Ensure this value is greater than or equal to %s."
+msgstr ""
+
+#: admin/api/v2/serializers.py:714
+#, fuzzy
+#| msgid "You can't delete your own account"
+msgid "You can't change the resources of this account."
+msgstr "Δεν μπορείτε να διαγράψετε τον δικό σας λογαριασμό"
+
+#: admin/api/v2/serializers.py:787
 msgid "An account with a mailbox must use an email address as username."
 msgstr ""
 
-#: admin/api/v2/serializers.py:782
+#: admin/api/v2/serializers.py:811
 msgid "The left part of an email address can't be more than 64 characters."
 msgstr ""
 
-#: admin/api/v2/serializers.py:804
+#: admin/api/v2/serializers.py:833
 #, fuzzy
 #| msgid "A mailbox is required"
 msgid "A mailbox is required to create aliases."
 msgstr "Απαιτείται γραμματοκιβώτιο"
 
-#: admin/api/v2/serializers.py:1049
+#: admin/api/v2/serializers.py:1078
 #, fuzzy
 #| msgid "Unknown"
 msgid "Unknown status"
@@ -505,7 +516,7 @@ msgstr ""
 msgid "A list of domains that aliases can target (comma separated)."
 msgstr ""
 
-#: admin/app_settings.py:356 core/api/v2/viewsets.py:227
+#: admin/app_settings.py:356 core/api/v2/viewsets.py:234
 msgid "Administration"
 msgstr "Διαχείριση"
 
@@ -701,54 +712,54 @@ msgstr ""
 msgid "Failed to generate DKIM public key"
 msgstr "Ενεργοποίηση επικοινωνίας με δημόσιο API του Modaboa"
 
-#: admin/models/alias.py:44
+#: admin/models/alias.py:45
 msgid "Domain not found."
 msgstr "To domain δεν βρέθηκε."
 
-#: admin/models/alias.py:118 admin/models/mailbox.py:123
+#: admin/models/alias.py:119 admin/models/mailbox.py:123
 msgid "address"
 msgstr "διεύθυνση"
 
-#: admin/models/alias.py:120
+#: admin/models/alias.py:121
 msgid "The alias address."
 msgstr "Η εναλλακτική διεύθυνση."
 
-#: admin/models/alias.py:124 admin/models/domain.py:76
+#: admin/models/alias.py:125 admin/models/domain.py:76
 #: admin/models/domain_alias.py:45 autoreply/models.py:26
 msgid "enabled"
 msgstr "ενεργοποιημένο"
 
-#: admin/models/alias.py:125 admin/models/domain_alias.py:46
+#: admin/models/alias.py:126 admin/models/domain_alias.py:46
 msgid "Check to activate this alias"
 msgstr "Επιλέξτε για να ενεργοποιήσετε αυτό το ψευδώνυμο"
 
-#: admin/models/alias.py:129
+#: admin/models/alias.py:130
 msgid "Description"
 msgstr "Περιγραφή"
 
-#: admin/models/alias.py:130
+#: admin/models/alias.py:131
 msgid "Expire at"
 msgstr "Λήγει την "
 
-#: admin/models/alias.py:171
+#: admin/models/alias.py:172
 msgid "alias"
 msgstr "Ψευδώνυμο"
 
-#: admin/models/alias.py:204
+#: admin/models/alias.py:205
 msgid "Invalid address"
 msgstr "Λάθος διεύθυνση"
 
-#: admin/models/alias.py:207
+#: admin/models/alias.py:208
 #, fuzzy
 #| msgid "The domain name"
 msgid "Target domain not allowed"
 msgstr "Το όνομα του domain"
 
-#: admin/models/alias.py:225
+#: admin/models/alias.py:226
 msgid "Local recipient {}@{} not found"
 msgstr "Ο τοπικός παραλήπτης {}@{} δεν βρέθηκε"
 
-#: admin/models/alias.py:287
+#: admin/models/alias.py:288
 #, fuzzy
 #| msgid "Invalid line: %s"
 msgid "Invalid line: {}"
@@ -1506,7 +1517,7 @@ msgid "Hours outside working hours are greyed out"
 msgstr ""
 
 #: calendars/app_settings.py:123 calendars/app_settings.py:130
-#: core/api/v2/viewsets.py:258
+#: core/api/v2/viewsets.py:265
 msgid "Calendars"
 msgstr ""
 
@@ -1678,7 +1689,7 @@ msgstr "Ρυθμίσεις LDAP"
 msgid "Interval in seconds between 2 synchronization requests"
 msgstr ""
 
-#: contacts/app_settings.py:51 core/api/v2/viewsets.py:248
+#: contacts/app_settings.py:51 core/api/v2/viewsets.py:255
 #, fuzzy
 #| msgid "Domains"
 msgid "Contacts"
@@ -1765,33 +1776,33 @@ msgstr "Λάθος αριθμός επαναλήψεων "
 msgid "This code is invalid"
 msgstr ""
 
-#: core/api/v2/viewsets.py:229
+#: core/api/v2/viewsets.py:236
 #, fuzzy
 #| msgid "Administration"
 msgid "Administration console"
 msgstr "Διαχείριση"
 
-#: core/api/v2/viewsets.py:237 dmarc/models.py:11
+#: core/api/v2/viewsets.py:244 dmarc/models.py:11
 msgid "Quarantine"
 msgstr "Καραντίνα"
 
-#: core/api/v2/viewsets.py:239
+#: core/api/v2/viewsets.py:246
 #, fuzzy
 #| msgid "Quarantine"
 msgid "Amavis quarantine"
 msgstr "Καραντίνα"
 
-#: core/api/v2/viewsets.py:250
+#: core/api/v2/viewsets.py:257
 #, fuzzy
 #| msgid "Address"
 msgid "Address book"
 msgstr "Διεύθυνση"
 
-#: core/api/v2/viewsets.py:260
+#: core/api/v2/viewsets.py:267
 msgid "Calendar"
 msgstr ""
 
-#: core/api/v2/viewsets.py:268 core/api/v2/viewsets.py:270
+#: core/api/v2/viewsets.py:275 core/api/v2/viewsets.py:277
 #: webmail/app_settings.py:348 webmail/app_settings.py:355
 #, fuzzy
 #| msgid "E-mail"
@@ -2864,7 +2875,7 @@ msgstr ""
 msgid "Password hash parameter missmatch. Updating %s password"
 msgstr ""
 
-#: core/views/auth.py:223 core/views/auth.py:293
+#: core/views/auth.py:225 core/views/auth.py:295
 msgid "Please use the following code to recover your Modoboa password: {}"
 msgstr ""
 
@@ -2886,7 +2897,7 @@ msgstr "Ενεργοποίηση reverse DNS lookups (η αναφορές θα �
 msgid "DMARC"
 msgstr "Εργαλεία DMARC"
 
-#: dmarc/lib.py:348
+#: dmarc/lib.py:380
 msgid "Not resolved"
 msgstr ""
 
@@ -3386,7 +3397,13 @@ msgstr "%s: χρήση ορίου"
 msgid "Not enough resources"
 msgstr "Δεν υπάρχουν διαθέσιμοι πόροι"
 
-#: limits/lib.py:46 limits/models.py:46
+#: limits/lib.py:46
+#, fuzzy
+#| msgid "Invalid value"
+msgid "Invalid limit value"
+msgstr "Διεύθυνση κεντρικού υπολογιστή target host"
+
+#: limits/lib.py:49 limits/models.py:46
 msgid "You're not allowed to define unlimited values"
 msgstr "Δεν έχετε δικαίωμα καταχώρισης απεριόριστων τιμών"
 
