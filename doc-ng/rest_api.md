@@ -64,7 +64,10 @@ your URLs, then check these differences:
 | `DELETE /domains/{id}/` | `POST /domains/{id}/delete/` |
 | `GET /accounts/?domain=<name>` | `GET /accounts/?domain=<id>` |
 | `random_password` field when creating an account | Call `GET /accounts/random_password/` and send the result as `password` |
-| `domains` field of accounts | Ignored if per-administrator limits are enabled: use `POST /domains/{id}/administrators/add/` |
+| `domains` field of accounts | Ignored on update, and on creation too if per-administrator limits are enabled: use `POST /domains/{id}/administrators/add/` and `/administrators/remove/` with `{"account": <id>}` |
+| `mailbox.full_address` field when creating or updating an account | Ignored: the address of the mailbox is the `username` of the account, which must be an email address if there is a mailbox |
+| Creating or updating an account returns the whole `mailbox` | `full_address` and the usage fields are missing: read them with `GET /accounts/{id}/` |
+| `POST /domains/` accepts the `relaydomain` type alone | The `transport` field is required for this type |
 | `internal` field of aliases | Removed |
 
 The `domainaliases`, `senderaddresses`, `resources` and `relaydomains`
