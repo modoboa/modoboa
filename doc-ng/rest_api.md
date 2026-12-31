@@ -16,7 +16,13 @@ Every installed instance comes with a ready-to-use API and a documentation.
 **You will find them using the following url patterns:**
 
 - New API+Docs: *https://\<hostname\>/api/schema-v2/swagger/*
-- Old API: *http://\<hostname\>/api/v1/*
+- Old API (deprecated): *https://\<hostname\>/api/v1/*
+
+::: warning
+The API v1 is deprecated since Modoboa 2.15.0 and will be removed in
+Modoboa 3.0. Use the API v2 for new integrations, and
+[migrate existing ones](#migrate-from-the-api-v1).
+:::
 
 ::: warning
 You need to be logged in for the API docs to show.
@@ -42,6 +48,27 @@ within an Authorization HTTP header like this:
     Authorization: Token <YOUR_TOKEN>
 
 and the content type of those requests must be `application/json`.
+
+## Migrate from the API v1
+
+Responses of the API v1 carry a `Deprecation` HTTP header. Its use is also
+recorded in the audit trail, once a day per user, with the client address and
+user agent, so you can find the integrations left to migrate.
+
+The same token works with both versions. Replace `/api/v1/` by `/api/v2/` in
+your URLs, then check these differences:
+
+| API v1 | API v2 |
+| --- | --- |
+| `GET /domains/`, `/accounts/` and `/aliases/` return a list | Paginated: read the `results` key, and use the `page` and `page_size` parameters (50 items per page by default) |
+| `DELETE /domains/{id}/` | `POST /domains/{id}/delete/` |
+| `GET /accounts/?domain=<name>` | `GET /accounts/?domain=<id>` |
+| `random_password` field when creating an account | Call `GET /accounts/random_password/` and send the result as `password` |
+| `domains` field of accounts | Ignored if per-administrator limits are enabled: use `POST /domains/{id}/administrators/add/` |
+| `internal` field of aliases | Removed |
+
+The `domainaliases`, `senderaddresses`, `resources` and `relaydomains`
+endpoints are the same in both versions.
 
 <OAInfo />
 

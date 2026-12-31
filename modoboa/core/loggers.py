@@ -55,6 +55,7 @@ for _code, _label in (
     ("core.tfa.fido_key_removed", gettext_lazy("Security key removed")),
     ("core.api_token.created", gettext_lazy("API token created")),
     ("core.api_token.deleted", gettext_lazy("API token deleted")),
+    ("core.api_v1.used", gettext_lazy("Deprecated API v1 used")),
     ("core.parameters.modified", gettext_lazy("Global parameters modified")),
     ("core.user.role_changed", gettext_lazy("Role changed")),
 ):

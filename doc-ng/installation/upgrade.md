@@ -141,6 +141,16 @@ If you need to rebuild you virtualenv, you can check this [part of the documenta
 
 The section below containt specific migration steps to upgrade Modoboa instance.
 
+## Version 2.15.0
+
+### Deprecation of the API v1
+
+The API v1 (`/api/v1/`) is deprecated and will be removed in Modoboa 3.0.
+If you have scripts or external tools using it, see how to
+[migrate them to the API v2](/rest_api#migrate-from-the-api-v1).
+
+To find them, look for *Deprecated API v1 used* entries in the audit trail.
+
 ## Version 2.14.1
 
 ### Last IMAP/POP3 logins recorded by Dovecot
