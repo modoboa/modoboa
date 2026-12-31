@@ -52,7 +52,7 @@
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-vue": "^10",
     "prettier": "^3.10.3",
-    "sass": "^1.109.0",
+    "sass": "^2.3.0",
     "typescript": "^7",
     "unplugin-fonts": "^2.1.0",
     "vite": "^8",
