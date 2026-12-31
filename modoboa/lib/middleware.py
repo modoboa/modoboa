@@ -1,5 +1,8 @@
 """Custom middlewares."""
 
+import logging
+
+from django.core.cache import cache
 from django.http import JsonResponse
 from django.utils.deprecation import MiddlewareMixin
 from django.utils.encoding import smart_str
@@ -7,9 +10,15 @@ from django.utils.encoding import smart_str
 from rest_framework.settings import api_settings
 from rest_framework.throttling import BaseThrottle
 
+from modoboa.core.loggers import audit
 from modoboa.lib import signals as lib_signals
 from modoboa.lib.exceptions import ModoboaException
 from modoboa.lib.web_utils import _render_error
+
+logger = logging.getLogger("modoboa.admin")
+
+# RFC 9745 date: 2027-01-01
+API_V1_DEPRECATION = "@1798761600"
 
 
 def is_ajax(request):
@@ -29,7 +38,34 @@ class TrustedProxyMiddleware(MiddlewareMixin):
 
 
 class CommonExceptionCatcher(MiddlewareMixin):
-    """Modoboa exceptions catcher."""
+    """Modoboa exceptions catcher.
+
+    It also signals the deprecation of the API v1: settings.py of existing
+    instances would lack a dedicated middleware.
+    """
+
+    def process_response(self, request, response):
+        match = request.resolver_match
+        if match and match.namespaces[:1] == ["v1"]:
+            response["Deprecation"] = API_V1_DEPRECATION
+            self.log_api_v1_usage(request)
+        return response
+
+    def log_api_v1_usage(self, request):
+        """Tell administrators who still uses the API v1, once a day per user."""
+        user = getattr(request, "user", None)
+        if user is None or not user.is_authenticated:
+            return
+        if cache.add(f"api_v1_usage_{user.pk}", True, 86400):
+            logger.warning(
+                f"User '{user.username}' uses the deprecated API v1 "
+                f"({request.method} {request.path})",
+                extra=audit(
+                    "core.api_v1.used",
+                    request,
+                    user_agent=request.headers.get("User-Agent", "")[:255],
+                ),
+            )
 
     def process_exception(self, request, exception):
         if not isinstance(exception, ModoboaException):
