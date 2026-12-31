@@ -193,6 +193,33 @@ class DomainViewSetTestCase(ModoAPITestCase):
         resp = self.client.put(url, data, format="json")
         self.assertEqual(resp.status_code, 200)
 
+    def test_missing_quotas_as_reseller(self):
+        """Quotas are required to create a domain, not to update one."""
+        self.set_global_parameter("enable_admin_limits", True, app="limits")
+        reseller = core_factories.UserFactory(
+            username="reseller", groups=("Resellers",)
+        )
+        reseller.userobjectlimit_set.update(max_value=1000)
+        domain = models.Domain.objects.get(name="test.com")
+        grant_access_to_object(reseller, domain, is_owner=True)
+        self.authenticate_user(reseller)
+        url = reverse("v2:domain-list")
+        data = {"name": "new.com"}
+        for field in ("quota", "default_mailbox_quota"):
+            resp = self.client.post(url, data, format="json")
+            self.assertEqual(resp.status_code, 400)
+            self.assertIn(field, resp.json())
+            data[field] = 10
+        resp = self.client.post(url, data, format="json")
+        self.assertEqual(resp.status_code, 201)
+
+        url = reverse("v2:domain-detail", args=[domain.pk])
+        resp = self.client.patch(url, {"enabled": False}, format="json")
+        self.assertEqual(resp.status_code, 200)
+        resp = self.client.patch(url, {"quota": 0}, format="json")
+        self.assertEqual(resp.status_code, 400)
+        self.assertIn("quota", resp.json())
+
     def test_update_enable_dns_checks(self):
         """The enable_dns_checks flag must be writable through the API."""
         domain = models.Domain.objects.get(name="test.com")

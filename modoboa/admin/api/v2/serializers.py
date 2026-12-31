@@ -129,13 +129,11 @@ class DomainSerializer(v1_serializers.DomainSerializer):
         if user.role == "Resellers":
             limit = user.userobjectlimit_set.get(name="quota")
             if limit.max_value != 0:
-                quota = data["quota"]
                 msg = _("You can't define an unlimited quota.")
-                if quota == 0:
-                    raise serializers.ValidationError({"quota": msg})
-                default_mailbox_quota = data["default_mailbox_quota"]
-                if default_mailbox_quota == 0:
-                    raise serializers.ValidationError({"default_mailbox_quota": msg})
+                for field in ("quota", "default_mailbox_quota"):
+                    # Missing means unlimited for a new domain, else unchanged
+                    if data.get(field, 0 if self.instance is None else None) == 0:
+                        raise serializers.ValidationError({field: msg})
         return result
 
     def create(self, validated_data):
