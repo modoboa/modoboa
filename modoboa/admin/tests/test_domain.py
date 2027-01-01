@@ -10,6 +10,7 @@ from rest_framework import serializers as drf_serializers
 from rq import SimpleWorker
 from testfixtures import compare
 
+from django.core.exceptions import ValidationError
 from django.core.management import call_command
 from django.urls import reverse
 
@@ -90,6 +91,30 @@ class DomainTestCase(ModoAPITestCase):
             response.json()["default_mailbox_quota"][0],
             "Cannot be greater than domain quota",
         )
+
+    def test_create_with_invalid_domain_name(self):
+        """Domain names must be valid hostnames (issue #804).
+
+        A name like "foobar" used to be accepted at domain creation while
+        account creation rejected "user@foobar" as an invalid email address.
+        """
+        values = {
+            "name": "foobar",
+            "quota": 10,
+            "default_mailbox_quota": 10,
+            "type": "domain",
+        }
+        response = self.client.post(reverse("v2:domain-list"), values, format="json")
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("name", response.json())
+
+    def test_domain_name_model_validation(self):
+        """The Domain model itself must reject non-hostname names."""
+        with self.assertRaises(ValidationError) as ctx:
+            Domain(name="foobar").full_clean(exclude=["transport"])
+        self.assertIn("name", ctx.exception.message_dict)
+        # DNS names are case-insensitive: uppercase must be accepted.
+        Domain(name="Example.COM").full_clean(exclude=["transport"])
 
     def test_domain_counters(self):
         """Check counters at domain level."""
